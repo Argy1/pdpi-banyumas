@@ -1,77 +1,64 @@
-# Data PDPI Banyumas yang Perlu Dikirim
+# Data PDPI Banyumas: yang Sudah Ada dan yang Masih Perlu
 
-Kirim lewat percakapan, boleh bertahap. File (foto, SK, PDF) boleh diberikan sebagai lokasi folder di komputer. Yang belum ada tulis "belum ada"; bagian itu akan disembunyikan, bukan diisi karangan.
+Kirim lewat percakapan (boleh bertahap), atau isi sendiri lewat panel admin di `/admin`. File (foto, PDF, audio) boleh diberikan sebagai lokasi folder di komputer. Yang belum ada tulis "belum ada"; bagian itu disembunyikan di web, bukan diisi karangan.
 
 **Jangan kirim:** password, nomor KTP, nomor rekening, atau data pasien. Kirim hanya data yang boleh tampil di web.
 
-## A. Identitas (wajib)
+Dokumen ini ikut repositori publik, jadi jangan menulis data asli di sini.
 
-- Nama resmi organisasi:
-- Nama bahasa Inggris:
-- Tahun cabang berdiri:
-- Wilayah cakupan (kabupaten/kota):
-- Tagline atau moto cabang (bila ada):
-- Logo khusus cabang (bila ada):
+## Sudah diterima dan dimuat
 
-## B. Kontak (wajib)
+- [x] Nama organisasi
+- [x] Alamat sekretariat dan email
+- [x] Narahubung (tersimpan, tidak ditampilkan sampai diizinkan)
+- [x] Masa bakti, nomor, tanggal, dan penerbit SK
+- [x] File SK (tersimpan tertutup, tidak bisa diunduh sampai diizinkan)
+- [x] Daftar pengurus: nama, jabatan, bidang
 
-- Alamat sekretariat dan kode pos:
-- Tautan Google Maps:
-- Telepon:
-- Nomor WhatsApp:
-- Email:
-- Jam layanan:
-- Instagram, Facebook, YouTube, X:
-- Tautan keanggotaan (direktoripdpi.com):
-- Domain (bila sudah ada):
+## Perlu dikonfirmasi
 
-## C. Kepengurusan (wajib)
+| Pertanyaan | Tempat mengubahnya di admin |
+|---|---|
+| Nama yang dipakai: "Cabang Banyumas" atau "Korwil"? | Pengaturan Cabang, Identitas |
+| Penulisan alamat sudah benar? | Pengaturan Cabang, Kontak |
+| Nomor narahubung boleh tampil di web? | Pengaturan Cabang, Kontak |
+| File SK boleh diunduh pengunjung? | Pengurus, masa bakti aktif |
 
-- Masa bakti:
-- Nomor dan tanggal SK:
-- File SK (PDF):
-- Daftar pengurus: nama dan gelar, jabatan, bidang
-- Foto ketua:
-- Sambutan ketua dan satu kutipan:
-- Foto pengurus lain (bila ada):
+## Prioritas 1: supaya beranda tidak sepi
 
-## D. Sejarah
+| Data | Rincian | Menu admin |
+|---|---|---|
+| Foto utama beranda | Foto khas Banyumas, mendatar, lebar minimal 1920 px, boleh dipakai | Pengaturan Cabang, Beranda |
+| Foto empat kartu geser | Pengurus, Event, Berita, Kontak; tegak lebih pas | Pengaturan Cabang, Beranda |
+| Foto ketua | Tegak, wajah di bagian atas | Pengaturan Cabang, Ketua |
+| Sambutan ketua dan satu kutipan | Teks dari ketua sendiri | Pengaturan Cabang, Ketua |
 
-- Cerita singkat berdirinya cabang:
-- Tonggak sejarah: tahun dan peristiwa
-- Angka resmi: jumlah anggota, per tanggal berapa
+Foto paling besar 10 MB (JPG, PNG, atau WebP). Foto besar otomatis diperkecil saat diunggah.
 
-## E. Anggota Muda
+## Prioritas 2: profil dan kontak
 
-Per orang: nama, asal S1, bulan dan tahun masuk PPDS, foto.
+| Data | Menu admin |
+|---|---|
+| Tahun cabang berdiri, wilayah cakupan (kabupaten/kota) | Pengaturan Cabang, Identitas |
+| Kode pos, tautan Google Maps, telepon, WhatsApp, jam layanan | Pengaturan Cabang, Kontak |
+| Instagram, Facebook, YouTube, X, tautan keanggotaan | Pengaturan Cabang, Tautan |
+| Cerita singkat berdirinya cabang | Pengaturan Cabang, Profil |
+| Tonggak sejarah: tahun dan peristiwa | Sejarah |
+| AD/ART (PDF): kategori Tata Kelola, judul memuat "AD/ART" | Dokumen |
+| Audio (MP3) dan partitur (PDF) Mars PDPI | Pengaturan Cabang, Mars |
+| Domain (bila sudah ada) | Dipakai saat hosting |
 
-## F. Program
+## Prioritas 3: isi berkala
 
-Per program: judul, pilar (Pendidikan, Ilmiah, Pengabdian, Kemitraan), status, keluaran, hasil, penerima manfaat. Peta jalan per triwulan bila ada.
-
-## G. Event
-
-Per acara: judul, tanggal dan jam, tempat, kota, format (luring, daring, campuran), kategori, kuota, SKP, deskripsi, poster, tautan pendaftaran.
-
-## H. Berita
-
-Per berita: judul, tanggal, penulis, kategori, isi, foto sampul.
-
-## I. Dokumen
-
-Per dokumen: judul, kategori, tahun, versi, file. Sertakan AD/ART bila boleh dibagikan.
-
-## J. Galeri
-
-Foto kegiatan dengan judul dan kategori.
-
-## K. Mitra dan FAQ
-
-- Mitra: nama, singkatan, logo, situs
-- Tanya jawab yang sering muncul
-
-## L. Visual
-
-- Foto khas Banyumas untuk bagian utama beranda (mendatar, lebar minimal 1920 px, boleh dipakai)
-- Foto untuk empat kartu: Pengurus, Event, Berita, Kontak
-- Audio dan partitur Mars PDPI (bila ada)
+| Data | Rincian | Menu admin |
+|---|---|---|
+| Event | Judul, tanggal dan jam, tempat, kota, format, kategori, kuota, SKP, deskripsi, poster, tautan pendaftaran | Event |
+| Berita | Judul, tanggal, penulis, kategori, isi, foto sampul | Berita |
+| Dokumen | Judul, kategori, tanggal, versi, file | Dokumen |
+| Galeri | Foto kegiatan dengan judul dan kategori | Galeri |
+| Program | Judul, pilar, status, keluaran, hasil, penerima manfaat; peta jalan per triwulan | Program, Peta Jalan |
+| Anggota muda | Nama, asal S1, bulan masuk PPDS, foto; hanya yang setuju ditampilkan | Anggota Muda |
+| Mitra | Nama, singkatan, logo, situs | Mitra |
+| Tanya jawab | Pertanyaan yang sering muncul | FAQ |
+| Angka resmi | Misalnya jumlah anggota, hanya bila ada sumbernya | Statistik |
+| Foto pengurus lain | Bila ada | Pengurus |

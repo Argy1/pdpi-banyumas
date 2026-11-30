@@ -1,0 +1,266 @@
+/*
+ * Tema panel admin PDPI Banyumas.
+ * CSS biasa tanpa proses build, supaya mudah dipasang di hosting mana pun.
+ * Warna disalin dari web publik (frontend/src/index.css). Tulis warna baru hanya di
+ * blok token; test BrandColorsTest menjaga agar tetap sama dengan web.
+ */
+
+:root {
+    /* ---- Token web publik ---- */
+    --pdpi-foreground: hsl(217 60% 10%);
+    --pdpi-navy: hsl(217 58% 13%);
+    --pdpi-navy-light: hsl(217 48% 20%);
+    --pdpi-navy-dark: hsl(220 65% 7%);
+    --pdpi-navy-surface: hsl(217 50% 16%);
+    --pdpi-teal: hsl(168 62% 33%);
+    --pdpi-teal-light: hsl(168 52% 43%);
+    --pdpi-teal-bright: hsl(168 70% 48%);
+    --pdpi-teal-muted: hsl(168 30% 84%);
+    --pdpi-teal-subtle: hsl(168 40% 94%);
+    --pdpi-gold: hsl(40 68% 48%);
+    --pdpi-gold-light: hsl(40 80% 65%);
+    --pdpi-ivory: hsl(40 18% 96%);
+    --pdpi-ivory-warm: hsl(38 22% 91%);
+    --pdpi-ivory-deep: hsl(35 18% 86%);
+    --pdpi-slate: hsl(215 22% 42%);
+    --pdpi-slate-light: hsl(215 15% 58%);
+    --pdpi-slate-dark: hsl(215 28% 26%);
+
+    /* Teal untuk teks dan latar tombol, sama dengan awal gradasi tombol web. */
+    --pdpi-teal-strong: hsl(168 62% 30%);
+    --pdpi-gradient-teal: linear-gradient(135deg, hsl(168 62% 30%) 0%, hsl(185 58% 36%) 100%);
+    --pdpi-gradient-hero: linear-gradient(150deg, hsl(220 65% 7%) 0%, hsl(217 58% 13%) 35%, hsl(210 52% 18%) 65%, hsl(185 48% 16%) 100%);
+
+    /* ---- Peran (mode terang) ---- */
+    --pdpi-surface: white;
+    --pdpi-line: var(--pdpi-ivory-deep);
+    --pdpi-ink: var(--pdpi-foreground);
+    --pdpi-ink-soft: var(--pdpi-slate);
+    --pdpi-link: var(--pdpi-teal-strong);
+    --pdpi-chart: var(--pdpi-teal);
+    --pdpi-tint: var(--pdpi-teal-subtle);
+    --pdpi-track: var(--pdpi-ivory-warm);
+    --pdpi-shadow: 0 1px 2px color-mix(in srgb, var(--pdpi-navy) 6%, transparent), 0 10px 28px -16px color-mix(in srgb, var(--pdpi-navy) 24%, transparent);
+}
+
+.dark {
+    --pdpi-surface: var(--pdpi-navy);
+    --pdpi-line: var(--pdpi-navy-light);
+    --pdpi-ink: var(--pdpi-ivory);
+    --pdpi-ink-soft: var(--pdpi-ivory-deep);
+    --pdpi-link: var(--pdpi-teal-bright);
+    --pdpi-chart: var(--pdpi-teal-light);
+    --pdpi-tint: color-mix(in srgb, var(--pdpi-teal) 22%, var(--pdpi-navy));
+    --pdpi-track: var(--pdpi-navy-light);
+    --pdpi-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 30px -18px rgb(0 0 0 / 0.7);
+}
+
+/* ---------- Hal-hal bawaan browser ---------- */
+::selection { background: color-mix(in srgb, var(--pdpi-gold-light) 45%, transparent); }
+input, textarea, [contenteditable] { caret-color: var(--pdpi-teal); }
+.fi-body { background: var(--pdpi-ivory); }
+.dark .fi-body, .fi-body:where(.dark *) { background: var(--pdpi-navy-dark); }
+.fi-ta-table, .pdpi-dash { font-variant-numeric: tabular-nums; }
+
+/* ---------- Navigasi samping: navy seperti footer web ---------- */
+.fi-sidebar,
+.fi-sidebar.fi-sidebar-open,
+.dark .fi-sidebar,
+.fi-sidebar-header,
+.dark .fi-sidebar .fi-sidebar-header,
+.fi-sidebar .fi-sidebar-header {
+    background: var(--pdpi-navy-dark);
+}
+.fi-sidebar .fi-sidebar-header {
+    box-shadow: none;
+    border-bottom: 1px solid rgb(255 255 255 / 0.1);
+    --tw-ring-shadow: 0 0 #0000;
+}
+.fi-sidebar { box-shadow: inset -1px 0 0 rgb(255 255 255 / 0.08); }
+.fi-sidebar .pdpi-brand-name { color: white; }
+.fi-sidebar .pdpi-brand-sub { color: rgb(255 255 255 / 0.65); }
+.fi-sidebar .fi-icon-btn { color: rgb(255 255 255 / 0.75); }
+.fi-sidebar-nav { scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.18) transparent; }
+
+.fi-sidebar .fi-sidebar-group-label { color: rgb(255 255 255 / 0.58); font-weight: 600; }
+.fi-sidebar .fi-sidebar-group-collapse-btn { color: rgb(255 255 255 / 0.58); }
+
+.fi-sidebar .fi-sidebar-item-btn { transition: background-color 150ms ease-out; }
+.fi-sidebar .fi-sidebar-item-btn .fi-sidebar-item-label { color: rgb(255 255 255 / 0.76); }
+.fi-sidebar .fi-sidebar-item-btn .fi-sidebar-item-icon { color: rgb(255 255 255 / 0.52); }
+.fi-sidebar .fi-sidebar-item-btn:hover,
+.fi-sidebar .fi-sidebar-item-btn:focus-visible { background: rgb(255 255 255 / 0.06); }
+.fi-sidebar .fi-sidebar-item-btn:hover .fi-sidebar-item-label,
+.fi-sidebar .fi-sidebar-item-btn:hover .fi-sidebar-item-icon { color: var(--pdpi-teal-bright); }
+.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn { background: color-mix(in srgb, var(--pdpi-teal) 30%, transparent); }
+.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn .fi-sidebar-item-label { color: white; font-weight: 600; }
+.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn .fi-sidebar-item-icon { color: var(--pdpi-teal-bright); }
+.fi-sidebar .fi-sidebar-item-btn:focus-visible { outline: 2px solid var(--pdpi-teal-bright); outline-offset: -2px; }
+
+/* ---------- Merek ---------- */
+.pdpi-brand { display: flex; align-items: center; gap: 0.7rem; height: 100%; }
+.pdpi-brand img { height: 2.5rem; width: 2.5rem; border-radius: 999px; background: white; }
+.pdpi-brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+.pdpi-brand-name { font-size: 0.95rem; font-weight: 700; color: var(--pdpi-ink); letter-spacing: -0.01em; }
+.pdpi-brand-sub { font-size: 0.72rem; font-weight: 500; color: var(--pdpi-ink-soft); }
+
+/* ---------- Bidang kerja Filament ---------- */
+.fi-section, .fi-ta-ctn { border-radius: 1rem; }
+.fi-header-heading { letter-spacing: -0.02em; }
+
+/* ---------- Halaman masuk ---------- */
+.fi-simple-layout {
+    background:
+        radial-gradient(48rem 30rem at 100% 100%, color-mix(in srgb, var(--pdpi-gold) 18%, transparent), transparent 65%),
+        var(--pdpi-gradient-hero);
+}
+.fi-simple-main { border-radius: 1.25rem; box-shadow: 0 30px 60px -28px rgb(0 0 0 / 0.65); }
+.fi-simple-header .pdpi-brand { flex-direction: column; gap: 0.75rem; height: auto; text-align: center; }
+.fi-simple-header .pdpi-brand img { height: 4.5rem; width: 4.5rem; }
+.fi-simple-header .fi-logo { height: auto !important; margin-bottom: 0.75rem; }
+
+/* ---------- Dasbor ---------- */
+.pdpi-dash { display: flex; flex-direction: column; gap: 1.25rem; color: var(--pdpi-ink); }
+.pdpi-icon { width: 1.15rem; height: 1.15rem; flex: none; }
+.pdpi-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.pdpi-hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    color: white;
+    background: var(--pdpi-gradient-hero);
+    box-shadow: var(--pdpi-shadow);
+}
+/* Garis kontur, motif yang juga dipakai web publik. */
+.pdpi-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-radial-gradient(circle at 88% 8%, transparent 0 30px, rgb(255 255 255 / 0.055) 30px 31px);
+    mask-image: linear-gradient(250deg, black 8%, transparent 62%);
+}
+.pdpi-hero > * { position: relative; }
+.pdpi-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 2rem 2rem 1.25rem; }
+.pdpi-hero h1 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 2.1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+}
+.pdpi-hero-headline { margin-top: 0.6rem; max-width: 60ch; font-size: 0.98rem; line-height: 1.6; color: rgb(255 255 255 / 0.88); }
+.pdpi-hero-date { margin-top: 0.35rem; font-size: 0.82rem; color: rgb(255 255 255 / 0.66); }
+.pdpi-hero-logo { width: 6.5rem; height: 6.5rem; border-radius: 999px; background: white; padding: 0.2rem; box-shadow: 0 14px 30px -12px rgb(0 0 0 / 0.6); }
+
+.pdpi-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; padding: 0 2rem 1.5rem; }
+.pdpi-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.6rem;
+    padding: 0.55rem 1rem;
+    border-radius: 0.7rem;
+    border: 1px solid rgb(255 255 255 / 0.22);
+    background: rgb(255 255 255 / 0.08);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: white;
+    transition: background-color 150ms ease-out, border-color 150ms ease-out, filter 150ms ease-out, transform 150ms ease-out;
+}
+.pdpi-action:hover { background: rgb(255 255 255 / 0.16); border-color: rgb(255 255 255 / 0.4); }
+.pdpi-action.is-primary { background: var(--pdpi-gold-light); border-color: var(--pdpi-gold-light); color: var(--pdpi-navy); }
+.pdpi-action.is-primary:hover { filter: brightness(1.07); }
+.pdpi-action:active { transform: scale(0.98); }
+.pdpi-action:focus-visible, .pdpi-figure:focus-visible { outline: 2px solid var(--pdpi-gold-light); outline-offset: 2px; }
+
+.pdpi-figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid rgb(255 255 255 / 0.12); background: color-mix(in srgb, var(--pdpi-navy-dark) 45%, transparent); }
+.pdpi-figure { display: flex; align-items: baseline; gap: 0.7rem; padding: 1rem 2rem; transition: background-color 150ms ease-out; }
+.pdpi-figure + .pdpi-figure { border-left: 1px solid rgb(255 255 255 / 0.1); }
+.pdpi-figure:hover { background: rgb(255 255 255 / 0.07); }
+.pdpi-figure dd { font-size: 1.6rem; font-weight: 700; line-height: 1; }
+.pdpi-figure dt { font-size: 0.8rem; line-height: 1.35; color: rgb(255 255 255 / 0.72); }
+
+.pdpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.pdpi-span-2 { grid-column: span 2; }
+.pdpi-span-3 { grid-column: 1 / -1; }
+.pdpi-panel { min-width: 0; padding: 1.35rem 1.5rem; border: 1px solid var(--pdpi-line); border-radius: 1rem; background: var(--pdpi-surface); box-shadow: var(--pdpi-shadow); }
+.pdpi-panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.pdpi-panel-head h2 { font-size: 1.02rem; font-weight: 700; letter-spacing: -0.01em; }
+.pdpi-panel-head p { margin-top: 0.15rem; font-size: 0.8rem; color: var(--pdpi-ink-soft); }
+.pdpi-more { flex: none; margin-block: -0.45rem; padding-block: 0.45rem; font-size: 0.8rem; font-weight: 600; color: var(--pdpi-link); text-underline-offset: 0.2em; }
+.pdpi-more:hover { text-decoration: underline; }
+
+.pdpi-percent { font-size: 1.9rem; font-weight: 700; line-height: 1; color: var(--pdpi-link); }
+.pdpi-meter { height: 0.6rem; overflow: hidden; border-radius: 999px; background: var(--pdpi-track); }
+.pdpi-meter span { display: block; height: 100%; border-radius: 999px; background: var(--pdpi-gradient-teal); transition: width 600ms cubic-bezier(0.16, 1, 0.3, 1); }
+.pdpi-todo { display: grid; grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr)); gap: 0.15rem 1rem; margin-top: 1rem; }
+.pdpi-todo a { display: flex; align-items: center; gap: 0.6rem; min-height: 2.4rem; padding: 0.4rem 0.6rem; margin-inline: -0.6rem; border-radius: 0.6rem; font-size: 0.85rem; transition: background-color 150ms ease-out; }
+.pdpi-todo a:hover { background: var(--pdpi-tint); }
+.pdpi-todo-dot { width: 0.55rem; height: 0.55rem; flex: none; border: 2px solid var(--pdpi-gold); border-radius: 999px; }
+.pdpi-chevron { margin-left: auto; color: var(--pdpi-ink-soft); }
+
+.pdpi-list > li + li { border-top: 1px solid var(--pdpi-line); }
+.pdpi-list-title { display: block; font-size: 0.87rem; font-weight: 600; line-height: 1.4; }
+.pdpi-list-sub { margin-top: 0.15rem; font-size: 0.8rem; line-height: 1.5; color: var(--pdpi-ink-soft); overflow-wrap: anywhere; }
+.pdpi-list-meta { display: block; margin-top: 0.2rem; font-size: 0.76rem; color: var(--pdpi-ink-soft); }
+.pdpi-message { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; padding: 0.7rem 0; }
+.pdpi-tag { display: inline-block; flex: none; margin-top: 0.25rem; padding: 0.1rem 0.55rem; border-radius: 999px; background: var(--pdpi-track); font-size: 0.7rem; font-weight: 600; color: var(--pdpi-ink-soft); }
+.pdpi-tag.is-new { background: var(--pdpi-gold-light); color: var(--pdpi-navy); }
+
+.pdpi-event { display: flex; gap: 0.85rem; padding: 0.7rem 0; }
+.pdpi-event:hover .pdpi-list-title { color: var(--pdpi-link); }
+.pdpi-date { display: flex; flex: none; flex-direction: column; align-items: center; justify-content: center; width: 3.1rem; height: 3.1rem; border-radius: 0.75rem; background: var(--pdpi-tint); line-height: 1.1; }
+.pdpi-date b { font-size: 1.15rem; font-weight: 700; }
+.pdpi-date span { font-size: 0.68rem; font-weight: 600; color: var(--pdpi-ink-soft); }
+
+.pdpi-empty { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; margin-top: 1rem; padding: 1.5rem 1rem; border: 1px dashed var(--pdpi-line); border-radius: 0.85rem; text-align: center; font-size: 0.83rem; line-height: 1.6; color: var(--pdpi-ink-soft); }
+.pdpi-empty-icon { width: 1.9rem; height: 1.9rem; color: var(--pdpi-chart); }
+
+.pdpi-bars { width: 100%; border-collapse: collapse; }
+.pdpi-bars th { width: 42%; padding: 0.45rem 1rem 0.45rem 0; text-align: left; font-size: 0.82rem; font-weight: 500; line-height: 1.35; vertical-align: middle; }
+.pdpi-bars td { display: flex; align-items: center; gap: 0.65rem; padding: 0.45rem 0; min-height: 2.35rem; }
+.pdpi-bar-track { flex: 1; height: 0.7rem; }
+.pdpi-bar { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--pdpi-chart); transition: filter 150ms ease-out; }
+.pdpi-bars tr:hover .pdpi-bar { filter: brightness(1.18); }
+.pdpi-bar-value { width: 1.6rem; text-align: right; font-size: 0.82rem; font-weight: 700; }
+
+.pdpi-content { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+.pdpi-content li { display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 0.7rem; border: 1px solid var(--pdpi-line); border-radius: 0.85rem; transition: border-color 150ms ease-out, background-color 150ms ease-out; }
+.pdpi-content li:hover { border-color: var(--pdpi-teal); background: var(--pdpi-tint); }
+.pdpi-content-link { display: flex; flex: 1; align-items: center; gap: 0.75rem; min-width: 0; }
+.pdpi-content-icon { display: grid; flex: none; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 0.65rem; background: var(--pdpi-navy); color: var(--pdpi-gold-light); }
+.dark .pdpi-content-icon { background: var(--pdpi-navy-light); }
+.pdpi-add { display: grid; flex: none; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 0.6rem; color: var(--pdpi-ink-soft); }
+.pdpi-add:hover { background: var(--pdpi-teal-strong); color: white; }
+.pdpi-todo a:focus-visible, .pdpi-event:focus-visible, .pdpi-content-link:focus-visible, .pdpi-add:focus-visible, .pdpi-more:focus-visible { outline: 2px solid var(--pdpi-teal); outline-offset: 2px; border-radius: 0.5rem; }
+
+/* Dua kolom: "dense" mengisi celah di samping Pesan terbaru dengan Event mendatang. */
+@media (max-width: 80rem) {
+    .pdpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row dense; }
+    .pdpi-span-2 { grid-column: 1 / -1; }
+    .pdpi-content { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 48rem) {
+    .pdpi-grid, .pdpi-content { grid-template-columns: minmax(0, 1fr); }
+    .pdpi-hero-top { padding: 1.35rem 1.25rem 1rem; }
+    .pdpi-hero h1 { font-size: 1.55rem; }
+    .pdpi-hero-logo { display: none; }
+    .pdpi-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 1.25rem 1.25rem; }
+    .pdpi-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pdpi-figure { padding: 0.85rem 1.25rem; }
+    .pdpi-figure:nth-child(odd) { border-left: 0; }
+    .pdpi-figure:nth-child(n + 3) { border-top: 1px solid rgb(255 255 255 / 0.1); }
+    .pdpi-panel { padding: 1.15rem; }
+    .pdpi-bars, .pdpi-bars tbody, .pdpi-bars tr, .pdpi-bars th { display: block; width: 100%; }
+    .pdpi-bars th { padding: 0.55rem 0 0; }
+    .pdpi-bars td { padding: 0.15rem 0 0.35rem; min-height: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pdpi-meter span, .pdpi-action, .pdpi-figure, .pdpi-todo a, .pdpi-content li { transition: none; }
+    .pdpi-action:active { transform: none; }
+}

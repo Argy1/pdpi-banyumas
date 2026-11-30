@@ -1,5 +1,6 @@
 # Logs
-logs
+# "/logs" hanya di akar; pola tanpa garis miring juga akan membuang backend/storage/logs.
+/logs
 *.log
 npm-debug.log*
 yarn-debug.log*

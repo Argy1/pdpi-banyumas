@@ -1,8 +1,8 @@
 # Rencana Konversi Web PDPI Banyumas
 
-Tanggal: 30 November 2026 · Status: **disetujui, Fase 0 dikerjakan**
+Tanggal: 30 November 2026 · Status: **Fase 0 sampai 4 dan Fase 6 selesai; Fase 5 menunggu data cabang**
 
-Dokumen pendamping: [data-pdpi-banyumas.md](data-pdpi-banyumas.md) (formulir data yang perlu dikirim).
+Dokumen pendamping: [data-pdpi-banyumas.md](data-pdpi-banyumas.md) (data yang sudah ada dan yang masih perlu).
 
 ## 1. Keputusan yang sudah disepakati
 
@@ -22,11 +22,13 @@ Dokumen pendamping: [data-pdpi-banyumas.md](data-pdpi-banyumas.md) (formulir dat
 
 ## 2. Kondisi saat ini
 
-- Web statis React 18, TypeScript, Vite, Tailwind. Tanpa backend dan database.
-- Isi masih berlabel PDPI Cabang Surakarta, dengan sisa data Jawa Timur.
+- Web publik React ada di `frontend/` dan mengambil semua data cabang dari API. Data contoh sudah dihapus dari kode.
+- Backend Laravel ada di `backend/`: panel admin di `/admin`, API publik di `/api/v1`, dan penyajian hasil build web beserta judul tiap halaman serta sitemap.
+- Nama, data, dan gambar cabang lama sudah tidak ada di kode. Komponen dan paket yang tidak dipakai sudah dihapus.
 - Jejak Lovable sudah dihapus.
-- PDF SK Surakarta, foto ketuanya, dan aset yang tidak terpakai sudah dihapus. Tombol unduh SK disembunyikan, foto ketua diganti logo PDPI.
-- Build dan cek tipe lolos; test hanya satu contoh kosong.
+- Test: backend 98 lolos (di SQLite dan MySQL 8.4), frontend 50 lolos. Lint, cek tipe, dan build lolos.
+- `npm audit` dan `composer audit`: tidak ada kerentanan yang diketahui.
+- Daftar di bagian 3 menggambarkan kondisi awal.
 
 ## 3. Daftar masalah yang harus diperbaiki
 
@@ -45,6 +47,7 @@ Kolom **Bukti**: *Browser* berarti sudah diuji di browser, *Kode* berarti terbac
 
 | ID | Masalah | Bukti | Perbaikan | Fase |
 |---|---|---|---|---|
+| B27 | Di HP, daftar pengurus tidak pernah muncul: bagiannya sekitar 15.000 px, sedangkan animasi menunggu 16% terlihat (ditemukan saat Fase 1) | Browser | Tampilkan begitu sebagian terlihat | 1 |
 | B05 | 40 kelas warna transparan (74 pemakaian, 21 file) tidak menghasilkan CSS. Teks deskripsi di bagian atas halaman nyaris tak terbaca, navbar tembus pandang, banyak latar dan garis hilang. | Browser | Daftarkan nilai opasitas 4, 6, 7, 8, 9, 12, 14, 16, 18, 22, 24, 26, 38, 52, 58, 66, 72, 78, 82, 94, 97 di `tailwind.config.ts`, lalu periksa visual | 1 |
 | B06 | Pindah halaman lewat menu tidak kembali ke atas | Browser | Gulir ke atas setiap ganti rute | 1 |
 | B07 | Tabel Dokumen terpotong di HP (lebar 492 px dalam kotak 334 px), kolom aksi tidak terjangkau | Browser | Tampilan kartu di layar kecil | 1 |
@@ -135,7 +138,9 @@ Semua hanya-baca kecuali kontak.
 |---|---|
 | `GET /settings`, `/home` | Identitas dan isi beranda |
 | `GET /management`, `/young-members`, `/milestones` | Organisasi |
-| `GET /programs`, `/partners`, `/faqs`, `/galleries` | Konten pendukung |
+| `GET /programs`, `/faqs`, `/galleries` | Konten pendukung; mitra ikut dalam `/home` |
+| `GET /stats/{penempatan}` | Angka per halaman |
+| `GET /management/decree` | File SK, hanya bila diizinkan |
 | `GET /events`, `/events/{slug}` | Agenda, dengan cari, filter, halaman |
 | `GET /news`, `/news/{slug}` | Berita |
 | `GET /documents`, `/documents/{id}/download` | Dokumen |
@@ -166,12 +171,12 @@ Pencarian istilah wilayah dan data cabang lama menemukan **140 kemunculan di 32 
 
 Aset:
 
-| Tindakan | File |
+| Keadaan | File |
 |---|---|
-| Ganti | `keraton-solo.jpg`, empat gambar `carousel-*`, enam `anggota-muda-*` |
-| Tambah | Foto ketua dan PDF SK Banyumas, lewat panel admin |
 | Sudah dihapus (Fase 0) | PDF SK Surakarta, `ketua-pdpi.jpeg`, `ikon-surabaya.jpg`, `SK-Kepengurusan-PDPI-Jatim.doc`, `bg-kepengurusan.jpeg`, `patung-keris.jpg`, `logo-pdpi.png` |
-| Tetap | `logo-pdpi.jpg`, `logo-pdpi-hd.png`, `favicon.ico` |
+| Sudah dihapus (Fase 5) | `keraton-solo.jpg`, empat gambar `carousel-*`, enam `anggota-muda-*`, `logo-pdpi.jpg` |
+| Dipakai | `logo-pdpi-hd.png`, `favicon.ico` dan `apple-touch-icon.png` (dibuat ulang dari logo), `lirik-mars-pdpi.txt` |
+| Diunggah lewat admin | Foto beranda, kartu geser, ketua, galeri, logo mitra, audio dan partitur Mars, PDF SK |
 
 ## 8. Tahapan pengerjaan
 
@@ -188,67 +193,99 @@ Setiap fase diakhiri laporan hasil dan menunggu persetujuan sebelum lanjut.
 
 ### Fase 1. Memperbaiki tampilan publik (sedang)
 
-- [ ] B01, B05, B06, B07, B11, B12, B13
-- [ ] B10, B22, B24, B25
-- [ ] Test untuk pencarian, filter, dan halaman
+- [x] B01, B05, B06, B07, B11, B12, B13, B27
+- [x] B10 (sebagian, lihat bagian 2), B22, B24, B25
+- [x] Test untuk pencarian, filter, dan halaman
+- [x] Naik versi mayor React Router, Vite, dan Vitest (dikerjakan di Fase 6)
 
 **Selesai bila:** build, lint, dan test lolos; semua halaman diperiksa di desktop dan HP.
 
 ### Fase 2. Menyiapkan backend (sedang)
 
-- [ ] Pindahkan React ke `frontend/`, pasang Laravel di `backend/`
-- [ ] Database, migrasi, model, data awal
-- [ ] Akun admin dibuat lewat perintah; password diisi sendiri oleh Anda dan tidak disimpan di repo
+- [x] Pindahkan React ke `frontend/`, pasang Laravel di `backend/`
+- [x] Database, migrasi, model, data awal (diuji dari nol di MySQL 8.4)
+- [x] Akun admin dibuat lewat perintah; password diisi sendiri oleh Anda dan tidak disimpan di repo
+- [x] Database kerja `pdpi_banyumas` dibuat dan data SK serta kontak dimuat
+
+Catatan untuk fase berikutnya:
+
+- Nomor narahubung dan PDF SK tertutup secara bawaan (`show_contact_person`, `decree_is_public`).
+- File unggahan yang tertutup harus disimpan di penyimpanan privat, bukan `/storage` publik (Fase 3 dan 4).
 
 **Selesai bila:** migrasi berjalan dari nol dan test dasar lolos.
 
 ### Fase 3. Panel admin (besar)
 
-Menu: Dasbor · Berita · Event · Pengurus · Anggota Muda · Dokumen · Galeri · Program · Mitra · FAQ · Sejarah · Statistik · Pengaturan Cabang · Pesan Masuk.
+Menu: Dasbor · Berita · Event · Pengurus · Anggota Muda · Dokumen · Galeri · Program · Peta Jalan · Mitra · FAQ · Sejarah · Statistik · Pengaturan Cabang · Pesan Masuk.
 
-- [ ] Form dengan validasi, unggah file dengan batas jenis dan ukuran
-- [ ] Draf dan terbit untuk berita
+- [x] Form dengan validasi, unggah file dengan batas jenis dan ukuran
+- [x] Draf dan terbit untuk berita
 
 **Selesai bila:** setiap konten bisa ditambah, diubah, dan dihapus; `/admin` tertolak tanpa login.
 
+Batas unggahan: gambar JPG, PNG, WebP 10 MB (diperkecil otomatis di browser); dokumen PDF, Word, Excel 10 MB; audio MP3 12 MB. SVG ditolak.
+
+Catatan untuk Fase 4:
+
+- Dokumen dan SK tersimpan privat (`storage/app/private`). API hanya boleh memberikannya bila `is_published` atau `decree_is_public` aktif.
+- Isi berita berupa HTML dari editor; bersihkan (sanitasi) sebelum ditampilkan di web publik.
+- Nomor narahubung hanya dikirim API bila `show_contact_person` aktif.
+
 ### Fase 4. Menghubungkan web publik ke data (besar)
 
-- [ ] API pada bagian 6
-- [ ] React memakai API, dengan tampilan memuat, kosong, dan gagal
-- [ ] Halaman detail berita dan event, halaman galeri
-- [ ] B02, B03, B04, B08, B09, B15 sampai B21
+- [x] API pada bagian 6
+- [x] React memakai API, dengan tampilan memuat, kosong, dan gagal
+- [x] Halaman detail berita dan event, halaman galeri
+- [x] B02, B03, B04, B08, B09, B15 sampai B18, B21
+- [x] B19 dan B20 di sisi kode: audio, partitur, dan foto diambil dari admin. File aslinya menunggu Fase 5.
 
 **Selesai bila:** perubahan di admin langsung terlihat di web dan tidak ada lagi data contoh di kode.
 
+Catatan untuk Fase 5:
+
+- Unggah foto kartu geser, foto beranda, foto ketua, logo mitra, galeri, audio dan partitur Mars lewat admin.
+- Cocokkan "pokok bahasan" di halaman AD/ART dan teks sejarah nasional dengan dokumen resmi.
+- Tonggak sejarah lama tidak dipindahkan karena belum ada sumbernya; isi lewat menu Sejarah.
+
 ### Fase 5. Mengisi identitas dan data Banyumas (sedang, butuh data Anda)
 
-- [ ] Ganti seluruh identitas, teks, dan aset
-- [ ] Masukkan data resmi sebagai data awal
-- [ ] B14, B23, B26
+- [x] Ganti identitas, teks, dan ikon
+- [x] Hapus aset, komponen, dan paket yang tidak dipakai (B23)
+- [x] Satu sumber data kontak dan masa bakti (B14)
+- [x] Muat data resmi yang sudah diterima: identitas, kontak, pengurus, file SK (tertutup)
+- [x] Hapus data contoh anggota muda (B26, bagian kode)
+- [ ] Isi foto asli, sambutan ketua, dan data lain (lihat [data-pdpi-banyumas.md](data-pdpi-banyumas.md))
+- [ ] Profil anggota muda asli (B26)
+- [ ] Persetujuan isi oleh Anda
 
-**Selesai bila:** pencarian "Surakarta", "Solo", "Jatim", "Jawa Timur", "Moewardi", dan "Lamongan" tidak menemukan sisa data lama, kecuali fakta yang memang benar menurut data Anda; Anda menyetujui isi.
+**Selesai bila:** pencarian "Surakarta", "Solo", "Jatim", "Jawa Timur", "Moewardi", dan "Lamongan" tidak menemukan sisa data lama (sudah terpenuhi di kode); Anda menyetujui isi.
 
-Data boleh dikirim kapan saja. Fase 0 sampai 4 tidak menunggu data.
+Data boleh dikirim kapan saja, atau diisi sendiri lewat panel admin. Fase 6 bisa berjalan tanpa menunggunya.
 
 ### Fase 6. Pengujian akhir (sedang)
 
-- [ ] Test API, login admin, dan unggah file
-- [ ] Telusuri semua halaman dan alur admin di desktop dan HP
-- [ ] Keamanan: mode debug mati, batas percobaan login, batas kirim formulir, validasi unggahan
-- [ ] Kecepatan dan ukuran gambar
+- [x] Test API, login admin, dan unggah file
+- [x] Telusuri semua halaman dan alur admin di desktop dan HP
+- [x] Keamanan: contoh pengaturan produksi dengan debug mati, batas percobaan login, batas kirim formulir, validasi unggahan, header pelindung, akses lintas domain ditutup
+- [x] Kecepatan dan ukuran gambar: foto diperkecil otomatis, logo diringankan, file build disimpan browser (kunjungan pertama sekitar 170 KB di Apache)
 
 **Selesai bila:** tidak ada masalah kritis atau tinggi yang tersisa.
 
+Naik versi: Vite 8, Vitest 5, React Router 7, jsdom 28; plugin React diganti ke `@vitejs/plugin-react`.
+
 ### Fase 7. Hosting dan serah terima (sedang)
 
-- [ ] Pilih hosting, pasang domain dan HTTPS
+- [ ] Pilih hosting, pasang domain dan HTTPS (termasuk pengalihan dari http)
+- [ ] Salin `backend/.env.production.example` menjadi `.env` di server
+- [ ] Bila di belakang proxy atau CDN: atur proxy tepercaya, supaya batas kirim formulir dihitung per pengunjung
+- [ ] Bila memakai Nginx: tiru aturan `public/.htaccess` (tolak skrip di `/storage`, simpan lama file `/web`, kompresi)
 - [ ] Unggah, migrasi database, tautkan penyimpanan
 - [ ] Cadangan database dan file otomatis
 - [ ] Panduan singkat pemakaian admin dan cara memperbarui web
 
 | | cPanel | VPS |
 |---|---|---|
-| Syarat | PHP 8.3 ke atas, ekstensi `intl`, `pdo_mysql`, `mbstring`, `openssl`, `fileinfo`, `gd`, `zip`; MySQL 8; akses terminal sangat disarankan | Nginx, PHP-FPM, MySQL |
+| Syarat | PHP 8.3 ke atas, ekstensi `intl`, `pdo_mysql`, `mbstring`, `openssl`, `fileinfo`, `gd`, `zip`; `upload_max_filesize` minimal 12M dan `post_max_size` minimal 16M; MySQL 8; akses terminal sangat disarankan | Nginx, PHP-FPM, MySQL |
 | Kelebihan | Murah, perawatan ringan | Kendali penuh, pembaruan lebih mudah |
 | Kekurangan | Bergantung dukungan penyedia | Perlu merawat server sendiri |
 
@@ -270,6 +307,8 @@ Akun anggota, pendaftaran dan pembayaran event di dalam web, langganan newslette
 
 | No | Pertanyaan | Saran saya |
 |---|---|---|
-| Q4 | Tombol "Login" di menu publik? | Hapus; admin membuka `/admin` |
+| Q1 | Nama "Cabang Banyumas" atau "Korwil"? SK menyebut penyesuaian dalam 1 tahun | Pakai "Cabang Banyumas"; ubah lewat admin bila sudah ditetapkan |
+| Q2 | Nomor narahubung boleh tampil di web? | Tetap tersembunyi sampai yang bersangkutan setuju |
+| Q3 | File SK boleh diunduh pengunjung? | Tetap tertutup karena memuat tanda tangan dan nomor anggota |
 | Q5 | Pesan kontak juga diteruskan ke email? Perlu akun SMTP | Simpan di panel dulu, email menyusul saat hosting siap |
 | Q6 | Sudah punya domain? | Tentukan sebelum Fase 7 |

@@ -1,0 +1,29 @@
+{
+  "settings": {
+    "name": "PDPI Cabang Contoh",
+    "short_name": "PDPI Contoh",
+    "address": "Jl. Contoh No. 1, Kota Contoh",
+    "email": "sekretariat@example.test",
+    "contact_person_name": "Narahubung Contoh",
+    "contact_person_phone": "080000000000",
+    "show_contact_person": false
+  },
+  "management_periods": [
+    {
+      "label": "2030-2033",
+      "start_year": 2030,
+      "end_year": 2033,
+      "decree_number": "CONTOH/001",
+      "decree_issuer": "Penerbit Contoh",
+      "decree_date": "2030-01-15",
+      "decree_file": null,
+      "decree_is_public": false,
+      "is_active": true,
+      "members": [
+        { "division": "Pengurus Inti", "position": "Ketua", "name": "dr. Contoh Satu" },
+        { "division": "Pengurus Inti", "position": "Sekretaris", "name": "dr. Contoh Dua" },
+        { "division": "Bidang Contoh", "position": "Ketua", "name": "dr. Contoh Satu" }
+      ]
+    }
+  ]
+}
