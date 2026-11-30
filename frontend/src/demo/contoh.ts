@@ -12,6 +12,11 @@ import type {
   Settings,
 } from "@/lib/api";
 import type { DemoMessage } from "@/demo/store";
+// Gambar ilustrasi dari web versi lama; hanya ikut ke build demo.
+import gambarBerita from "@/demo/gambar/berita.jpg";
+import gambarEvent from "@/demo/gambar/event.jpg";
+import gambarKontak from "@/demo/gambar/kontak.jpg";
+import gambarPengurus from "@/demo/gambar/pengurus.jpg";
 
 export const contohSettings: Settings = {
   name: "PDPI Cabang Banyumas",
@@ -109,14 +114,30 @@ export function gambar(judul: string, warna = "#0e1d34") {
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 
-function berita(slug: string, title: string, category: string, categoryLabel: string, hariLalu: number, warna: string): NewsDetail {
+const kartu = (title: string, subtitle: string, description: string, url: string, imageUrl: string) => ({
+  title,
+  subtitle,
+  description: `Ilustrasi · ${description}`,
+  url,
+  imageUrl,
+});
+
+/** Kartu geser beranda; dipakai selama data asli belum punya foto sendiri. */
+export const contohHeroCards: Settings["heroCards"] = [
+  kartu("Pengurus", "Susunan Pengurus", "Pengurus masa bakti berjalan.", "/pengurus", gambarPengurus),
+  kartu("Event", "Agenda Kegiatan Ilmiah", "Seminar, workshop, dan pengabdian.", "/event", gambarEvent),
+  kartu("Berita", "Editorial dan Publikasi", "Kabar organisasi dan kegiatan.", "/berita", gambarBerita),
+  kartu("Kontak", "Hubungi Sekretariat", "Terhubung ke sekretariat cabang.", "/kontak", gambarKontak),
+];
+
+function berita(slug: string, title: string, category: string, categoryLabel: string, hariLalu: number, coverUrl: string): NewsDetail {
   return {
     slug,
     title,
     category,
     categoryLabel,
     excerpt: "Berita contoh untuk memperlihatkan tampilan daftar dan halaman baca.",
-    coverUrl: gambar(categoryLabel, warna),
+    coverUrl,
     author: "Penulis contoh",
     publishedAt: dalam(-hariLalu),
     bodyHtml:
@@ -125,10 +146,10 @@ function berita(slug: string, title: string, category: string, categoryLabel: st
 }
 
 export const contohNews: NewsDetail[] = [
-  berita("contoh-rapat-kerja", "Contoh: Rapat Kerja Pengurus Cabang", "organisasi", "Organisasi", 3, "#0e1d34"),
-  berita("contoh-kuliah-ilmiah", "Contoh: Kuliah Ilmiah Penyakit Paru Obstruktif", "ilmiah", "Ilmiah", 12, "#0f5c63"),
-  berita("contoh-hari-tbc", "Contoh: Peringatan Hari Tuberkulosis", "kegiatan", "Kegiatan", 25, "#1d4e89"),
-  berita("contoh-bakti-sosial", "Contoh: Bakti Sosial Pemeriksaan Paru", "pengabdian", "Pengabdian", 40, "#5b3f12"),
+  berita("contoh-rapat-kerja", "Contoh: Rapat Kerja Pengurus Cabang", "organisasi", "Organisasi", 3, gambarPengurus),
+  berita("contoh-kuliah-ilmiah", "Contoh: Kuliah Ilmiah Penyakit Paru Obstruktif", "ilmiah", "Ilmiah", 12, gambarEvent),
+  berita("contoh-buletin", "Contoh: Buletin Kesehatan Paru", "kegiatan", "Kegiatan", 25, gambarBerita),
+  berita("contoh-layanan", "Contoh: Layanan Informasi Sekretariat", "organisasi", "Organisasi", 40, gambarKontak),
 ];
 
 function dokumen(id: number, title: string, category: string, categoryLabel: string, date: string): DocumentItem {
@@ -153,17 +174,15 @@ export const contohDocuments: DocumentItem[] = [
 ];
 
 export const contohGalleries: GalleryItem[] = [
-  ["Simposium", "Ilmiah", "#0e1d34"],
-  ["Pelatihan", "Ilmiah", "#0f5c63"],
-  ["Rapat Pengurus", "Organisasi", "#1d4e89"],
-  ["Penyuluhan", "Pengabdian", "#5b3f12"],
-  ["Bakti Sosial", "Pengabdian", "#274c3c"],
-  ["Temu Anggota", "Organisasi", "#3a2e5c"],
-].map(([title, category, warna], index) => ({
+  ["Simposium", "Ilmiah", gambarEvent],
+  ["Rapat Pengurus", "Organisasi", gambarPengurus],
+  ["Publikasi", "Ilmiah", gambarBerita],
+  ["Sekretariat", "Organisasi", gambarKontak],
+].map(([title, category, imageUrl], index) => ({
   id: index + 1,
   title: `Contoh: ${title}`,
   category,
-  imageUrl: gambar(title, warna),
+  imageUrl,
   takenOn: null,
 }));
 

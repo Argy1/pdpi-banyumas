@@ -23,6 +23,7 @@ import {
   contohEvents,
   contohFaqs,
   contohGalleries,
+  contohHeroCards,
   contohManagement,
   contohMessages,
   contohNews,
@@ -76,13 +77,16 @@ export function bacaData(teks: string): DemoData {
 
 const rows = <T,>(items: T[], nama: string): Row<T>[] => items.map((item, index) => ({ ...item, key: `${nama}-${index + 1}`, shown: true }));
 
+const denganKartu = (settings: Settings): Settings =>
+  settings.heroCards.length ? settings : { ...settings, heroCards: contohHeroCards };
+
 function dataAwal(): DemoState {
   const asli = bacaData(typeof __DEMO_DATA__ === "string" ? __DEMO_DATA__ : "");
   const period = (asli.management ?? contohManagement).period;
   const { members = [], uniqueMembers: _jumlah, ...masaBakti } = period ?? ({} as ManagementPeriod);
 
   return {
-    settings: asli.settings ?? contohSettings,
+    settings: denganKartu(asli.settings ?? contohSettings),
     period: period ? (masaBakti as DemoState["period"]) : null,
     members: rows(members, "pengurus"),
     news: rows(contohNews.map((item, index) => ({ ...item, featured: index === 0 })), "berita"),
@@ -100,7 +104,8 @@ function dataAwal(): DemoState {
   };
 }
 
-const KUNCI = "pdpi-demo-data";
+// Naikkan angkanya bila data awal berubah, supaya simpanan lama di browser tidak dipakai.
+const KUNCI = "pdpi-demo-data-2";
 
 function muat(): DemoState {
   try {
