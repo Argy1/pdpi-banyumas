@@ -125,7 +125,9 @@ Disiapkan di Fase 7. Satu domain: jalankan `npm run pasang`, lalu unggah folder 
 
 ## Versi demo untuk presentasi
 
-`npm run build:demo` di folder `frontend` membuat web tanpa server: isinya salinan tetap di dalam browser, formulir kontak tidak mengirim apa pun, dan panel admin tidak ikut. Di Vercel, Root Directory diisi `frontend`; pengaturan lainnya sudah ada di `frontend/vercel.json`.
+`npm run build:demo` di folder `frontend` membuat web tanpa server: isinya salinan tetap di dalam browser dan formulir kontak tidak mengirim apa pun. Di Vercel, Root Directory diisi `frontend`; pengaturan lainnya sudah ada di `frontend/vercel.json`.
+
+Di versi demo, `/admin` membuka panel admin tiruan (`frontend/src/demo/admin`): tombol Masuk menerima isian apa pun, dan perubahan hanya tersimpan di browser pengunjung sampai tab ditutup. Panel ini tidak ikut ke build biasa. Panel admin asli di server tetap memerlukan akun dan kata sandi.
 
 Tanpa pengaturan tambahan, nama dan isi yang tampil adalah contoh. Data asli diberikan lewat variabel `DEMO_DATA`, berupa JSON `{"settings": ..., "management": ...}` dari alamat `/api/v1/settings` dan `/api/v1/management`. Variabel itu disimpan di pengaturan Vercel, jangan di repositori. Siapa pun yang punya tautan demo bisa membaca isinya.
 

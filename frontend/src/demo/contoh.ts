@@ -11,6 +11,7 @@ import type {
   ProgramData,
   Settings,
 } from "@/lib/api";
+import type { DemoMessage } from "@/demo/store";
 
 export const contohSettings: Settings = {
   name: "PDPI Cabang Banyumas",
@@ -101,7 +102,9 @@ export const contohEvents: EventItem[] = [
 ];
 
 /** Gambar pengganti bertuliskan "Contoh", dalam warna web. */
-function gambar(tulisan: string, warna: string) {
+export function gambar(judul: string, warna = "#0e1d34") {
+  // Judul bisa diketik di admin demo, jadi tanda khusus XML diganti.
+  const tulisan = judul.slice(0, 34).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800"><rect width="1200" height="800" fill="${warna}"/><circle cx="980" cy="140" r="260" fill="#ffffff" fill-opacity="0.07"/><circle cx="160" cy="720" r="320" fill="#ffffff" fill-opacity="0.05"/><text x="600" y="390" text-anchor="middle" font-family="sans-serif" font-size="64" font-weight="700" fill="#ffffff">${tulisan}</text><text x="600" y="460" text-anchor="middle" font-family="sans-serif" font-size="32" fill="#ffffff" fill-opacity="0.75">Foto contoh</text></svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
@@ -174,6 +177,21 @@ export const contohPrograms: ProgramData = {
     { id: 2, year: 2027, quarter: 2, status: "rencana", statusLabel: "Rencana", task: "Contoh: pelaksanaan pelatihan pertama" },
   ],
 };
+
+const pesan = (nama: string, topic: string, message: string, hariLalu: number, status: DemoMessage["status"]): DemoMessage => ({
+  name: nama,
+  email: "pengirim@example.com",
+  topic,
+  message,
+  receivedAt: dalam(-hariLalu, 10),
+  status,
+});
+
+export const contohMessages: DemoMessage[] = [
+  pesan("Contoh: Pengirim A", "keanggotaan", "Pesan contoh: menanyakan syarat pendaftaran anggota.", 1, "baru"),
+  pesan("Contoh: Pengirim B", "kolaborasi", "Pesan contoh: menawarkan kerja sama penyuluhan kesehatan paru.", 4, "dibaca"),
+  pesan("Contoh: Pengirim C", "event", "Pesan contoh: menanyakan jadwal pelatihan berikutnya.", 9, "selesai"),
+];
 
 export const contohFaqs: Faq[] = [
   { id: 1, question: "Contoh: bagaimana cara menghubungi sekretariat?", answer: "Jawaban contoh. Admin dapat mengisi pertanyaan dan jawaban sendiri.", tag: "Contoh" },

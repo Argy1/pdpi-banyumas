@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { bacaData, demoRequest } from "@/demo/server";
+import { demoRequest } from "@/demo/server";
+import { bacaData } from "@/demo/store";
 import type { DocumentList, EventList, HomeData, NewsDetail, NewsList, Settings } from "@/lib/api";
 
 describe("versi demo", () => {

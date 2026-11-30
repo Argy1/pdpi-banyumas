@@ -141,8 +141,12 @@ export function Footer() {
 
         <div className="flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 sm:flex-row">
           <p className="text-xs text-white/35">© {new Date().getFullYear()} {name}. Semua hak dilindungi.</p>
-          {/* Peta situs dibuat Laravel, jadi tidak ada di versi demo. */}
-          {import.meta.env.VITE_DEMO !== "1" && (
+          {/* Peta situs dibuat Laravel; di versi demo diganti pintu ke panel admin tiruan. */}
+          {import.meta.env.VITE_DEMO === "1" ? (
+            <SmartLink href="/admin" className="text-xs font-semibold text-white/66 transition-colors hover:text-white">
+              Panel Admin (demo)
+            </SmartLink>
+          ) : (
             <a href="/sitemap.xml" className="text-xs text-white/35 transition-colors hover:text-white/65">
               Peta Situs
             </a>
