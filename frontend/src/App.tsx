@@ -1,6 +1,7 @@
 import { QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { ScrollManager } from "@/components/pdpi/ScrollManager";
+import { DemoBanner } from "@/demo/DemoBanner";
 import { createQueryClient } from "@/lib/query-client";
 import Index from "./pages/Index.tsx";
 import TentangPage from "./pages/TentangPage.tsx";
@@ -27,6 +28,7 @@ const App = () => (
   <QueryClientProvider client={queryClient}>
     <BrowserRouter>
       <ScrollManager />
+      {import.meta.env.VITE_DEMO === "1" && <DemoBanner />}
       <Routes>
         <Route path="/" element={<Index />} />
         <Route path="/beranda" element={<Index />} />

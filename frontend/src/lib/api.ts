@@ -200,6 +200,12 @@ export class ApiError extends Error {
 const BASE = "/api/v1";
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  // Versi demo tidak punya server; di build biasa baris ini dibuang oleh Vite.
+  if (import.meta.env.VITE_DEMO === "1") {
+    const { demoRequest } = await import("@/demo/server");
+    return demoRequest<T>(path, init);
+  }
+
   let response: Response;
   try {
     response = await fetch(`${BASE}${path}`, { ...init, headers: { Accept: "application/json", ...init?.headers } });

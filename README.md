@@ -123,6 +123,12 @@ Disiapkan di Fase 7. Satu domain: jalankan `npm run pasang`, lalu unggah folder 
 - PHP di server perlu `upload_max_filesize` minimal 12M dan `post_max_size` minimal 16M.
 - Aturan untuk Apache ada di `backend/public/.htaccess`. Nginx memerlukan aturan setara.
 
+## Versi demo untuk presentasi
+
+`npm run build:demo` di folder `frontend` membuat web tanpa server: isinya salinan tetap di dalam browser, formulir kontak tidak mengirim apa pun, dan panel admin tidak ikut. Di Vercel, Root Directory diisi `frontend`; pengaturan lainnya sudah ada di `frontend/vercel.json`.
+
+Tanpa pengaturan tambahan, nama dan isi yang tampil adalah contoh. Data asli diberikan lewat variabel `DEMO_DATA`, berupa JSON `{"settings": ..., "management": ...}` dari alamat `/api/v1/settings` dan `/api/v1/management`. Variabel itu disimpan di pengaturan Vercel, jangan di repositori. Siapa pun yang punya tautan demo bisa membaca isinya.
+
 ## Keamanan
 
 Web publik hanya boleh memuat sumber yang tercantum di `CONTENT_POLICY` (`backend/app/Http/Controllers/WebController.php`). Bila menambah peta tertanam, video, analitik, atau huruf dari layanan lain, tambahkan sumbernya di sana; kalau tidak, browser akan memblokirnya.
