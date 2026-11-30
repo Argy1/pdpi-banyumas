@@ -1,4 +1,4 @@
-import { SearchX } from "lucide-react";
+import { BidangMotif } from "@/components/pdpi/Motif";
 
 type EmptyStateProps = {
   title: string;
@@ -7,19 +7,20 @@ type EmptyStateProps = {
   onAction?: () => void;
 };
 
+/** Keadaan kosong digambar sebagai kain yang belum dibatik: pita motif lalu bidang polos. */
 export function EmptyState({ title, description, actionLabel, onAction }: EmptyStateProps) {
   return (
-    <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-10 text-center">
-      <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-xl bg-slate-100 text-slate-500">
-        <SearchX size={20} />
+    <div className="overflow-hidden rounded-2xl border-2 border-garis bg-white">
+      <BidangMotif className="h-16 w-full" />
+      <div className="px-6 py-8">
+        <p className="font-judul text-2xl font-extrabold">{title}</p>
+        <p className="mt-2 max-w-[52ch] text-redup">{description}</p>
+        {actionLabel && onAction ? (
+          <button type="button" onClick={onAction} className="tombol tombol-wulung mt-5">
+            {actionLabel}
+          </button>
+        ) : null}
       </div>
-      <p className="mt-3 font-display text-2xl font-bold text-navy">{title}</p>
-      <p className="mx-auto mt-2 max-w-xl text-sm text-slate-brand">{description}</p>
-      {actionLabel && onAction ? (
-        <button onClick={onAction} className="mt-4 rounded-xl bg-navy px-4 py-2 text-sm font-semibold text-white">
-          {actionLabel}
-        </button>
-      ) : null}
     </div>
   );
 }

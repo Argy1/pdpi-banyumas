@@ -28,8 +28,8 @@ Dokumen ini ikut repositori publik, jadi jangan menulis data asli di sini.
 
 | Data | Rincian | Menu admin |
 |---|---|---|
-| Foto utama beranda | Foto khas Banyumas, mendatar, lebar minimal 1920 px, boleh dipakai | Pengaturan Cabang, Beranda |
-| Foto empat kartu geser | Pengurus, Event, Berita, Kontak; tegak lebih pas | Pengaturan Cabang, Beranda |
+| Agenda mendatang | Judul, tanggal, jam, tempat, dan tautan pendaftaran; ini isi utama beranda | Event |
+| Berita pertama dengan foto sampul | Foto kegiatan mendatar | Berita |
 | Foto ketua | Tegak, wajah di bagian atas | Pengaturan Cabang, Ketua |
 | Sambutan ketua dan satu kutipan | Teks dari ketua sendiri | Pengaturan Cabang, Ketua |
 

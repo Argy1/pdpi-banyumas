@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Calendar, MapPin, MonitorSmartphone, Users, Award } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useParams } from "react-router-dom";
 import { PageShell } from "@/components/pdpi/PageShell";
 import { PageHero } from "@/components/pdpi/PageHero";
@@ -20,7 +20,7 @@ export default function EventDetailPage() {
   if (!event) {
     return (
       <PageShell title="Event">
-        <div className="mx-auto max-w-3xl px-5 py-24">
+        <div className="wadah py-16">
           {query.isError ? <ErrorState onRetry={() => query.refetch()} /> : <LoadingState label="Memuat agenda…" />}
         </div>
       </PageShell>
@@ -29,68 +29,60 @@ export default function EventDetailPage() {
 
   const description = paragraphs(event.description);
   const facts = [
-    { icon: Calendar, label: "Waktu", value: formatSchedule(event.startsAt, event.endsAt) },
-    { icon: MapPin, label: "Tempat", value: eventPlace(event) },
-    { icon: MonitorSmartphone, label: "Format", value: event.formatLabel },
-    { icon: Users, label: "Kuota", value: event.quota ? `${event.quota.toLocaleString("id-ID")} peserta` : null },
-    { icon: Award, label: "SKP", value: event.skp ? event.skp.toLocaleString("id-ID") : null },
+    { label: "Waktu", value: formatSchedule(event.startsAt, event.endsAt) },
+    { label: "Tempat", value: eventPlace(event) },
+    { label: "Format", value: event.formatLabel },
+    { label: "Kuota", value: event.quota ? `${event.quota.toLocaleString("id-ID")} peserta` : null },
+    { label: "SKP", value: event.skp ? event.skp.toLocaleString("id-ID") : null },
   ];
 
   return (
     <PageShell title={event.title} description={description[0]}>
       <PageHero
         config={{
-          label: event.categoryLabel,
           title: event.title,
-          description: formatSchedule(event.startsAt, event.endsAt),
-          breadcrumbs: [{ label: "Beranda", href: "/" }, { label: "Event", href: "/event" }, { label: event.categoryLabel }],
+          description: event.categoryLabel,
+          breadcrumbs: [{ label: "Beranda", href: "/" }, { label: "Agenda", href: "/event" }, { label: event.categoryLabel }],
         }}
       />
 
-      <div className="bg-white px-5 py-12 sm:px-8">
-        <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[7fr_5fr]">
-          <div>
-            {event.posterUrl ? <img src={event.posterUrl} alt={`Poster ${event.title}`} className="mb-8 w-full rounded-3xl shadow-soft" /> : null}
-            <h2 className="font-display text-2xl font-bold text-navy">Tentang Kegiatan</h2>
-            <div className="mt-4 space-y-4">
-              {(description.length ? description : ["Keterangan lebih lanjut akan disampaikan oleh panitia."]).map((text, index) => (
-                <p key={index} className="text-[15px] leading-relaxed text-slate-brand">
-                  {text}
-                </p>
-              ))}
-            </div>
-            <SmartLink href="/event" className="mt-10 inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-navy hover:border-teal/35 hover:text-teal">
-              <ArrowLeft size={15} aria-hidden />
-              Kembali ke Event
-            </SmartLink>
-          </div>
-
-          <aside className="h-fit rounded-3xl border border-slate-200 bg-ivory p-6 shadow-soft">
-            <RegistrationBadge event={event} />
-            <dl className="mt-5 space-y-4">
-              {facts.map(({ icon: Icon, label, value }) =>
-                value ? (
-                  <div key={label} className="flex items-start gap-3">
-                    <Icon size={17} className="mt-0.5 shrink-0 text-teal" aria-hidden />
-                    <div>
-                      <dt className="text-xs uppercase tracking-wider text-slate-brand">{label}</dt>
-                      <dd className="text-sm font-semibold text-navy">{value}</dd>
-                    </div>
-                  </div>
-                ) : null,
-              )}
-            </dl>
-            {event.registrationUrl ? (
-              <SmartLink href={event.registrationUrl} className="mt-6 flex items-center justify-center gap-2 rounded-xl bg-navy px-5 py-3 text-sm font-semibold text-white">
-                Daftar Sekarang
-                <ArrowRight size={15} aria-hidden />
-              </SmartLink>
-            ) : (
-              <SmartLink href="/kontak?topic=event" className="mt-6 flex justify-center rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-navy">
-                Tanya Panitia
-              </SmartLink>
+      <div className="wadah grid gap-8 pb-12 xl:grid-cols-[1.4fr_1fr]">
+        <aside className="di-gelap h-fit rounded-3xl bg-wulung p-6 text-white xl:order-2">
+          <RegistrationBadge event={event} />
+          <dl className="mt-5 space-y-4">
+            {facts.map(({ label, value }) =>
+              value ? (
+                <div key={label}>
+                  <dt className="text-sm text-white/72">{label}</dt>
+                  <dd className="text-lg font-bold">{value}</dd>
+                </div>
+              ) : null,
             )}
-          </aside>
+          </dl>
+          {event.registrationUrl ? (
+            <SmartLink href={event.registrationUrl} className="tombol tombol-kunyit mt-6 w-full">
+              Daftar Sekarang
+              <ArrowRight size={18} aria-hidden />
+            </SmartLink>
+          ) : (
+            <SmartLink href="/kontak?topic=event" className="tombol tombol-terang mt-6 w-full">
+              Tanya panitia
+            </SmartLink>
+          )}
+        </aside>
+
+        <div>
+          {event.posterUrl ? <img src={event.posterUrl} alt={`Poster ${event.title}`} className="mb-8 w-full rounded-3xl" /> : null}
+          <h2 className="text-[1.75rem]">Tentang kegiatan</h2>
+          <div className="mt-4 max-w-[68ch] space-y-4">
+            {(description.length ? description : ["Keterangan lebih lanjut akan disampaikan oleh panitia."]).map((text, index) => (
+              <p key={index}>{text}</p>
+            ))}
+          </div>
+          <SmartLink href="/event" className="tombol tombol-garis mt-9">
+            <ArrowLeft size={17} aria-hidden />
+            Kembali ke agenda
+          </SmartLink>
         </div>
       </div>
     </PageShell>

@@ -64,3 +64,10 @@ export function eventPlace(event: { venue: string | null; city: string | null; f
   const place = [event.venue, event.city].filter(Boolean).join(", ");
   return place || (event.format === "online" ? "Daring" : "Lokasi menyusul");
 }
+
+const shortFormat = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short", timeZone: TIME_ZONE });
+
+/** Tanggal pendek untuk baris agenda, misalnya "21 Jan". */
+export function shortDate(value: string) {
+  return shortFormat.format(new Date(value));
+}

@@ -56,15 +56,15 @@ class BrandColorsTest extends TestCase
 
     public function test_ubah_hsl_ke_hex(): void
     {
-        $this->assertSame('#0e1d34', BrandColors::token('navy'));
-        $this->assertSame('#208873', BrandColors::token('teal'));
-        $this->assertSame('#f7f5f3', BrandColors::token('ivory'));
+        $this->assertSame('#6a2515', BrandColors::token('soga'));
+        $this->assertSame('#1f3d7a', BrandColors::token('wedelan'));
+        $this->assertSame('#fbfbf9', BrandColors::token('mori'));
     }
 
     public function test_teks_putih_terbaca_di_warna_tombol(): void
     {
-        // Filament baru memakai teal tua untuk tombol bila kontrasnya cukup (WCAG AA 4,5:1);
-        // bila tidak, ia jatuh ke hijau mint.
+        // Filament memakai warna tua untuk tombol bila kontrasnya cukup (WCAG AA 4,5:1);
+        // bila tidak, ia jatuh ke warna muda.
         foreach ([500, 600] as $shade) {
             $this->assertGreaterThanOrEqual(4.5, $this->contrastWithWhite(BrandColors::primary()[$shade]), "Tingkat {$shade}");
         }

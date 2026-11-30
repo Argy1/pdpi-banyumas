@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Activity, ArrowRight, BriefcaseBusiness, FlaskConical, GraduationCap, LayoutGrid } from "lucide-react";
 import { PageShell } from "@/components/pdpi/PageShell";
 import { PageHero } from "@/components/pdpi/PageHero";
 import { SectionShell } from "@/components/pdpi/SectionShell";
@@ -11,12 +10,7 @@ import { usePrograms, useSiteName, useStats } from "@/hooks/use-api";
 import type { Program, RoadmapItem } from "@/lib/api";
 import { matchesQuery } from "@/lib/pdpi-data-utils";
 
-const pillarIcons: Record<string, typeof GraduationCap> = {
-  Pendidikan: GraduationCap,
-  Ilmiah: FlaskConical,
-  Pengabdian: Activity,
-  Kemitraan: BriefcaseBusiness,
-};
+const pilar = ["Pendidikan", "Ilmiah", "Pengabdian", "Kemitraan"];
 
 type Tab = "katalog" | "roadmap" | "impact";
 
@@ -25,6 +19,12 @@ const detailFields = [
   ["outcome", "Outcome"],
   ["beneficiary", "Penerima"],
 ] as const;
+
+const tonaStatus: Record<string, string> = {
+  berjalan: "bg-kunyit-muda text-kunyit-tua",
+  rencana: "bg-wedelan-pucat text-wedelan",
+  selesai: "bg-abu text-redup",
+};
 
 function Catalogue({ programs }: { programs: Program[] }) {
   const [query, setQuery] = useState("");
@@ -58,7 +58,7 @@ function Catalogue({ programs }: { programs: Program[] }) {
             label: "Pilar",
             value: pillar,
             onChange: setPillar,
-            options: [{ label: "Semua", value: "all" }, ...Object.keys(pillarIcons).map((item) => ({ label: item, value: item }))],
+            options: [{ label: "Semua", value: "all" }, ...pilar.map((item) => ({ label: item, value: item }))],
           },
           {
             key: "status",
@@ -81,31 +81,27 @@ function Catalogue({ programs }: { programs: Program[] }) {
       {filtered.length === 0 ? (
         <EmptyState title="Program tidak ditemukan" description="Coba ubah kata kunci atau filter pilar/status." actionLabel="Reset Filter" onAction={reset} />
       ) : (
-        <div className="grid gap-4 md:grid-cols-2">
-          {filtered.map((item) => {
-            const Icon = pillarIcons[item.pillar] ?? LayoutGrid;
-            return (
-              <article key={item.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-all hover:-translate-y-1 hover:shadow-card">
-                <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-teal/12 text-teal">
-                  <Icon size={18} aria-hidden />
-                </div>
-                <h3 className="mt-3 font-display text-2xl font-bold text-navy">{item.title}</h3>
-                <p className="mt-1 text-sm text-slate-brand">
-                  Pilar {item.pillar} • Status {item.statusLabel}
-                </p>
-                <div className="mt-4 grid gap-2 sm:grid-cols-3">
-                  {detailFields.map(([field, label]) =>
-                    item[field] ? (
-                      <div key={field} className="rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-dark">
-                        {label}: {item[field]}
-                      </div>
-                    ) : null,
-                  )}
-                </div>
-              </article>
-            );
-          })}
-        </div>
+        <ul className="border-t-2 border-garis">
+          {filtered.map((item) => (
+            <li key={item.id} className="border-b-2 border-garis py-5">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <h2 className="text-2xl">{item.title}</h2>
+                <span className={`cap ${tonaStatus[item.status] ?? "bg-abu text-redup"}`}>Status {item.statusLabel}</span>
+              </div>
+              <p className="mt-1 text-redup">Pilar {item.pillar}</p>
+              <dl className="mt-3 grid gap-x-8 gap-y-2 sm:grid-cols-3">
+                {detailFields.map(([field, label]) =>
+                  item[field] ? (
+                    <div key={field}>
+                      <dt className="text-sm text-redup">{label}</dt>
+                      <dd>{item[field]}</dd>
+                    </div>
+                  ) : null,
+                )}
+              </dl>
+            </li>
+          ))}
+        </ul>
       )}
     </div>
   );
@@ -115,23 +111,21 @@ function Roadmap({ items }: { items: RoadmapItem[] }) {
   const years = Array.from(new Set(items.map((item) => item.year)));
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-9">
       {years.map((year) => (
         <div key={year}>
-          <h2 className="font-display text-2xl font-bold text-navy">{year}</h2>
-          <div className="mt-3 grid gap-3">
+          <h2 className="text-3xl text-soga">{year}</h2>
+          <ul className="mt-3 border-t-2 border-garis">
             {items
               .filter((item) => item.year === year)
               .map((item) => (
-                <div key={item.id} className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-                  <div className="flex items-center justify-between">
-                    <p className="font-display text-xl font-bold text-navy">Triwulan {item.quarter}</p>
-                    <span className="rounded-full border border-teal/35 bg-teal/12 px-3 py-1 text-xs text-teal">{item.statusLabel}</span>
-                  </div>
-                  <p className="mt-2 text-sm text-slate-brand">{item.task}</p>
-                </div>
+                <li key={item.id} className="grid gap-2 border-b-2 border-garis py-4 sm:grid-cols-[9rem_1fr_auto] sm:items-baseline sm:gap-6">
+                  <p className="font-judul text-lg font-extrabold">Triwulan {item.quarter}</p>
+                  <p>{item.task}</p>
+                  <span className={`cap justify-self-start ${tonaStatus[item.status] ?? "bg-abu text-redup"}`}>{item.statusLabel}</span>
+                </li>
               ))}
-          </div>
+          </ul>
         </div>
       ))}
     </div>
@@ -140,24 +134,24 @@ function Roadmap({ items }: { items: RoadmapItem[] }) {
 
 function ImpactTable({ programs }: { programs: Program[] }) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-soft">
+    <div className="overflow-hidden rounded-2xl border-2 border-garis bg-white">
       {/* Di layar kecil tiap baris ditumpuk supaya tidak ada kolom yang terpotong. */}
-      <table className="block w-full text-left text-sm md:table">
-        <thead className="hidden bg-slate-50 md:table-header-group">
+      <table className="block w-full text-left md:table">
+        <thead className="hidden bg-wulung text-white md:table-header-group">
           <tr>
-            <th className="px-4 py-3 font-semibold text-slate-dark">Program</th>
-            <th className="px-4 py-3 font-semibold text-slate-dark">Output</th>
-            <th className="px-4 py-3 font-semibold text-slate-dark">Outcome</th>
-            <th className="px-4 py-3 font-semibold text-slate-dark">Penerima Manfaat</th>
+            <th className="px-4 py-3">Program</th>
+            <th className="px-4 py-3">Output</th>
+            <th className="px-4 py-3">Outcome</th>
+            <th className="px-4 py-3">Penerima Manfaat</th>
           </tr>
         </thead>
         <tbody className="block md:table-row-group">
           {programs.map((item) => (
-            <tr key={item.id} className="block border-t border-slate-100 py-2 md:table-row md:py-0">
-              <td className="block px-4 py-1 font-semibold text-slate-dark md:table-cell md:py-3 md:font-normal">{item.title}</td>
+            <tr key={item.id} className="block border-t-2 border-garis py-2 md:table-row md:py-0">
+              <td className="block px-4 py-1 font-bold md:table-cell md:py-3">{item.title}</td>
               {detailFields.map(([field, label]) => (
-                <td key={field} className="block px-4 py-1 text-slate-brand md:table-cell md:py-3">
-                  <span className="font-semibold md:hidden">{label}: </span>
+                <td key={field} className="block px-4 py-1 text-redup md:table-cell md:py-3">
+                  <span className="font-bold md:hidden">{label}: </span>
                   {item[field] || "-"}
                 </td>
               ))}
@@ -189,9 +183,9 @@ export default function ProgramPage() {
   ];
 
   const tabs = [
-    { id: "katalog" as const, label: "Katalog Program", icon: LayoutGrid },
-    ...(roadmap.length ? [{ id: "roadmap" as const, label: "Roadmap", icon: ArrowRight }] : []),
-    ...(programs.length ? [{ id: "impact" as const, label: "Matriks Dampak", icon: Activity }] : []),
+    { id: "katalog" as const, label: "Katalog Program" },
+    ...(roadmap.length ? [{ id: "roadmap" as const, label: "Peta Jalan" }] : []),
+    ...(programs.length ? [{ id: "impact" as const, label: "Matriks Dampak" }] : []),
   ];
   const tab = tabs.some((item) => item.id === activeTab) ? activeTab : "katalog";
 
@@ -199,43 +193,32 @@ export default function ProgramPage() {
     <PageShell title="Program Kerja" description={`Program kerja ${name}.`}>
       <PageHero
         config={{
-          label: "Program",
-          title: `Program Kerja ${name}`,
+          title: "Program kerja",
           description: "Program disusun berdasarkan empat pilar: Pendidikan, Ilmiah, Pengabdian, dan Kemitraan.",
-          breadcrumbs: [{ label: "Beranda", href: "/" }, { label: "Program" }],
+          breadcrumbs: [{ label: "Beranda", href: "/" }, { label: "Profil", href: "/tentang" }, { label: "Program Kerja" }],
           stats,
-          cta: { label: "Jelajahi Katalog", href: "#katalog" },
-          secondaryCta: { label: "Kolaborasi Program", href: "/kontak?topic=kolaborasi" },
+          secondaryCta: { label: "Kolaborasi program", href: "/kontak?topic=kolaborasi" },
         }}
       />
 
-      {tabs.length > 1 ? (
-        <SectionShell tone="white">
-          <div className="flex flex-wrap gap-2">
-            {tabs.map((item) => {
-              const Icon = item.icon;
-              const isActive = tab === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-pressed={isActive}
-                  onClick={() => setActiveTab(item.id)}
-                  className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold transition-all ${
-                    isActive ? "bg-navy text-white" : "border border-slate-200 bg-white text-slate-dark hover:border-teal/35 hover:text-teal"
-                  }`}
-                >
-                  <Icon size={14} aria-hidden />
-                  {item.label}
-                </button>
-              );
-            })}
+      <SectionShell className="[&>div]:!pt-0">
+        {tabs.length > 1 ? (
+          <div className="mb-6 flex flex-wrap gap-2.5">
+            {tabs.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={tab === item.id}
+                onClick={() => setActiveTab(item.id)}
+                className={`tombol ${tab === item.id ? "tombol-wulung" : "tombol-garis"}`}
+              >
+                {item.label}
+              </button>
+            ))}
           </div>
-        </SectionShell>
-      ) : null}
+        ) : null}
 
-      <SectionShell tone="ivory">
-        <div id="katalog" className="scroll-mt-28">
+        <div id="katalog">
           <QueryView query={query}>
             {() =>
               tab === "roadmap" ? <Roadmap items={roadmap} /> : tab === "impact" ? <ImpactTable programs={programs} /> : <Catalogue programs={programs} />

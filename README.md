@@ -98,6 +98,10 @@ Lalu buka `http://localhost:8000`. Ulangi `npm run pasang` setiap kali kode tamp
 | `npm test` | Menjalankan test |
 | `npm run lint` | Memeriksa gaya kode |
 
+## Desain
+
+Sistem desain web publik (warna, huruf, susunan, komponen) dicatat di `DESIGN.md`; kebutuhan produk di `PRODUCT.md`. Warna di `frontend/src/index.css` harus sama dengan panel admin (`backend/app/Support/BrandColors.php`); test backend menjaganya.
+
 ## Isi web dari panel admin
 
 Bagian yang datanya belum diisi tidak ditampilkan.
@@ -105,7 +109,8 @@ Bagian yang datanya belum diisi tidak ditampilkan.
 | Tampil di web | Diisi lewat |
 |---|---|
 | Nama, kontak, media sosial, tautan keanggotaan | Pengaturan Cabang |
-| Foto dan kartu geser beranda, sambutan ketua, sejarah cabang, visi, misi, Mars | Pengaturan Cabang |
+| Sambutan ketua, sejarah cabang, visi, misi, Mars | Pengaturan Cabang |
+| Acara utama di beranda | Event; acara terdekat tampil paling besar |
 | Pengurus dan tombol unduh SK | Pengurus (SK hanya bila diizinkan) |
 | Berkas AD/ART | Dokumen, kategori Tata Kelola, judul memuat "AD", "ART", atau "Anggaran Dasar" |
 | Angka di beranda dan bagian atas halaman | Statistik, sesuai penempatannya |

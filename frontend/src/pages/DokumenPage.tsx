@@ -1,4 +1,4 @@
-import { Download, FileSpreadsheet } from "lucide-react";
+import { Download } from "lucide-react";
 import { PageShell } from "@/components/pdpi/PageShell";
 import { PageHero } from "@/components/pdpi/PageHero";
 import { SectionShell } from "@/components/pdpi/SectionShell";
@@ -41,18 +41,15 @@ export default function DokumenPage() {
     <PageShell title="Dokumen" description={`Dokumen resmi ${name}.`}>
       <PageHero
         config={{
-          label: "Dokumen",
-          title: "Pusat Dokumen dan Arsip Resmi Cabang",
+          title: "Dokumen cabang",
           description: "Dokumen organisasi, pedoman klinis, dan formulir administratif yang dibagikan oleh sekretariat.",
           breadcrumbs: [{ label: "Beranda", href: "/" }, { label: "Dokumen" }],
           stats: query.data?.stats,
-          cta: { label: "Lihat Daftar Dokumen", href: "#list-dokumen" },
-          secondaryCta: { label: "Ajukan Dokumen", href: "/kontak?topic=dokumen" },
         }}
       />
 
-      <SectionShell tone="ivory">
-        <div id="list-dokumen" className="scroll-mt-28 space-y-4">
+      <SectionShell className="[&>div]:!pt-0">
+        <div id="list-dokumen" className="space-y-4">
           <FilterBar
             query={search}
             onQueryChange={setSearch}
@@ -84,56 +81,38 @@ export default function DokumenPage() {
                     <EmptyState title="Belum ada dokumen" description="Dokumen akan tampil setelah dibagikan oleh sekretariat." />
                   )
                 ) : (
-                  <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-soft">
-                    {/* Di layar kecil tiap baris ditumpuk supaya tombol aksi tidak terpotong. */}
-                    <table className="block w-full text-left text-sm md:table">
-                      <thead className="hidden bg-slate-50 text-slate-dark md:table-header-group">
-                        <tr>
-                          <th className="px-4 py-3 font-semibold">Dokumen</th>
-                          <th className="px-4 py-3 font-semibold">Kategori</th>
-                          <th className="px-4 py-3 font-semibold">Berkas</th>
-                          <th className="px-4 py-3 font-semibold">Aksi</th>
-                        </tr>
-                      </thead>
-                      <tbody className="block md:table-row-group">
-                        {data.map((doc) => (
-                          <tr key={doc.id} className="block border-t border-slate-100 py-2 md:table-row md:py-0">
-                            <td className="block px-4 py-1 md:table-cell md:py-3">
-                              <p className="font-semibold text-slate-dark">{doc.title}</p>
-                              <p className="text-xs text-slate-light">{formatDate(doc.date)}</p>
-                            </td>
-                            <td className="block px-4 py-1 text-slate-brand md:table-cell md:py-3">{doc.categoryLabel}</td>
-                            <td className="block px-4 py-1 text-slate-brand md:table-cell md:py-3">
-                              {[doc.fileType?.toUpperCase(), formatFileSize(doc.fileSize), doc.version].filter(Boolean).join(" • ")}
-                            </td>
-                            <td className="block px-4 py-2 md:table-cell md:py-3">
-                              <SmartLink href={doc.downloadUrl} aria-label={`Unduh ${doc.title}`} className="inline-flex items-center gap-1 rounded-lg bg-navy px-2.5 py-1 text-xs font-semibold text-white">
-                                <Download size={12} aria-hidden />
-                                Unduh
-                              </SmartLink>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
+                  <ul className="border-t-2 border-garis">
+                    {data.map((doc) => (
+                      <li key={doc.id} className="flex flex-col gap-3 border-b-2 border-garis py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+                        <div className="min-w-0">
+                          <h2 className="text-xl [overflow-wrap:anywhere]">{doc.title}</h2>
+                          <p className="mt-1 text-sm text-redup">
+                            {[doc.categoryLabel, doc.fileType?.toUpperCase(), formatFileSize(doc.fileSize), doc.version, formatDate(doc.date)]
+                              .filter(Boolean)
+                              .join(" · ")}
+                          </p>
+                        </div>
+                        <SmartLink href={doc.downloadUrl} aria-label={`Unduh ${doc.title}`} className="tombol tombol-wulung shrink-0 self-start sm:self-center">
+                          <Download size={17} aria-hidden />
+                          Unduh
+                        </SmartLink>
+                      </li>
+                    ))}
+                  </ul>
                 )}
 
                 <Pagination page={meta.page} lastPage={meta.lastPage} onChange={(page) => setValue("page", String(page))} />
               </>
             )}
           </QueryView>
+        </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-            <p className="inline-flex items-center gap-1 font-semibold text-navy">
-              <FileSpreadsheet size={16} aria-hidden />
-              Permintaan Dokumen Khusus
-            </p>
-            <p className="mt-1 text-sm text-slate-brand">Ajukan dokumen untuk kebutuhan legal, audit, atau kerja sama eksternal.</p>
-            <SmartLink href="/kontak?topic=dokumen" className="mt-3 inline-flex rounded-lg bg-navy px-3 py-2 text-xs font-semibold text-white">
-              Ajukan Sekarang
-            </SmartLink>
-          </div>
+        <div className="mt-10 rounded-3xl bg-kunyit p-7">
+          <h2 className="text-2xl">Tidak menemukan dokumennya?</h2>
+          <p className="mt-2 max-w-[52ch]">Ajukan dokumen untuk kebutuhan legal, audit, atau kerja sama eksternal.</p>
+          <SmartLink href="/kontak?topic=dokumen" className="tombol tombol-wulung mt-4">
+            Ajukan dokumen
+          </SmartLink>
         </div>
       </SectionShell>
     </PageShell>

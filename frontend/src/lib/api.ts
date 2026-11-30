@@ -2,14 +2,6 @@
 
 export type Stat = { label: string; value: number; suffix: string | null };
 
-export type HeroCard = {
-  title: string;
-  subtitle: string | null;
-  description: string | null;
-  url: string;
-  imageUrl: string | null;
-};
-
 export type Settings = {
   name: string;
   shortName: string | null;
@@ -28,8 +20,6 @@ export type Settings = {
   social: { instagram: string | null; facebook: string | null; youtube: string | null; x: string | null };
   membershipUrl: string | null;
   logoUrl: string | null;
-  heroImageUrl: string | null;
-  heroCards: HeroCard[];
   chairman: {
     name: string | null;
     photoUrl: string | null;

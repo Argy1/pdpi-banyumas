@@ -21,7 +21,7 @@ export function SettingsPage() {
 
   return (
     <form onSubmit={submit} className="space-y-4">
-      <h1 className="font-display text-3xl font-bold text-navy">Pengaturan Cabang</h1>
+      <h1 className="font-judul text-3xl font-bold text-wulung">Pengaturan Cabang</h1>
 
       <div className="flex flex-wrap gap-2">
         {tabs.map((tab) => (
@@ -30,7 +30,7 @@ export function SettingsPage() {
             type="button"
             aria-pressed={tab.id === active.id}
             onClick={() => setParams({ tab: tab.id }, { replace: true })}
-            className={`rounded-lg px-4 py-2 text-sm font-semibold ${tab.id === active.id ? "bg-navy text-white" : "border border-ivory-deep bg-white text-slate-dark hover:text-teal"}`}
+            className={`rounded-lg px-4 py-2 text-sm font-semibold ${tab.id === active.id ? "bg-wulung text-white" : "border border-garis bg-white text-wulung hover:text-wedelan"}`}
           >
             {tab.label}
           </button>
@@ -50,14 +50,14 @@ export function SettingsPage() {
           };
           return (
             <div key={field.path}>
-              <label htmlFor={field.path} className="mb-1 block text-sm font-medium text-navy">
+              <label htmlFor={field.path} className="mb-1 block text-sm font-medium text-wulung">
                 {field.label}
               </label>
               {field.area ? <textarea {...props} rows={field.path === "mission" ? 7 : 3} /> : <input {...props} type={field.type ?? "text"} />}
             </div>
           );
         })}
-        <p className="text-xs text-slate-brand">Unggah foto, logo, dan Mars tersedia di panel admin asli.</p>
+        <p className="text-xs text-redup">Unggah foto, logo, dan Mars tersedia di panel admin asli.</p>
       </div>
 
       <div className="flex items-center gap-3">
@@ -65,7 +65,7 @@ export function SettingsPage() {
           Simpan
         </button>
         {saved && (
-          <p role="status" className="flex items-center gap-1.5 text-sm font-semibold text-teal">
+          <p role="status" className="flex items-center gap-1.5 text-sm font-semibold text-wedelan">
             <CheckCircle2 size={16} aria-hidden />
             Tersimpan di browser ini
           </p>

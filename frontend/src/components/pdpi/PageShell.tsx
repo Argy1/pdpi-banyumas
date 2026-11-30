@@ -14,10 +14,13 @@ export function PageShell({ children, title, description }: PageShellProps) {
   usePageMeta(title, description);
 
   return (
-    <div className="min-h-screen bg-ivory">
+    <div className="min-h-screen">
       <Navbar />
-      <main className="pt-20 md:pt-24">{children}</main>
-      <Footer />
+      {/* Ruang kiri untuk kepala kain dan tumpal; ruang bawah untuk bilah menu ponsel. */}
+      <div className="flex min-h-screen flex-col pb-[4.4rem] lg:pb-0 lg:pl-[calc(19rem+30px)]">
+        <main className="flex-1">{children}</main>
+        <Footer />
+      </div>
     </div>
   );
 }

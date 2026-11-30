@@ -1,0 +1,51 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Users
+
+Dokter paru dan anggota PDPI Cabang Banyumas adalah pengunjung utama. Mereka membuka web di sela praktik, sering lewat ponsel, untuk mencari agenda ilmiah, dokumen, susunan pengurus, dan berita organisasi. Masyarakat umum adalah pengunjung sekunder.
+
+## Product Purpose
+
+Web resmi cabang: satu tempat untuk agenda, dokumen, pengurus, berita, galeri, dan kontak sekretariat, yang diisi sendiri oleh satu admin lewat panel. Berhasil bila anggota cepat menemukan yang dicari dan web ini tidak tertukar dengan web pusat PDPI (klikpdpi.com).
+
+## Positioning
+
+Ini web cabang daerah Banyumas, bukan salinan web pusat: identitas daerahnya terlihat, dan isinya urusan anggota cabang ini.
+
+## Operating Context
+
+Frontend React (folder `frontend/`) membaca API Laravel (folder `backend/`). Halaman: beranda, tentang, sejarah, visi misi, AD/ART, Mars, pengurus, anggota muda, program, event, berita, galeri, dokumen, kontak. Bagian yang datanya belum diisi tidak ditampilkan. Ada versi demo tanpa server di Vercel untuk presentasi.
+
+## Capabilities and Constraints
+
+- Semua isi berasal dari panel admin; desain harus tetap rapi saat data masih sedikit atau kosong.
+- Nama menu dan susunan beranda boleh diubah. Alamat halaman yang sudah ada sebaiknya tetap berfungsi.
+- Web publik hanya memuat sumber yang diizinkan `CONTENT_POLICY` di backend (huruf dari Google Fonts, tanpa skrip luar).
+- Belum diputuskan: apakah panel admin ikut disesuaikan dengan desain baru.
+
+## Brand Commitments
+
+- Nama: PDPI Cabang Banyumas (Perhimpunan Dokter Paru Indonesia).
+- Logo resmi PDPI dipakai apa adanya. Hanya logo ini yang wajib dipertahankan.
+- Ciri khas Banyumas boleh dan sebaiknya diangkat sebagai pembeda.
+- Anti-acuan yang diminta pengguna: tampilan klikpdpi.com (blok logo di tengah, kartu geser melengkung, hijau tua dengan jingga, judul serif, menu berbentuk pil mengambang).
+
+## Evidence on Hand
+
+- Nyata: identitas dan alamat cabang, visi dan misi, 22 pengurus masa bakti berjalan (data lokal, tidak disimpan di repositori), logo PDPI.
+- Belum ada: foto kegiatan, foto ketua dan pengurus, sambutan, sejarah, berita, agenda, dokumen. Foto asli akan menyusul. Gambar ilustrasi lama hanya dipakai di versi demo.
+- Jangan mengarang angka, mitra, kutipan, atau peristiwa sebagai informasi resmi.
+
+## Product Principles
+
+1. Agenda, dokumen, dan pengurus dicapai dalam satu langkah dari beranda.
+2. Identitas Banyumas membedakan, tetapi kesan organisasi dokter tetap terjaga.
+3. Halaman kosong atau berisi sedikit harus tetap terlihat disengaja.
+4. Teks terbaca jelas di ponsel.
+5. Yang belum nyata diberi tanda, bukan dianggap fakta.

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
-import { Download, FileText, Music2, Pause, Play, Volume2, type LucideIcon } from "lucide-react";
+import { Download, FileText, Music2, Pause, Play, type LucideIcon } from "lucide-react";
 import { PageShell } from "@/components/pdpi/PageShell";
 import { PageHero } from "@/components/pdpi/PageHero";
 import { SectionShell } from "@/components/pdpi/SectionShell";
@@ -82,31 +82,23 @@ function AudioPlayer({ src }: { src: string }) {
   };
 
   return (
-    <div className="mx-auto max-w-5xl rounded-[30px] border border-slate-200 bg-white p-6 shadow-soft sm:p-8">
+    <div className="rounded-3xl bg-abu p-6 sm:p-8">
       <audio ref={audioRef} src={src} preload="metadata" />
-      <div className="flex items-center gap-4">
-        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-teal/12 text-teal">
-          <Volume2 size={30} aria-hidden />
-        </div>
-        <h2 className="font-display text-2xl font-bold text-navy">Dengarkan Mars PDPI</h2>
-      </div>
-
-      <div className="mt-5 rounded-3xl bg-slate-100 px-4 py-5">
-        <div className="flex items-center gap-4">
-          <button
-            type="button"
-            onClick={togglePlay}
-            aria-label={isPlaying ? "Jeda Mars" : "Putar Mars"}
-            className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-teal text-white shadow-teal transition-transform hover:scale-105"
-          >
-            {isPlaying ? <Pause size={24} /> : <Play size={24} className="translate-x-[1px]" />}
-          </button>
-          <div className="flex-1">
-            <input type="range" min={0} max={100} value={progress} onChange={seek} aria-label="Posisi lagu" className="h-2 w-full cursor-pointer accent-teal" />
-            <div className="mt-2 flex justify-between text-sm text-slate-brand">
-              <span>{formatTime(currentTime)}</span>
-              <span>{duration ? formatTime(duration) : "--:--"}</span>
-            </div>
+      <h2 className="text-2xl">Dengarkan Mars PDPI</h2>
+      <div className="mt-5 flex items-center gap-4">
+        <button
+          type="button"
+          onClick={togglePlay}
+          aria-label={isPlaying ? "Jeda Mars" : "Putar Mars"}
+          className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-kunyit text-wulung hover:bg-kunyit-muda"
+        >
+          {isPlaying ? <Pause size={24} /> : <Play size={24} className="translate-x-[1px]" />}
+        </button>
+        <div className="flex-1">
+          <input type="range" min={0} max={100} value={progress} onChange={seek} aria-label="Posisi lagu" className="h-2 w-full cursor-pointer accent-soga" />
+          <div className="mt-2 flex justify-between text-sm tabular-nums text-redup">
+            <span>{formatTime(currentTime)}</span>
+            <span>{duration ? formatTime(duration) : "--:--"}</span>
           </div>
         </div>
       </div>
@@ -127,55 +119,48 @@ export default function MarsPage() {
     <PageShell title="Mars PDPI" description="Lirik dan lagu Mars PDPI.">
       <PageHero
         config={{
-          label: "Mars PDPI",
           title: "Mars PDPI",
           description: "Lagu kebanggaan Perhimpunan Dokter Paru Indonesia.",
-          breadcrumbs: [{ label: "Beranda", href: "/" }, { label: "Organisasi" }, { label: "Mars PDPI" }],
+          breadcrumbs: [{ label: "Beranda", href: "/" }, { label: "Profil", href: "/tentang" }, { label: "Mars PDPI" }],
         }}
       />
 
-      <section className="bg-dark-gradient px-5 py-14 sm:px-8">
-        <div className="mx-auto max-w-4xl rounded-[36px] border border-white/16 bg-white/8 p-8 text-center shadow-elevated sm:p-12">
-          <h2 className="mb-8 text-xl font-semibold tracking-wide text-gold-light sm:text-3xl">Lirik Mars PDPI</h2>
-          <div className="space-y-2 text-lg leading-relaxed text-white/94 sm:text-2xl">
-            {lyrics.map((line, idx) =>
-              line ? (
-                <p key={`${line}-${idx}`} className={line === "Perhimpunan Dokter Paru Indonesia" ? "font-display font-bold text-gold-light" : ""}>
-                  {line}
-                </p>
-              ) : (
-                <div key={`break-${idx}`} className="h-5" />
-              ),
-            )}
-          </div>
-          <p className="mt-8 text-base italic text-white/72">(Perhimpunan ... diulangi lagi 1x)</p>
+      <SectionShell tone="soga">
+        <h2 className="text-2xl text-kunyit">Lirik Mars PDPI</h2>
+        <div className="mt-5 font-judul text-xl font-semibold leading-relaxed sm:text-2xl">
+          {lyrics.map((line, idx) =>
+            line ? (
+              <p key={`${line}-${idx}`} className={line === "Perhimpunan Dokter Paru Indonesia" ? "text-kunyit" : ""}>
+                {line}
+              </p>
+            ) : (
+              <div key={`break-${idx}`} className="h-5" />
+            ),
+          )}
         </div>
-      </section>
+        <p className="mt-6 text-soga-pucat">(Perhimpunan ... diulangi lagi 1x)</p>
+      </SectionShell>
 
-      <SectionShell tone="ivory">
+      <SectionShell>
         {mars?.audioUrl ? <AudioPlayer src={mars.audioUrl} /> : null}
 
-        <div className="mx-auto mt-12 max-w-5xl text-center first:mt-0">
-          <h2 className="font-display text-3xl font-bold text-navy sm:text-4xl">Unduh Materi</h2>
-          <div className="mt-8 flex flex-wrap justify-center gap-5">
-            {materials.map(({ title, desc, icon: Icon, href }) => (
-              <a
-                key={title}
-                href={href}
-                download
-                className="w-full rounded-3xl border border-slate-200 bg-white p-7 text-center shadow-soft transition-all hover:-translate-y-1 hover:shadow-card md:w-[30%]"
-              >
-                <Icon size={40} className="mx-auto text-teal" aria-hidden />
-                <p className="mt-4 font-display text-2xl font-bold text-navy">{title}</p>
-                <p className="mt-2 text-sm text-slate-brand">{desc}</p>
-                <span className="mt-5 inline-flex items-center gap-2 rounded-full border border-slate-200 px-6 py-2 text-sm font-semibold text-navy">
-                  <Download size={16} aria-hidden />
-                  Unduh
+        <h2 className="mt-9 text-[2rem] first:mt-0">Unduh materi</h2>
+        <ul className="mt-3 border-t-2 border-garis">
+          {materials.map(({ title, desc, icon: Icon, href }) => (
+            <li key={title} className="border-b-2 border-garis">
+              <a href={href} download className="group flex items-center gap-4 py-4">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-soga text-white">
+                  <Icon size={20} aria-hidden />
                 </span>
+                <span className="flex-1">
+                  <span className="block font-bold group-hover:text-wedelan group-hover:underline">{title}</span>
+                  <span className="block text-sm text-redup">{desc}</span>
+                </span>
+                <Download size={20} className="text-wedelan" aria-hidden />
               </a>
-            ))}
-          </div>
-        </div>
+            </li>
+          ))}
+        </ul>
       </SectionShell>
     </PageShell>
   );

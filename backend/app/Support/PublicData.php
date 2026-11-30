@@ -59,14 +59,6 @@ class PublicData
             ],
             'membershipUrl' => $s->membership_url,
             'logoUrl' => self::fileUrl($s->logo_path),
-            'heroImageUrl' => self::fileUrl($s->hero_image_path),
-            'heroCards' => array_map(fn (array $card): array => [
-                'title' => $card['title'] ?? '',
-                'subtitle' => $card['subtitle'] ?? null,
-                'description' => $card['description'] ?? null,
-                'url' => $card['url'] ?? '/',
-                'imageUrl' => self::fileUrl($card['image_path'] ?? null),
-            ], array_values($s->hero_cards ?? [])),
             'chairman' => [
                 'name' => $s->chairman_name ?: self::chairmanFromPeriod(),
                 'photoUrl' => self::fileUrl($s->chairman_photo_path),

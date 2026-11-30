@@ -58,14 +58,14 @@ export function DashboardPage() {
     { label: "Unggah dokumen", icon: FileUp, url: "/admin/dokumen?tambah" },
     { label: "Pengaturan cabang", icon: SettingsIcon, url: "/admin/pengaturan" },
   ];
-  const more = "text-xs font-semibold text-teal hover:underline";
+  const more = "text-xs font-semibold text-wedelan hover:underline";
 
   return (
     <div className="space-y-5">
-      <section className="overflow-hidden rounded-3xl bg-gradient-to-br from-navy-dark via-navy to-navy-light text-white shadow-soft">
+      <section className="overflow-hidden rounded-3xl bg-wulung text-white shadow-sm">
         <div className="flex items-center justify-between gap-6 px-5 pb-5 pt-6 sm:px-8">
           <div>
-            <h1 className="font-display text-2xl font-bold sm:text-4xl">{salam(now.getHours())}, Admin</h1>
+            <h1 className="font-judul text-2xl font-bold sm:text-4xl">{salam(now.getHours())}, Admin</h1>
             <p className="mt-2 text-sm text-white/82">
               {unread ? `Ada ${unread} pesan belum dibaca.` : `Tidak ada pekerjaan mendesak. ${missing.length} isian web masih perlu dilengkapi.`}
             </p>
@@ -82,7 +82,7 @@ export function DashboardPage() {
               key={action.label}
               to={action.url}
               className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition ${
-                index === 0 ? "border-gold-light bg-gold-light text-navy hover:brightness-105" : "border-white/22 bg-white/8 text-white hover:bg-white/16"
+                index === 0 ? "border-kunyit bg-kunyit text-wulung hover:brightness-105" : "border-white/22 bg-white/8 text-white hover:bg-white/16"
               }`}
             >
               <action.icon size={17} aria-hidden />
@@ -93,7 +93,7 @@ export function DashboardPage() {
 
         <div className="grid grid-cols-2 gap-px border-t border-white/12 bg-white/12 lg:grid-cols-4">
           {figures.map((figure) => (
-            <Link key={figure.label} to={figure.url} className="flex items-baseline gap-3 bg-navy px-5 py-4 hover:bg-navy-light sm:px-8">
+            <Link key={figure.label} to={figure.url} className="flex items-baseline gap-3 bg-wulung px-5 py-4 hover:bg-wulung-terang sm:px-8">
               <span className="text-2xl font-bold tabular-nums">{figure.value}</span>
               <span className="text-xs text-white/72">{figure.label}</span>
             </Link>
@@ -105,23 +105,23 @@ export function DashboardPage() {
         <section className={`${panel} p-5 xl:col-span-2`}>
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h2 className="font-bold text-navy">Kesiapan web publik</h2>
-              <p className="text-xs text-slate-brand">
+              <h2 className="font-bold text-wulung">Kesiapan web publik</h2>
+              <p className="text-xs text-redup">
                 {checklist.length - missing.length} dari {checklist.length} isian sudah lengkap
               </p>
             </div>
-            <strong className="text-3xl font-bold text-teal tabular-nums">{percent}%</strong>
+            <strong className="text-3xl font-bold text-wedelan tabular-nums">{percent}%</strong>
           </div>
-          <div role="progressbar" aria-label="Kesiapan web publik" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100} className="mt-3 h-2.5 overflow-hidden rounded-full bg-ivory-warm">
-            <div className="h-full rounded-full bg-teal" style={{ width: `${percent}%` }} />
+          <div role="progressbar" aria-label="Kesiapan web publik" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100} className="mt-3 h-2.5 overflow-hidden rounded-full bg-abu">
+            <div className="h-full rounded-full bg-wedelan" style={{ width: `${percent}%` }} />
           </div>
           <ul className="mt-3 grid gap-x-4 sm:grid-cols-2">
             {missing.map((item) => (
               <li key={item.label}>
-                <Link to={item.url} className="flex items-center gap-2.5 rounded-lg py-2 text-sm text-navy hover:bg-teal-subtle">
-                  <span className="h-2.5 w-2.5 rounded-full border-2 border-gold" aria-hidden />
+                <Link to={item.url} className="flex items-center gap-2.5 rounded-lg py-2 text-sm text-wulung hover:bg-wedelan-pucat">
+                  <span className="h-2.5 w-2.5 rounded-full border-2 border-kunyit" aria-hidden />
                   {item.label}
-                  <ChevronRight size={15} className="ml-auto text-slate-light" aria-hidden />
+                  <ChevronRight size={15} className="ml-auto text-redup" aria-hidden />
                 </Link>
               </li>
             ))}
@@ -130,17 +130,17 @@ export function DashboardPage() {
 
         <section className={`${panel} p-5`}>
           <div className="flex items-center justify-between">
-            <h2 className="font-bold text-navy">Pesan terbaru</h2>
+            <h2 className="font-bold text-wulung">Pesan terbaru</h2>
             <Link to="/admin/pesan" className={more}>
               Semua pesan
             </Link>
           </div>
-          <ul className="mt-2 divide-y divide-ivory-deep">
+          <ul className="mt-2 divide-y divide-garis">
             {state.messages.slice(0, 5).map((message) => (
               <li key={message.key} className="flex items-start justify-between gap-3 py-3">
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold text-navy">{message.name}</p>
-                  <p className="line-clamp-2 text-xs text-slate-brand">{message.message}</p>
+                  <p className="text-sm font-semibold text-wulung">{message.name}</p>
+                  <p className="line-clamp-2 text-xs text-redup">{message.message}</p>
                 </div>
                 <StatusTag status={message.status} />
               </li>
@@ -151,8 +151,8 @@ export function DashboardPage() {
         <section className={`${panel} p-5 xl:col-span-2`}>
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h2 className="font-bold text-navy">Pengurus per bidang</h2>
-              <p className="text-xs text-slate-brand">{state.period ? `Masa bakti ${state.period.label}, jumlah jabatan` : "Belum ada masa bakti aktif"}</p>
+              <h2 className="font-bold text-wulung">Pengurus per bidang</h2>
+              <p className="text-xs text-redup">{state.period ? `Masa bakti ${state.period.label}, jumlah jabatan` : "Belum ada masa bakti aktif"}</p>
             </div>
             <Link to="/admin/pengurus" className={more}>
               Kelola pengurus
@@ -168,15 +168,15 @@ export function DashboardPage() {
             <tbody>
               {divisions.map(([division, count]) => (
                 <tr key={division} title={`${division}: ${count} jabatan`} className="block sm:table-row">
-                  <th scope="row" className="block pt-2 text-left font-medium text-navy sm:table-cell sm:w-2/5 sm:py-2 sm:pr-4">
+                  <th scope="row" className="block pt-2 text-left font-medium text-wulung sm:table-cell sm:w-2/5 sm:py-2 sm:pr-4">
                     {division}
                   </th>
                   <td className="flex items-center gap-3 py-1 sm:table-cell sm:py-2">
                     <div className="flex flex-1 items-center gap-3">
                       <div className="h-3 flex-1">
-                        <div className="h-full rounded-r bg-teal" style={{ width: `${(count / largest) * 100}%` }} />
+                        <div className="h-full rounded-r bg-wedelan" style={{ width: `${(count / largest) * 100}%` }} />
                       </div>
-                      <span className="w-6 text-right font-bold tabular-nums text-navy">{count}</span>
+                      <span className="w-6 text-right font-bold tabular-nums text-wulung">{count}</span>
                     </div>
                   </td>
                 </tr>
@@ -187,19 +187,19 @@ export function DashboardPage() {
 
         <section className={`${panel} p-5`}>
           <div className="flex items-center justify-between">
-            <h2 className="font-bold text-navy">Event mendatang</h2>
+            <h2 className="font-bold text-wulung">Event mendatang</h2>
             <Link to="/admin/event" className={more}>
               Semua event
             </Link>
           </div>
           {upcoming.length === 0 ? (
-            <p className="mt-3 text-sm text-slate-brand">Belum ada event mendatang.</p>
+            <p className="mt-3 text-sm text-redup">Belum ada event mendatang.</p>
           ) : (
-            <ul className="mt-2 divide-y divide-ivory-deep">
+            <ul className="mt-2 divide-y divide-garis">
               {upcoming.slice(0, 4).map((event) => (
                 <li key={event.key} className="py-3">
-                  <p className="text-sm font-semibold text-navy">{event.title}</p>
-                  <p className="text-xs text-slate-brand">{[formatDate(event.startsAt), event.city].filter(Boolean).join(" · ")}</p>
+                  <p className="text-sm font-semibold text-wulung">{event.title}</p>
+                  <p className="text-xs text-redup">{[formatDate(event.startsAt), event.city].filter(Boolean).join(" · ")}</p>
                 </li>
               ))}
             </ul>
@@ -207,7 +207,7 @@ export function DashboardPage() {
         </section>
 
         <section className={`${panel} p-5 xl:col-span-3`}>
-          <h2 className="font-bold text-navy">Isi web</h2>
+          <h2 className="font-bold text-wulung">Isi web</h2>
           <ul className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {resources
               .filter((resource) => ["berita", "event", "dokumen", "galeri", "anggota-muda", "program"].includes(resource.slug))
@@ -215,19 +215,19 @@ export function DashboardPage() {
                 const rows = state[resource.collection] as { shown: boolean }[];
                 const shown = rows.filter((row) => row.shown).length;
                 return (
-                  <li key={resource.slug} className="flex items-center gap-2 rounded-xl border border-ivory-deep p-3 hover:border-teal hover:bg-teal-subtle">
+                  <li key={resource.slug} className="flex items-center gap-2 rounded-xl border border-garis p-3 hover:border-wedelan hover:bg-wedelan-pucat">
                     <Link to={`/admin/${resource.slug}`} className="flex min-w-0 flex-1 items-center gap-3">
-                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-navy text-gold-light">
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-wulung text-kunyit">
                         <resource.icon size={18} aria-hidden />
                       </span>
                       <span>
-                        <span className="block text-sm font-semibold text-navy">{resource.label}</span>
-                        <span className="block text-xs text-slate-brand">
+                        <span className="block text-sm font-semibold text-wulung">{resource.label}</span>
+                        <span className="block text-xs text-redup">
                           {shown} tampil{rows.length - shown ? ` · ${rows.length - shown} disembunyikan` : ""}
                         </span>
                       </span>
                     </Link>
-                    <Link to={`/admin/${resource.slug}?tambah`} aria-label={`Tambah ${resource.one}`} className="rounded-lg p-2 text-slate-brand hover:bg-teal hover:text-white">
+                    <Link to={`/admin/${resource.slug}?tambah`} aria-label={`Tambah ${resource.one}`} className="rounded-lg p-2 text-redup hover:bg-wedelan hover:text-white">
                       <Plus size={17} aria-hidden />
                     </Link>
                   </li>

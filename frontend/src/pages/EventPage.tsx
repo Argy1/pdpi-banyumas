@@ -1,4 +1,4 @@
-import { CalendarDays, MapPin, MonitorSmartphone, Users } from "lucide-react";
+import { Link } from "react-router-dom";
 import { PageShell } from "@/components/pdpi/PageShell";
 import { PageHero } from "@/components/pdpi/PageHero";
 import { SectionShell } from "@/components/pdpi/SectionShell";
@@ -12,7 +12,8 @@ import { RegistrationBadge } from "@/components/pdpi/RegistrationBadge";
 import { useEvents, useSiteName } from "@/hooks/use-api";
 import { useDebouncedInput } from "@/hooks/use-debounced-input";
 import { useUrlQueryState } from "@/hooks/use-url-query-state";
-import { eventPlace, formatDate } from "@/lib/format";
+import type { EventItem } from "@/lib/api";
+import { calendarParts, eventPlace, formatSchedule } from "@/lib/format";
 import { eventCategories, eventFormats } from "@/lib/options";
 
 const defaults = {
@@ -24,6 +25,43 @@ const defaults = {
   page: "1",
 };
 
+function Baris({ event }: { event: EventItem }) {
+  const { day, month } = calendarParts(event.startsAt);
+  const tahun = event.startsAt.slice(0, 4);
+
+  return (
+    <li className="grid gap-4 border-b-2 border-garis py-6 sm:grid-cols-[7.5rem_1fr] sm:gap-6">
+      <p className={`flex items-baseline gap-2 self-start rounded-2xl px-4 py-3 text-white sm:flex-col sm:items-center sm:gap-0 sm:py-4 ${event.hasEnded ? "bg-redup" : "bg-wedelan"}`}>
+        <span className="font-judul text-4xl font-extrabold leading-none tabular-nums">{Number(day)}</span>
+        <span className="font-bold">{month}</span>
+        <span className="text-sm text-white/78">{tahun}</span>
+      </p>
+      <div className="min-w-0">
+        <h2 className="text-2xl">{event.title}</h2>
+        <p className="mt-1.5 text-redup">
+          {[formatSchedule(event.startsAt, event.endsAt).replace(/^[^,]+, /, ""), eventPlace(event), event.formatLabel, event.categoryLabel].join(" · ")}
+        </p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <RegistrationBadge event={event} />
+          {event.quota ? <span className="cap bg-abu text-redup">Kuota {event.quota.toLocaleString("id-ID")}</span> : null}
+          {event.skp ? <span className="cap bg-wedelan-pucat text-wedelan">{event.skp.toLocaleString("id-ID")} SKP</span> : null}
+        </div>
+        <div className="mt-4 flex flex-wrap gap-2.5">
+          {event.registrationUrl ? (
+            <SmartLink href={event.registrationUrl} className="tombol tombol-kunyit">
+              Daftar Event
+            </SmartLink>
+          ) : null}
+          <Link to={`/event/${event.slug}`} aria-label={`Detail agenda ${event.title}`} className="tombol tombol-garis">
+            Detail agenda
+          </Link>
+        </div>
+        {event.posterUrl ? <img src={event.posterUrl} alt="" loading="lazy" className="mt-4 max-h-56 rounded-2xl object-cover" /> : null}
+      </div>
+    </li>
+  );
+}
+
 export default function EventPage() {
   const name = useSiteName();
   const { values, setValue, setFilter, reset } = useUrlQueryState(defaults);
@@ -33,21 +71,19 @@ export default function EventPage() {
   const filtering = (["q", "city", "format", "category"] as const).some((key) => values[key] !== defaults[key]);
 
   return (
-    <PageShell title="Event" description={`Agenda kegiatan ${name}.`}>
+    <PageShell title="Agenda" description={`Agenda kegiatan ${name}.`}>
       <PageHero
         config={{
-          label: "Event",
-          title: "Agenda Kegiatan Ilmiah dan Organisasi",
-          description: `Kalender kegiatan ${name} untuk memperkuat pembelajaran klinis, kolaborasi, dan dampak pelayanan respirasi.`,
-          breadcrumbs: [{ label: "Beranda", href: "/" }, { label: "Event" }],
+          title: "Agenda kegiatan",
+          description: `Kegiatan ilmiah dan organisasi ${name}, beserta pendaftarannya.`,
+          breadcrumbs: [{ label: "Beranda", href: "/" }, { label: "Agenda" }],
           stats: query.data?.stats,
-          cta: { label: "Lihat Daftar Event", href: "#list-event" },
-          secondaryCta: { label: "Hubungi Panitia", href: "/kontak?topic=event" },
+          secondaryCta: { label: "Hubungi panitia", href: "/kontak?topic=event" },
         }}
       />
 
-      <SectionShell tone="ivory" className="relative">
-        <div id="list-event" className="scroll-mt-28 space-y-4">
+      <SectionShell className="[&>div]:!pt-0">
+        <div id="list-event" className="space-y-4">
           <FilterBar
             query={search}
             onQueryChange={setSearch}
@@ -88,52 +124,11 @@ export default function EventPage() {
                     <EmptyState title="Belum ada event" description="Agenda akan tampil setelah diumumkan oleh pengurus." />
                   )
                 ) : (
-                  <div className="grid gap-4 md:grid-cols-2">
+                  <ul className="border-t-2 border-garis">
                     {data.map((event) => (
-                      <article key={event.slug} className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-soft transition-all hover:-translate-y-1 hover:shadow-card">
-                        {event.posterUrl ? <img src={event.posterUrl} alt="" loading="lazy" className="h-48 w-full object-cover" /> : null}
-                        <div className="flex flex-1 flex-col p-5">
-                          <p className="inline-flex w-fit items-center gap-1 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold uppercase tracking-[0.1em] text-slate-dark">
-                            <CalendarDays size={12} aria-hidden />
-                            {formatDate(event.startsAt)}
-                          </p>
-                          <h3 className="mt-3 font-display text-2xl font-bold text-navy">{event.title}</h3>
-                          <p className="mt-2 text-sm text-slate-brand">
-                            {event.categoryLabel} • {event.formatLabel}
-                          </p>
-                          <div className="mt-4 flex flex-wrap gap-2">
-                            <span className="inline-flex items-center gap-1 rounded-full border border-slate-200 px-3 py-1 text-xs text-slate-dark">
-                              <MapPin size={12} aria-hidden />
-                              {eventPlace(event)}
-                            </span>
-                            {event.quota ? (
-                              <span className="inline-flex items-center gap-1 rounded-full border border-teal/35 bg-teal/12 px-3 py-1 text-xs text-teal">
-                                <Users size={12} aria-hidden />
-                                Kuota {event.quota.toLocaleString("id-ID")}
-                              </span>
-                            ) : null}
-                            {event.skp ? (
-                              <span className="inline-flex items-center gap-1 rounded-full border border-slate-200 px-3 py-1 text-xs text-slate-dark">
-                                <MonitorSmartphone size={12} aria-hidden />
-                                {event.skp.toLocaleString("id-ID")} SKP
-                              </span>
-                            ) : null}
-                            <RegistrationBadge event={event} />
-                          </div>
-                          <div className="mt-auto flex flex-wrap gap-2 pt-4">
-                            {event.registrationUrl ? (
-                              <SmartLink href={event.registrationUrl} className="rounded-xl bg-navy px-4 py-2 text-xs font-semibold text-white">
-                                Daftar Event
-                              </SmartLink>
-                            ) : null}
-                            <SmartLink href={`/event/${event.slug}`} aria-label={`Detail agenda ${event.title}`} className="rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-dark">
-                              Detail Agenda
-                            </SmartLink>
-                          </div>
-                        </div>
-                      </article>
+                      <Baris key={event.slug} event={event} />
                     ))}
-                  </div>
+                  </ul>
                 )}
 
                 <Pagination page={meta.page} lastPage={meta.lastPage} onChange={(page) => setValue("page", String(page))} />

@@ -36,8 +36,6 @@ export const contohSettings: Settings = {
   social: { instagram: null, facebook: null, youtube: null, x: null },
   membershipUrl: null,
   logoUrl: null,
-  heroImageUrl: null,
-  heroCards: [],
   chairman: { name: null, photoUrl: null, greetingTitle: null, greeting: null, quote: null },
   history: null,
   vision: null,
@@ -94,7 +92,8 @@ function acara(slug: string, extra: Pick<EventItem, "title" | "category" | "cate
     hasEnded: hari < 0,
     registrationStatus: hari < 0 ? "closed" : "open",
     registrationLabel: hari < 0 ? "Ditutup" : "Dibuka",
-    registrationUrl: null,
+    // Di demo, pendaftaran diarahkan ke formulir kontak (yang tidak mengirim apa pun).
+    registrationUrl: hari < 0 ? null : "/kontak?topic=event",
     description: "Ini acara contoh untuk memperlihatkan tampilan halaman. Jadwal, tempat, dan kuota bukan informasi sungguhan.",
   };
 }
@@ -113,22 +112,6 @@ export function gambar(judul: string, warna = "#0e1d34") {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800"><rect width="1200" height="800" fill="${warna}"/><circle cx="980" cy="140" r="260" fill="#ffffff" fill-opacity="0.07"/><circle cx="160" cy="720" r="320" fill="#ffffff" fill-opacity="0.05"/><text x="600" y="390" text-anchor="middle" font-family="sans-serif" font-size="64" font-weight="700" fill="#ffffff">${tulisan}</text><text x="600" y="460" text-anchor="middle" font-family="sans-serif" font-size="32" fill="#ffffff" fill-opacity="0.75">Foto contoh</text></svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
-
-const kartu = (title: string, subtitle: string, description: string, url: string, imageUrl: string) => ({
-  title,
-  subtitle,
-  description: `Ilustrasi · ${description}`,
-  url,
-  imageUrl,
-});
-
-/** Kartu geser beranda; dipakai selama data asli belum punya foto sendiri. */
-export const contohHeroCards: Settings["heroCards"] = [
-  kartu("Pengurus", "Susunan Pengurus", "Pengurus masa bakti berjalan.", "/pengurus", gambarPengurus),
-  kartu("Event", "Agenda Kegiatan Ilmiah", "Seminar, workshop, dan pengabdian.", "/event", gambarEvent),
-  kartu("Berita", "Editorial dan Publikasi", "Kabar organisasi dan kegiatan.", "/berita", gambarBerita),
-  kartu("Kontak", "Hubungi Sekretariat", "Terhubung ke sekretariat cabang.", "/kontak", gambarKontak),
-];
 
 function berita(slug: string, title: string, category: string, categoryLabel: string, hariLalu: number, coverUrl: string): NewsDetail {
   return {

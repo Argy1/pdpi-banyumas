@@ -50,7 +50,6 @@ class SettingsAndMessagesTest extends TestCase
                 'address' => 'Jl. Uji 1',
                 'chairman_photo_path' => [UploadedFile::fake()->image('ketua.jpg')],
                 'mission' => [['item' => 'Misi satu'], ['item' => 'Misi dua']],
-                'hero_cards' => [['title' => 'Event', 'url' => '/event', 'image_path' => [UploadedFile::fake()->image('k.jpg')]]],
             ])
             ->call('save')
             ->assertHasNoFormErrors();
@@ -59,9 +58,8 @@ class SettingsAndMessagesTest extends TestCase
         $settings = SiteSetting::current();
         $this->assertSame('Jl. Uji 1', $settings->address);
         $this->assertSame(['Misi satu', 'Misi dua'], $settings->mission);
-        $this->assertSame('/event', $settings->hero_cards[0]['url']);
         $this->assertFalse($settings->show_contact_person);
-        Storage::disk('public')->assertExists([$settings->chairman_photo_path, $settings->hero_cards[0]['image_path']]);
+        Storage::disk('public')->assertExists($settings->chairman_photo_path);
         $this->assertDatabaseCount('site_settings', 1);
     }
 
@@ -90,10 +88,9 @@ class SettingsAndMessagesTest extends TestCase
             ->fillForm([
                 'email' => 'bukan-email',
                 'instagram_url' => 'javascript:alert(1)',
-                'hero_cards' => [['title' => 'Luar', 'url' => '//jahat.test', 'image_path' => [UploadedFile::fake()->image('k.jpg')]]],
             ])
             ->call('save')
-            ->assertHasFormErrors(['email', 'instagram_url', 'hero_cards.0.url']);
+            ->assertHasFormErrors(['email', 'instagram_url']);
 
         $undo();
     }

@@ -14,9 +14,6 @@ import { contactChannels } from "@/lib/contact";
 import { contactTopics } from "@/lib/options";
 import { matchesQuery } from "@/lib/pdpi-data-utils";
 
-const inputClass =
-  "w-full rounded-xl border border-white/16 bg-white/8 px-3 py-2 text-sm text-white placeholder:text-white/66 focus:border-teal-bright focus:outline-none";
-
 const empty = { name: "", email: "", message: "", website: "" };
 
 function errorMessages(error: unknown) {
@@ -59,10 +56,10 @@ function ContactForm() {
   // Pesan berhasil hanya ditampilkan setelah server menyatakan pesan tersimpan.
   if (send.isSuccess) {
     return (
-      <div role="status" className="rounded-2xl border border-white/22 bg-white/12 p-5 text-center">
-        <CheckCircle2 size={28} className="mx-auto text-teal-bright" aria-hidden />
-        <p className="mt-2 font-display text-2xl font-bold text-white">Pesan berhasil dikirim</p>
-        <p className="mt-1 text-sm text-white/72">Sekretariat akan menindaklanjuti melalui email yang Anda tulis.</p>
+      <div role="status">
+        <CheckCircle2 size={34} className="text-kunyit" aria-hidden />
+        <p className="mt-3 font-judul text-2xl font-extrabold">Pesan berhasil dikirim</p>
+        <p className="mt-1.5 text-white/82">Sekretariat akan menindaklanjuti melalui email yang Anda tulis.</p>
         <button
           type="button"
           onClick={() => {
@@ -70,7 +67,7 @@ function ContactForm() {
             setFields(empty);
             setStep(1);
           }}
-          className="mt-4 rounded-xl bg-white px-4 py-2 text-sm font-semibold text-navy"
+          className="tombol tombol-kunyit mt-5"
         >
           Kirim Pesan Baru
         </button>
@@ -80,13 +77,9 @@ function ContactForm() {
 
   return (
     <form onSubmit={submit} noValidate>
-      <p className="section-label-light">
-        <span className="h-px w-5 bg-teal-bright" />
-        Formulir Dua Langkah
-      </p>
-      <h2 className="mt-2 font-display text-3xl font-bold text-white">Kirim pesan ke sekretariat</h2>
+      <h2 className="text-[1.9rem]">Kirim pesan ke sekretariat</h2>
 
-      <div className="mt-5 flex gap-2">
+      <div className="mt-4 flex gap-2.5">
         {[1, 2].map((number) => (
           <button
             key={number}
@@ -94,8 +87,8 @@ function ContactForm() {
             aria-current={step === number ? "step" : undefined}
             disabled={number === 2 && !isStepOneValid}
             onClick={() => setStep(number)}
-            className={`rounded-lg px-3 py-1.5 text-xs font-semibold disabled:opacity-52 ${
-              step === number ? "bg-white text-navy" : "border border-white/24 bg-white/12 text-white"
+            className={`rounded-full px-4 py-1.5 text-sm font-bold disabled:opacity-52 ${
+              step === number ? "bg-kunyit text-wulung" : "border-2 border-white/38 text-white"
             }`}
           >
             Langkah {number}
@@ -112,22 +105,22 @@ function ContactForm() {
       </div>
 
       {step === 1 ? (
-        <div className="mt-4 grid gap-3">
-          <select aria-label="Topik pesan" value={topic} onChange={(e) => setTopic(e.target.value)} className={`${inputClass} [&>option]:text-navy`}>
+        <div className="mt-5 grid gap-3">
+          <select aria-label="Topik pesan" value={topic} onChange={(e) => setTopic(e.target.value)} className="isian">
             {contactTopics.map((item) => (
               <option key={item.value} value={item.value}>
                 Topik: {item.label}
               </option>
             ))}
           </select>
-          <input value={fields.name} onChange={set("name")} name="name" autoComplete="name" maxLength={150} aria-label="Nama lengkap" placeholder="Nama lengkap" className={inputClass} />
-          <input value={fields.email} onChange={set("email")} type="email" name="email" autoComplete="email" maxLength={255} aria-label="Email aktif" placeholder="Email aktif" className={inputClass} />
-          <button type="submit" disabled={!isStepOneValid} className="rounded-xl bg-white px-4 py-2 text-sm font-semibold text-navy disabled:opacity-52">
+          <input value={fields.name} onChange={set("name")} name="name" autoComplete="name" maxLength={150} aria-label="Nama lengkap" placeholder="Nama lengkap" className="isian" />
+          <input value={fields.email} onChange={set("email")} type="email" name="email" autoComplete="email" maxLength={255} aria-label="Email aktif" placeholder="Email aktif" className="isian" />
+          <button type="submit" disabled={!isStepOneValid} className="tombol tombol-kunyit">
             Lanjut ke Langkah 2
           </button>
         </div>
       ) : (
-        <div className="mt-4 grid gap-3">
+        <div className="mt-5 grid gap-3">
           <textarea
             aria-label="Isi pesan"
             rows={6}
@@ -135,26 +128,22 @@ function ContactForm() {
             value={fields.message}
             onChange={set("message")}
             placeholder="Jelaskan kebutuhan Anda secara singkat dan jelas (minimal 10 karakter)..."
-            className={inputClass}
+            className="isian"
           />
-          <p className="text-xs text-white/66">Nama, email, dan pesan Anda hanya dipakai sekretariat untuk menindaklanjuti.</p>
+          <p className="text-sm text-white/82">Nama, email, dan pesan Anda hanya dipakai sekretariat untuk menindaklanjuti.</p>
           {send.isError ? (
-            <ul role="alert" className="rounded-xl border border-terra-light/52 bg-terra/22 px-3 py-2 text-sm text-white">
+            <ul role="alert" className="rounded-xl bg-white px-4 py-3 font-bold text-merah">
               {errorMessages(send.error).map((text) => (
                 <li key={text}>{text}</li>
               ))}
             </ul>
           ) : null}
-          <div className="flex gap-2">
-            <button type="button" onClick={() => setStep(1)} className="rounded-xl border border-white/24 px-4 py-2 text-sm font-semibold text-white">
+          <div className="flex flex-wrap gap-2.5">
+            <button type="button" onClick={() => setStep(1)} className="tombol tombol-terang">
               Kembali
             </button>
-            <button
-              type="submit"
-              disabled={!isStepTwoValid || send.isPending}
-              className="inline-flex items-center gap-1 rounded-xl bg-teal-gradient px-4 py-2 text-sm font-semibold text-navy disabled:opacity-52"
-            >
-              {send.isPending ? <Loader2 size={14} className="animate-spin motion-reduce:animate-none" aria-hidden /> : <MessageSquare size={14} aria-hidden />}
+            <button type="submit" disabled={!isStepTwoValid || send.isPending} className="tombol tombol-kunyit">
+              {send.isPending ? <Loader2 size={17} className="animate-spin motion-reduce:animate-none" aria-hidden /> : <MessageSquare size={17} aria-hidden />}
               {send.isPending ? "Mengirim…" : "Kirim Pesan"}
             </button>
           </div>
@@ -169,17 +158,17 @@ function FaqList({ items }: { items: Faq[] }) {
   const filtered = items.filter((item) => matchesQuery(`${item.question} ${item.answer} ${item.tag ?? ""}`, query));
 
   return (
-    <div id="faq" className="scroll-mt-28 space-y-4">
-      <h2 className="font-display text-3xl font-bold text-navy">Pertanyaan yang Sering Diajukan</h2>
+    <div id="faq" className="space-y-4">
+      <h2 className="text-[2rem]">Pertanyaan yang sering diajukan</h2>
       <FilterBar query={query} onQueryChange={setQuery} queryPlaceholder="Cari pertanyaan..." />
       {filtered.length === 0 ? (
         <EmptyState title="Pertanyaan tidak ditemukan" description="Coba gunakan kata kunci lain." />
       ) : (
-        <div className="space-y-3">
+        <div>
           {filtered.map((item) => (
-            <article key={item.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-              <h3 className="font-body font-semibold text-navy">{item.question}</h3>
-              <p className="mt-1.5 whitespace-pre-line text-sm text-slate-brand">{item.answer}</p>
+            <article key={item.id} className="border-b-2 border-garis py-5">
+              <h3 className="font-isi text-[1.1rem] font-bold">{item.question}</h3>
+              <p className="mt-1.5 max-w-[68ch] whitespace-pre-line text-redup">{item.answer}</p>
             </article>
           ))}
         </div>
@@ -198,49 +187,44 @@ export default function KontakPage() {
     <PageShell title="Kontak" description={`Alamat dan kontak sekretariat ${name}.`}>
       <PageHero
         config={{
-          label: "Kontak",
-          title: `Sekretariat ${name}`,
-          description: "Terhubung langsung untuk layanan organisasi, kolaborasi, administrasi keanggotaan, dan komunikasi resmi.",
+          title: "Hubungi sekretariat",
+          description: `Keanggotaan, kerja sama, dokumen, dan kegiatan ${name}.`,
           breadcrumbs: [{ label: "Beranda", href: "/" }, { label: "Kontak" }],
           stats,
-          cta: { label: "Kirim Pesan", href: "#form-kontak" },
-          secondaryCta: faqs.length ? { label: "Lihat Tanya Jawab", href: "#faq" } : undefined,
+          secondaryCta: faqs.length ? { label: "Lihat tanya jawab", href: "#faq" } : undefined,
         }}
       />
 
-      <SectionShell tone="white">
-        <div className={`grid gap-5 ${channels.length ? "lg:grid-cols-[5fr_7fr]" : ""}`}>
-          {channels.length ? (
-            <ul className="space-y-3">
-              {channels.map((channel) => {
-                const Icon = channel.icon;
-                return (
-                  <li key={channel.key} className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-ivory p-4 shadow-soft">
-                    <Icon size={16} className="mt-0.5 shrink-0 text-teal" aria-hidden />
-                    <div className="min-w-0">
-                      <p className="text-xs uppercase tracking-wider text-slate-brand">{channel.label}</p>
-                      {channel.href ? (
-                        <SmartLink href={channel.href} className="text-sm font-semibold text-slate-dark [overflow-wrap:anywhere] hover:text-teal">
-                          {channel.value}
-                        </SmartLink>
-                      ) : (
-                        <p className="text-sm font-semibold text-slate-dark">{channel.value}</p>
-                      )}
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          ) : null}
-
-          <div id="form-kontak" className="relative scroll-mt-28 overflow-hidden rounded-3xl border border-white/12 bg-dark-gradient p-6 shadow-card">
-            <ContactForm />
-          </div>
+      <div className={`wadah grid gap-8 pb-12 ${channels.length ? "xl:grid-cols-[1.15fr_0.85fr]" : ""}`}>
+        <div id="form-kontak" className="di-gelap relative overflow-hidden rounded-3xl bg-wedelan p-6 text-white sm:p-8">
+          <ContactForm />
         </div>
-      </SectionShell>
+
+        {channels.length ? (
+          <ul>
+            {channels.map((channel) => (
+              <li key={channel.key} className="flex items-start gap-4 border-b-2 border-garis py-4 first:pt-0">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-soga text-white">
+                  <channel.icon size={20} aria-hidden />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-sm text-redup">{channel.label}</p>
+                  {channel.href ? (
+                    <SmartLink href={channel.href} className="font-bold underline-offset-4 [overflow-wrap:anywhere] hover:text-wedelan hover:underline">
+                      {channel.value}
+                    </SmartLink>
+                  ) : (
+                    <p className="font-bold">{channel.value}</p>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
 
       {faqs.length ? (
-        <SectionShell tone="ivory">
+        <SectionShell>
           <FaqList items={faqs} />
         </SectionShell>
       ) : null}

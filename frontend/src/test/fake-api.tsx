@@ -25,8 +25,6 @@ export const settings: Settings = {
   social: { instagram: null, facebook: null, youtube: null, x: null },
   membershipUrl: null,
   logoUrl: null,
-  heroImageUrl: null,
-  heroCards: [],
   chairman: { name: null, photoUrl: null, greetingTitle: null, greeting: null, quote: null },
   history: null,
   vision: null,

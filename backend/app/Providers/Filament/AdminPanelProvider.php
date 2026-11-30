@@ -37,10 +37,10 @@ class AdminPanelProvider extends PanelProvider
                 'primary' => BrandColors::primary(),
                 'gray' => BrandColors::gray(),
             ])
-            ->font('Plus Jakarta Sans')
+            ->font('Atkinson Hyperlegible')
             // CSS biasa di public/, tanpa proses build. Penanda waktu mencegah cache lama.
             ->renderHook(PanelsRenderHook::HEAD_END, fn (): HtmlString => new HtmlString(sprintf(
-                '<link rel="preconnect" href="https://fonts.bunny.net"><link rel="stylesheet" href="https://fonts.bunny.net/css?family=playfair-display:700&display=swap"><link rel="stylesheet" href="%s">',
+                '<link rel="preconnect" href="https://fonts.bunny.net"><link rel="stylesheet" href="https://fonts.bunny.net/css?family=bricolage-grotesque:800&display=swap"><link rel="stylesheet" href="%s">',
                 e(asset('css/pdpi-panel.css').'?v='.filemtime(public_path('css/pdpi-panel.css'))),
             )))
             ->navigationGroups(['Konten', 'Organisasi', 'Beranda'])

@@ -1,30 +1,23 @@
-import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import { SmartLink } from "@/components/pdpi/SmartLink";
 import { useSettings, useSiteName } from "@/hooks/use-api";
 import { contactChannels } from "@/lib/contact";
+import { menu } from "@/lib/menu";
 
-const quickLinks = [
-  { label: "Beranda", href: "/" },
-  { label: "Tentang", href: "/tentang" },
-  { label: "Pengurus", href: "/pengurus" },
-  { label: "Program", href: "/program" },
-  { label: "Event", href: "/event" },
-  { label: "Berita", href: "/berita" },
-  { label: "Galeri", href: "/galeri" },
-];
+const socialNames = [
+  { key: "instagram", name: "Instagram" },
+  { key: "facebook", name: "Facebook" },
+  { key: "youtube", name: "YouTube" },
+  { key: "x", name: "X" },
+] as const;
 
 const docLinks = [
-  { label: "Pedoman Klinis", href: "/dokumen?category=klinis" },
-  { label: "Tata Kelola", href: "/dokumen?category=tata-kelola" },
+  { label: "Pedoman klinis", href: "/dokumen?category=klinis" },
+  { label: "Tata kelola", href: "/dokumen?category=tata-kelola" },
   { label: "Laporan", href: "/dokumen?category=laporan" },
 ];
 
-const socialNames = [
-  { key: "instagram", name: "Instagram", short: "IG" },
-  { key: "facebook", name: "Facebook", short: "FB" },
-  { key: "youtube", name: "YouTube", short: "YT" },
-  { key: "x", name: "X", short: "X" },
-] as const;
+const tautan = "text-soga-pucat underline-offset-4 hover:text-white hover:underline";
 
 export function Footer() {
   const name = useSiteName();
@@ -36,118 +29,87 @@ export function Footer() {
   const channels = contactChannels(settings);
 
   return (
-    <footer className="relative overflow-hidden bg-navy-dark">
-      <div className="divider-teal" />
-      <div className="contour pointer-events-none absolute inset-0 opacity-16" />
-      <div className="pointer-events-none absolute right-0 top-0 h-[320px] w-[320px] rounded-full bg-teal/10 blur-[110px]" />
-
-      <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8">
-        <div className="mb-12 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+    <footer className="di-gelap bg-wulung text-white">
+      <div className="wadah py-12 lg:py-14">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <div className="mb-5 flex items-center gap-3">
-              <div className="h-12 w-12 rounded-full bg-white/10 p-1 ring-1 ring-white/15">
-                <img src={settings?.logoUrl ?? "/logo-pdpi.webp"} alt="Logo PDPI" className="h-full w-full rounded-full object-contain" />
-              </div>
-              <div>
-                <p className="font-display text-sm font-bold text-white">{name}</p>
-                <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/75">Perhimpunan Dokter Paru Indonesia</p>
-              </div>
-            </div>
-            <p className="text-sm leading-relaxed text-white/52">
-              Organisasi profesi dokter paru yang berkomitmen pada layanan respirasi modern,
-              pendidikan berkelanjutan, dan pengabdian masyarakat.
-            </p>
-            {socials.length ? (
-              <div className="mt-4 flex gap-2">
-                {socials.map((social) => (
-                  <a
-                    key={social.name}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.name}
-                    title={social.name}
-                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/12 bg-white/8 text-[11px] font-bold text-white/65 transition-all hover:border-teal/40 hover:bg-teal/20 hover:text-white"
-                  >
-                    {social.short}
-                  </a>
-                ))}
-              </div>
-            ) : null}
-          </div>
-
-          <div>
-            <h4 className="mb-4 flex items-center gap-2 text-sm font-semibold text-white">
-              <span className="h-px w-4 bg-teal" />
-              Tautan Cepat
-            </h4>
-            <ul className="space-y-2.5">
-              {quickLinks.map((link) => (
-                <li key={link.label}>
-                  <SmartLink href={link.href} className="animated-link text-sm text-white/52 transition-colors hover:text-teal-bright">
-                    {link.label}
-                  </SmartLink>
+            <p className="font-judul text-2xl font-extrabold">{name}</p>
+            <ul className="mt-4 space-y-3">
+              {channels.map((channel) => (
+                <li key={channel.key} className="flex items-start gap-3">
+                  <channel.icon size={18} className="mt-1 shrink-0 text-kunyit" aria-hidden />
+                  {channel.href ? (
+                    <SmartLink href={channel.href} className={`${tautan} [overflow-wrap:anywhere]`}>
+                      {channel.value}
+                    </SmartLink>
+                  ) : (
+                    <span className="text-soga-pucat">{channel.value}</span>
+                  )}
                 </li>
               ))}
             </ul>
+            <SmartLink href="/kontak" className="tombol tombol-kunyit mt-6">
+              Kirim pesan ke sekretariat
+            </SmartLink>
           </div>
 
-          <div>
-            <h4 className="mb-4 flex items-center gap-2 text-sm font-semibold text-white">
-              <span className="h-px w-4 bg-gold" />
-              Dokumen
-            </h4>
-            <ul className="space-y-2.5">
-              {docLinks.map((link) => (
-                <li key={link.label}>
-                  <SmartLink href={link.href} className="inline-flex items-center gap-1.5 text-sm text-white/52 transition-colors hover:text-teal-bright">
-                    {link.label}
-                    <ArrowRight size={10} className="opacity-60" />
-                  </SmartLink>
+          <nav aria-label="Peta halaman">
+            <p className="font-judul text-lg font-bold">Halaman</p>
+            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 md:grid-cols-1">
+              {menu.map((item) => (
+                <li key={item.to}>
+                  <Link to={item.to} className={tautan}>
+                    {item.label}
+                  </Link>
                 </li>
               ))}
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="mb-4 flex items-center gap-2 text-sm font-semibold text-white">
-              <span className="h-px w-4 bg-terra" />
-              Kontak Sekretariat
-            </h4>
-            <ul className="space-y-3.5">
-              {channels.map((channel) => {
-                const Icon = channel.icon;
-                return (
-                  <li key={channel.key} className="flex items-start gap-2.5 text-sm text-white/52">
-                    <Icon size={14} className="mt-0.5 shrink-0 text-teal-bright" aria-hidden />
-                    {channel.href ? (
-                      <SmartLink href={channel.href} className="transition-colors [overflow-wrap:anywhere] hover:text-teal-bright">
-                        {channel.value}
-                      </SmartLink>
-                    ) : (
-                      <span>{channel.value}</span>
-                    )}
-                  </li>
-                );
-              })}
               <li>
-                <SmartLink href="/kontak" className="text-sm font-semibold text-teal-bright hover:text-white">
-                  Kirim pesan ke sekretariat
-                </SmartLink>
+                <Link to="/galeri" className={tautan}>
+                  Galeri
+                </Link>
               </li>
             </ul>
+          </nav>
+
+          <div>
+            <p className="font-judul text-lg font-bold">Dokumen</p>
+            <ul className="mt-4 space-y-2">
+              {docLinks.map((link) => (
+                <li key={link.href}>
+                  <SmartLink href={link.href} className={tautan}>
+                    {link.label}
+                  </SmartLink>
+                </li>
+              ))}
+            </ul>
+            {socials.length ? (
+              <>
+                <p className="mt-7 font-judul text-lg font-bold">Media sosial</p>
+                <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+                  {socials.map((social) => (
+                    <li key={social.key}>
+                      <a href={social.href} target="_blank" rel="noopener noreferrer" className={tautan}>
+                        {social.name}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : null}
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 sm:flex-row">
-          <p className="text-xs text-white/35">© {new Date().getFullYear()} {name}. Semua hak dilindungi.</p>
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-white/18 pt-5 text-sm">
+          <p className="text-white/72">
+            © {new Date().getFullYear()} {name}
+          </p>
           {/* Peta situs dibuat Laravel; di versi demo diganti pintu ke panel admin tiruan. */}
           {import.meta.env.VITE_DEMO === "1" ? (
-            <SmartLink href="/admin" className="text-xs font-semibold text-white/66 transition-colors hover:text-white">
+            <SmartLink href="/admin" className={`${tautan} font-bold`}>
               Panel Admin (demo)
             </SmartLink>
           ) : (
-            <a href="/sitemap.xml" className="text-xs text-white/35 transition-colors hover:text-white/65">
+            <a href="/sitemap.xml" className={tautan}>
               Peta Situs
             </a>
           )}

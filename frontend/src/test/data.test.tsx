@@ -34,7 +34,7 @@ describe("pengaturan dari panel admin", () => {
     );
 
     expect((await screen.findAllByText("Cabang Uji")).length).toBeGreaterThan(0);
-    expect(screen.queryByText("KEANGGOTAAN")).not.toBeInTheDocument();
+    expect(screen.queryByText("Keanggotaan")).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Instagram" })).not.toBeInTheDocument();
     expect(hrefs()).not.toContain("/login");
   });
@@ -56,7 +56,7 @@ describe("pengaturan dari panel admin", () => {
     );
 
     expect(await screen.findByRole("link", { name: "Instagram" })).toHaveAttribute("href", "https://instagram.example.test");
-    expect(screen.getAllByRole("link", { name: "KEANGGOTAAN" })[0]).toHaveAttribute("href", "https://anggota.example.test");
+    expect(screen.getAllByRole("link", { name: "Keanggotaan" })[0]).toHaveAttribute("href", "https://anggota.example.test");
     expect(screen.getByRole("link", { name: "sekretariat@example.test" })).toHaveAttribute("href", "mailto:sekretariat@example.test");
   });
 });

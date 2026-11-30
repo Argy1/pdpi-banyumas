@@ -76,30 +76,6 @@ class ManageSiteSettings extends Page
                     self::link('youtube_url', 'YouTube'),
                     self::link('x_url', 'X'),
                 ]),
-                Tab::make('Beranda')->id('beranda')->schema([
-                    Uploads::image('hero_image_path', 'branding', 1920)->label('Foto utama beranda'),
-                    Repeater::make('hero_cards')
-                        ->label('Kartu geser')
-                        ->addActionLabel('Tambah kartu')
-                        ->defaultItems(0)
-                        ->maxItems(8)
-                        ->collapsible()
-                        ->itemLabel(fn (array $state): ?string => $state['title'] ?? null)
-                        ->columns(2)
-                        ->schema([
-                            TextInput::make('title')->label('Judul')->required()->maxLength(60),
-                            TextInput::make('subtitle')->label('Subjudul')->maxLength(80),
-                            TextInput::make('description')->label('Keterangan')->maxLength(150)->columnSpanFull(),
-                            TextInput::make('url')
-                                ->label('Halaman tujuan')
-                                ->placeholder('/event')
-                                ->required()
-                                ->maxLength(255)
-                                // Hanya halaman di web ini.
-                                ->regex('/^\/(?!\/)\S*$/'),
-                            Uploads::image('image_path', 'hero', 900)->label('Foto')->required(),
-                        ]),
-                ]),
                 Tab::make('Ketua')->id('ketua')->schema([
                     TextInput::make('chairman_name')->label('Nama dan gelar ketua')->maxLength(255),
                     Uploads::image('chairman_photo_path', 'chairman', 1200)->label('Foto ketua'),
@@ -144,10 +120,8 @@ class ManageSiteSettings extends Page
         $state = $this->form->getState();
 
         // Daftar disimpan berurutan, tanpa kunci acak milik formulir.
-        foreach (['hero_cards', 'mission'] as $list) {
-            if (isset($state[$list])) {
-                $state[$list] = array_values($state[$list]);
-            }
+        if (isset($state['mission'])) {
+            $state['mission'] = array_values($state['mission']);
         }
 
         $settings->update($state);

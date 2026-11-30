@@ -112,8 +112,6 @@ class DashboardSummary
             $item('Wilayah cakupan', filled($s->coverage_area), $setting('identitas')),
             $item('Tahun cabang berdiri', filled($s->founded_year), $setting('identitas')),
             $item('Tautan keanggotaan', filled($s->membership_url), $setting('tautan')),
-            $item('Foto utama beranda', filled($s->hero_image_path), $setting('beranda')),
-            $item('Kartu geser beranda', filled($s->hero_cards), $setting('beranda')),
             $item('Nama dan foto ketua', filled($s->chairman_name) && filled($s->chairman_photo_path), $setting('ketua')),
             $item('Sambutan ketua', filled($s->chairman_greeting), $setting('ketua')),
             $item('Sejarah cabang', filled($s->history), $setting('profil')),

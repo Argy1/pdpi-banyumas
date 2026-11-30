@@ -20,7 +20,7 @@ class PageMeta
         'pengurus' => ['Pengurus', 'Susunan pengurus :name.'],
         'anggota-muda' => ['Anggota Muda', 'Anggota muda :name.'],
         'program' => ['Program Kerja', 'Program kerja :name.'],
-        'event' => ['Event', 'Agenda kegiatan :name.'],
+        'event' => ['Agenda', 'Agenda kegiatan :name.'],
         'berita' => ['Berita', 'Kabar terbaru :name.'],
         'galeri' => ['Galeri', 'Dokumentasi kegiatan :name.'],
         'dokumen' => ['Dokumen', 'Dokumen resmi :name.'],

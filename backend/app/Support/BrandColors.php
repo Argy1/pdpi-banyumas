@@ -10,69 +10,63 @@ class BrandColors
 {
     /** Token web publik: [hue, saturasi %, terang %]. */
     public const TOKENS = [
-        'foreground' => [217, 60, 10],
-        'navy' => [217, 58, 13],
-        'navy-light' => [217, 48, 20],
-        'navy-dark' => [220, 65, 7],
-        'navy-surface' => [217, 50, 16],
-        'teal' => [168, 62, 33],
-        'teal-light' => [168, 52, 43],
-        'teal-bright' => [168, 70, 48],
-        'teal-muted' => [168, 30, 84],
-        'teal-subtle' => [168, 40, 94],
-        'gold' => [40, 68, 48],
-        'gold-light' => [40, 80, 65],
-        'ivory' => [40, 18, 96],
-        'ivory-warm' => [38, 22, 91],
-        'ivory-deep' => [35, 18, 86],
-        'slate' => [215, 22, 42],
-        'slate-light' => [215, 15, 58],
-        'slate-dark' => [215, 28, 26],
+        'soga' => [11, 67, 25],
+        'soga-tua' => [12, 77, 15],
+        'soga-pucat' => [17, 60, 88],
+        'wulung' => [237, 33, 12],
+        'wulung-terang' => [234, 24, 24],
+        'wedelan' => [220, 59, 30],
+        'wedelan-pucat' => [222, 44, 92],
+        'kunyit' => [44, 91, 50],
+        'kunyit-muda' => [47, 94, 86],
+        'kunyit-tua' => [41, 100, 18],
+        'mori' => [60, 20, 98],
+        'abu' => [220, 21, 95],
+        'redup' => [233, 15, 35],
+        'garis' => [229, 17, 87],
     ];
 
     /**
-     * Turunan teal untuk tombol dan tautan Filament. Tingkat 500 dan 600 sedikit lebih tua
-     * daripada teal web agar teks putih di atasnya terbaca; 600 sama dengan ujung gradasi
-     * tombol di web publik. Tanpa ini Filament memilih latar hijau mint.
+     * Turunan biru wedelan untuk tombol dan tautan Filament; tingkat 600 sama dengan web.
      *
      * @return array<int, string>
      */
     public static function primary(): array
     {
         return [
-            50 => self::token('teal-subtle'),
-            100 => self::hex(168, 38, 89),
-            200 => self::token('teal-muted'),
-            300 => self::hex(168, 45, 65),
-            400 => self::token('teal-light'),
-            500 => self::hex(168, 62, 31),
-            600 => self::hex(168, 62, 30),
-            700 => self::hex(168, 62, 25),
-            800 => self::hex(168, 62, 20),
-            900 => self::hex(168, 62, 15),
-            950 => self::hex(168, 62, 9),
+            50 => self::token('wedelan-pucat'),
+            100 => self::hex(221, 46, 86),
+            200 => self::hex(220, 48, 76),
+            300 => self::hex(220, 50, 64),
+            400 => self::hex(220, 52, 50),
+            500 => self::hex(220, 57, 36),
+            600 => self::token('wedelan'),
+            700 => self::hex(220, 60, 25),
+            800 => self::hex(220, 60, 20),
+            900 => self::hex(221, 58, 15),
+            950 => self::hex(224, 55, 9),
         ];
     }
 
     /**
-     * Netral: ivory hangat untuk latar dan garis, slate untuk teks, navy untuk mode gelap.
+     * Netral: putih mori untuk latar, abu untuk garis, wulung untuk teks dan mode gelap.
      *
      * @return array<int, string>
      */
     public static function gray(): array
     {
         return [
-            50 => self::token('ivory'),
-            100 => self::token('ivory-warm'),
-            200 => self::token('ivory-deep'),
-            300 => self::hex(215, 15, 74),
-            400 => self::token('slate-light'),
-            500 => self::token('slate'),
-            600 => self::hex(215, 25, 34),
-            700 => self::token('slate-dark'),
-            800 => self::token('navy-surface'),
-            900 => self::token('navy'),
-            950 => self::token('navy-dark'),
+            50 => self::token('mori'),
+            100 => self::token('abu'),
+            200 => self::token('garis'),
+            300 => self::hex(229, 14, 74),
+            400 => self::hex(233, 12, 58),
+            500 => self::token('redup'),
+            600 => self::hex(233, 18, 29),
+            700 => self::token('wulung-terang'),
+            800 => self::hex(236, 28, 18),
+            900 => self::token('wulung'),
+            950 => self::hex(238, 38, 8),
         ];
     }
 

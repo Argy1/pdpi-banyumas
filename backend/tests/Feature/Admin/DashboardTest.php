@@ -52,7 +52,7 @@ class DashboardTest extends TestCase
         Livewire::test(Dashboard::class)
             ->assertSee('Selamat pagi, Sekretariat')
             ->assertSee('Senin, 4 Januari 2027')
-            ->assertSee('16 isian web masih perlu dilengkapi')
+            ->assertSee('14 isian web masih perlu dilengkapi')
             ->assertSee('Belum ada pesan')
             ->assertSee('Belum ada event mendatang')
             ->assertSee('Belum ada masa bakti aktif')
@@ -66,7 +66,7 @@ class DashboardTest extends TestCase
         SiteSetting::current()->update(['address' => 'Jl. Uji', 'email' => 'a@example.test', 'whatsapp' => '0800', 'service_hours' => 'Senin']);
         $summary = new DashboardSummary;
 
-        $this->assertSame(25, $summary->completeness());
+        $this->assertSame(28, $summary->completeness());
         $this->assertNotContains('Alamat sekretariat', array_column($summary->missing(), 'label'));
         $this->assertContains(ManageSiteSettings::getUrl(['tab' => 'ketua']), array_column($summary->missing(), 'url'));
     }

@@ -1,19 +1,24 @@
 import type { ReactNode } from "react";
-import { RevealOnScroll } from "@/components/pdpi/RevealOnScroll";
+
+const tones = {
+  mori: "",
+  abu: "bg-abu",
+  wedelan: "di-gelap bg-wedelan text-white",
+  soga: "di-gelap bg-soga text-white",
+};
 
 type SectionShellProps = {
   children: ReactNode;
-  tone?: "white" | "ivory" | "dark";
+  tone?: keyof typeof tones;
+  id?: string;
   className?: string;
 };
 
-export function SectionShell({ children, tone = "white", className = "" }: SectionShellProps) {
-  const toneClass =
-    tone === "dark" ? "bg-dark-gradient" : tone === "ivory" ? "bg-ivory-gradient" : "bg-white";
-
+/** Satu bidang kain selebar badan halaman. */
+export function SectionShell({ children, tone = "mori", id, className = "" }: SectionShellProps) {
   return (
-    <section className={`${toneClass} px-5 py-16 sm:px-8 ${className}`}>
-      <RevealOnScroll className="mx-auto max-w-7xl">{children}</RevealOnScroll>
+    <section id={id} className={`${tones[tone]} ${className}`}>
+      <div className="wadah py-9 lg:py-14">{children}</div>
     </section>
   );
 }

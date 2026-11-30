@@ -2,22 +2,19 @@ import { SmartLink } from "@/components/pdpi/SmartLink";
 import { useHome } from "@/hooks/use-api";
 import type { Partner } from "@/lib/api";
 
-const cardClass =
-  "card-hover-sm block h-full w-full rounded-xl border border-border bg-ivory p-4 text-center transition-all duration-200 hover:border-teal/35";
+const kotak = "flex items-center gap-3 rounded-full border-2 border-garis bg-white py-2 pl-2 pr-5";
 
-function PartnerBody({ partner, index }: { partner: Partner; index: number }) {
+function Isi({ partner }: { partner: Partner }) {
   return (
     <>
-      <div className="mx-auto mb-2 flex h-11 w-11 items-center justify-center overflow-hidden rounded-lg border border-border bg-white">
+      <span className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full bg-abu text-[0.7rem] font-bold text-wedelan">
         {partner.logoUrl ? (
           <img src={partner.logoUrl} alt="" className="h-full w-full object-contain p-1" />
         ) : (
-          <span className={`text-[10px] font-black tracking-tight ${index % 2 === 0 ? "text-navy" : "text-teal"}`}>
-            {partner.abbreviation || partner.name.slice(0, 3).toUpperCase()}
-          </span>
+          partner.abbreviation || partner.name.slice(0, 3).toUpperCase()
         )}
-      </div>
-      <p className="text-[11px] leading-snug text-slate-light">{partner.name}</p>
+      </span>
+      <span className="text-sm font-bold leading-snug">{partner.name}</span>
     </>
   );
 }
@@ -28,33 +25,23 @@ export function PartnersSection() {
   if (!partners?.length) return null;
 
   return (
-    <section className="relative overflow-hidden border-y border-border bg-white py-16 lg:py-20">
-      <div className="pointer-events-none absolute left-0 top-0 h-[220px] w-[220px] rounded-full bg-teal/7 blur-[80px]" />
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="mb-9 text-center">
-          <h2 className="section-label">
-            <span className="h-px w-6 bg-teal" />
-            Mitra dan Afiliasi
-            <span className="h-px w-6 bg-teal" />
-          </h2>
-        </div>
-
-        <ul className="flex flex-wrap justify-center gap-4">
-          {partners.map((partner, index) => (
-            <li key={partner.id} className="w-[calc(50%-0.5rem)] sm:w-36">
-              {partner.url ? (
-                <SmartLink href={partner.url} className={cardClass}>
-                  <PartnerBody partner={partner} index={index} />
-                </SmartLink>
-              ) : (
-                <div className={cardClass}>
-                  <PartnerBody partner={partner} index={index} />
-                </div>
-              )}
-            </li>
-          ))}
-        </ul>
-      </div>
+    <section className="wadah py-10">
+      <h2 className="text-2xl">Mitra dan Afiliasi</h2>
+      <ul className="mt-4 flex flex-wrap gap-3">
+        {partners.map((partner) => (
+          <li key={partner.id}>
+            {partner.url ? (
+              <SmartLink href={partner.url} className={`${kotak} hover:border-wedelan`}>
+                <Isi partner={partner} />
+              </SmartLink>
+            ) : (
+              <div className={kotak}>
+                <Isi partner={partner} />
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

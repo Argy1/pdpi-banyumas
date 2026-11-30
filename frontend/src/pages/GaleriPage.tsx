@@ -28,9 +28,7 @@ function Photos({ photos }: { photos: GalleryItem[] }) {
               type="button"
               aria-pressed={category === item}
               onClick={() => setCategory(item)}
-              className={`rounded-xl px-4 py-2 text-sm font-semibold transition-all ${
-                category === item ? "bg-navy text-white" : "border border-slate-200 bg-white text-slate-dark hover:border-teal/35 hover:text-teal"
-              }`}
+              className={`tombol ${category === item ? "tombol-wulung" : "tombol-garis"}`}
             >
               {item === "all" ? "Semua" : item}
             </button>
@@ -44,12 +42,12 @@ function Photos({ photos }: { photos: GalleryItem[] }) {
             <button
               type="button"
               onClick={() => setSelected(photo)}
-              className="group block w-full overflow-hidden rounded-2xl border border-slate-200 bg-white text-left shadow-soft transition-all hover:-translate-y-1 hover:shadow-card"
+              className="group block h-full w-full overflow-hidden rounded-2xl border-2 border-garis bg-white text-left hover:border-wedelan"
             >
               <img src={photo.imageUrl} alt="" loading="lazy" className="aspect-[4/3] w-full object-cover" />
               <span className="block p-4">
-                <span className="block font-semibold text-navy">{photo.title}</span>
-                {caption(photo) ? <span className="mt-1 block text-xs text-slate-light">{caption(photo)}</span> : null}
+                <span className="block font-bold group-hover:text-wedelan">{photo.title}</span>
+                {caption(photo) ? <span className="mt-1 block text-sm text-redup">{caption(photo)}</span> : null}
               </span>
             </button>
           </li>
@@ -61,7 +59,7 @@ function Photos({ photos }: { photos: GalleryItem[] }) {
           {selected ? (
             <>
               <img src={selected.imageUrl} alt={selected.title} className="max-h-[72vh] w-full rounded-xl object-contain" />
-              <DialogTitle className="font-display text-xl text-navy">{selected.title}</DialogTitle>
+              <DialogTitle className="text-xl">{selected.title}</DialogTitle>
               <DialogDescription>{caption(selected) || "Dokumentasi kegiatan"}</DialogDescription>
             </>
           ) : null}
@@ -79,14 +77,13 @@ export default function GaleriPage() {
     <PageShell title="Galeri" description={`Dokumentasi kegiatan ${name}.`}>
       <PageHero
         config={{
-          label: "Galeri",
-          title: `Galeri Kegiatan ${name}`,
-          description: "Dokumentasi kegiatan ilmiah, organisasi, dan pengabdian masyarakat.",
-          breadcrumbs: [{ label: "Beranda", href: "/" }, { label: "Galeri" }],
+          title: "Galeri kegiatan",
+          description: `Dokumentasi kegiatan ilmiah, organisasi, dan pengabdian masyarakat ${name}.`,
+          breadcrumbs: [{ label: "Beranda", href: "/" }, { label: "Berita", href: "/berita" }, { label: "Galeri" }],
         }}
       />
 
-      <SectionShell tone="ivory">
+      <SectionShell className="[&>div]:!pt-0">
         <QueryView query={query}>
           {(photos) =>
             photos.length ? (

@@ -1,4 +1,4 @@
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { Link } from "react-router-dom";
 import { PageShell } from "@/components/pdpi/PageShell";
 import { PageHero } from "@/components/pdpi/PageHero";
 import { SectionShell } from "@/components/pdpi/SectionShell";
@@ -7,7 +7,7 @@ import { ResultMeta } from "@/components/pdpi/ResultMeta";
 import { EmptyState } from "@/components/pdpi/EmptyState";
 import { QueryView } from "@/components/pdpi/DataState";
 import { Pagination } from "@/components/pdpi/Pagination";
-import { SmartLink } from "@/components/pdpi/SmartLink";
+import { Sampul } from "@/components/pdpi/Motif";
 import { useNews, useSiteName } from "@/hooks/use-api";
 import { useDebouncedInput } from "@/hooks/use-debounced-input";
 import { useUrlQueryState } from "@/hooks/use-url-query-state";
@@ -33,43 +33,33 @@ export default function BeritaPage() {
     <PageShell title="Berita" description={`Kabar terbaru ${name}.`}>
       <PageHero
         config={{
-          label: "Berita & Publikasi",
-          title: `Berita ${name}`,
-          description: "Kanal publikasi organisasi untuk kabar kegiatan, ringkasan ilmiah, dan informasi terkini.",
+          title: "Kabar cabang",
+          description: `Berita kegiatan, ringkasan ilmiah, dan informasi organisasi ${name}.`,
           breadcrumbs: [{ label: "Beranda", href: "/" }, { label: "Berita" }],
           stats: query.data?.stats,
-          cta: { label: "Lihat Artikel Terbaru", href: "#list-berita" },
-          secondaryCta: { label: "Kirim Publikasi", href: "/kontak" },
+          secondaryCta: { label: "Lihat galeri", href: "/galeri" },
         }}
       />
 
-      {featured ? (
-        <SectionShell tone="white">
-          <article className="overflow-hidden rounded-3xl border border-slate-200 bg-ivory shadow-soft md:flex">
-            {featured.coverUrl ? <img src={featured.coverUrl} alt="" className="h-56 w-full object-cover md:h-auto md:w-2/5" /> : null}
-            <div className="flex-1 p-6">
-              <p className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-semibold text-teal">
-                <Sparkles size={12} aria-hidden />
-                Artikel Utama
-              </p>
-              <h2 className="mt-3 font-display text-3xl font-bold text-navy">
-                <SmartLink href={`/berita/${featured.slug}`} className="hover:text-teal">
+      {featured && !filtering ? (
+        <article className="di-gelap bg-wulung text-white">
+          <div className="wadah grid gap-6 py-8 md:grid-cols-[1.1fr_1fr] md:items-center md:gap-10 lg:py-10">
+            <Sampul src={featured.coverUrl} className="aspect-[3/2] w-full rounded-2xl" />
+            <div>
+              <h2 className="text-[1.9rem] lg:text-[2.35rem]">
+                <Link to={`/berita/${featured.slug}`} className="hover:text-kunyit hover:underline">
                   {featured.title}
-                </SmartLink>
+                </Link>
               </h2>
-              <p className="mt-2 text-sm text-slate-brand">{featured.excerpt}</p>
-              <div className="mt-4 flex items-center gap-3 text-sm text-slate-light">
-                <span>{formatDate(featured.publishedAt)}</span>
-                <span aria-hidden>•</span>
-                <span>{featured.categoryLabel}</span>
-              </div>
+              <p className="mt-3 text-white/78">{featured.excerpt}</p>
+              <p className="mt-3 text-sm text-white/72">Berita utama · {[featured.categoryLabel, formatDate(featured.publishedAt)].join(" · ")}</p>
             </div>
-          </article>
-        </SectionShell>
+          </div>
+        </article>
       ) : null}
 
-      <SectionShell tone="ivory" className="relative">
-        <div id="list-berita" className="scroll-mt-28 space-y-4">
+      <SectionShell>
+        <div id="list-berita" className="space-y-4">
           <FilterBar
             query={search}
             onQueryChange={setSearch}
@@ -105,25 +95,22 @@ export default function BeritaPage() {
                     <EmptyState title="Belum ada berita" description="Berita akan tampil setelah diterbitkan oleh pengurus." />
                   )
                 ) : (
-                  <div className="grid gap-4 md:grid-cols-2">
-                    {data.map((article) => (
-                      <article key={article.slug} className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition-all hover:-translate-y-1 hover:shadow-card">
-                        {article.coverUrl ? <img src={article.coverUrl} alt="" loading="lazy" className="h-44 w-full object-cover" /> : null}
-                        <div className="flex flex-1 flex-col p-5">
-                          <p className="text-xs font-semibold uppercase tracking-[0.1em] text-teal">{article.categoryLabel}</p>
-                          <h3 className="mt-2 font-display text-2xl font-bold text-navy">{article.title}</h3>
-                          <p className="mt-2 text-sm text-slate-brand">{article.excerpt}</p>
-                          <div className="mt-auto flex items-center justify-between gap-3 pt-4 text-sm text-slate-light">
-                            <span>{formatDate(article.publishedAt)}</span>
-                            <SmartLink href={`/berita/${article.slug}`} aria-label={`Baca artikel ${article.title}`} className="inline-flex items-center gap-1 font-semibold text-teal">
-                              Baca artikel
-                              <ArrowUpRight size={13} aria-hidden />
-                            </SmartLink>
-                          </div>
+                  <ul className="border-t-2 border-garis">
+                    {data.map((article, index) => (
+                      <li key={article.slug} className="grid gap-4 border-b-2 border-garis py-6 sm:grid-cols-[13rem_1fr] sm:gap-6">
+                        <Sampul src={article.coverUrl} urutan={index} className="aspect-[3/2] w-full rounded-2xl" />
+                        <div className="min-w-0">
+                          <h2 className="text-2xl">
+                            <Link to={`/berita/${article.slug}`} aria-label={`Baca artikel ${article.title}`} className="hover:text-wedelan hover:underline">
+                              {article.title}
+                            </Link>
+                          </h2>
+                          <p className="mt-2 max-w-[62ch] text-redup">{article.excerpt}</p>
+                          <p className="mt-2 text-sm text-redup">{[article.categoryLabel, formatDate(article.publishedAt)].join(" · ")}</p>
                         </div>
-                      </article>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 )}
 
                 <Pagination page={meta.page} lastPage={meta.lastPage} onChange={(page) => setValue("page", String(page))} />

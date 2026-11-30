@@ -4,21 +4,19 @@ type PaginationProps = {
   onChange: (page: number) => void;
 };
 
-const buttonClass = "rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-dark disabled:opacity-40";
-
 export function Pagination({ page, lastPage, onChange }: PaginationProps) {
   if (lastPage <= 1) return null;
 
   return (
-    <nav aria-label="Halaman" className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3">
-      <p className="text-sm text-slate-brand">
+    <nav aria-label="Halaman" className="flex flex-wrap items-center justify-between gap-3 pt-2">
+      <p className="tabular-nums text-redup">
         Halaman {page} dari {lastPage}
       </p>
-      <div className="flex gap-2">
-        <button type="button" disabled={page <= 1} onClick={() => onChange(page - 1)} className={buttonClass}>
+      <div className="flex gap-2.5">
+        <button type="button" disabled={page <= 1} onClick={() => onChange(page - 1)} className="tombol tombol-garis">
           Sebelumnya
         </button>
-        <button type="button" disabled={page >= lastPage} onClick={() => onChange(page + 1)} className={buttonClass}>
+        <button type="button" disabled={page >= lastPage} onClick={() => onChange(page + 1)} className="tombol tombol-garis">
           Berikutnya
         </button>
       </div>

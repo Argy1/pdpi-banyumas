@@ -22,26 +22,23 @@ export default function BeritaDetailPage() {
         <>
           <PageHero
             config={{
-              label: news.categoryLabel,
               title: news.title,
-              description: [news.author, formatDate(news.publishedAt)].filter(Boolean).join(" · "),
+              description: [news.categoryLabel, news.author, formatDate(news.publishedAt)].filter(Boolean).join(" · "),
               breadcrumbs: [{ label: "Beranda", href: "/" }, { label: "Berita", href: "/berita" }, { label: news.categoryLabel }],
             }}
           />
-          <article className="bg-white px-5 py-12 sm:px-8">
-            <div className="mx-auto max-w-3xl">
-              {news.coverUrl ? <img src={news.coverUrl} alt="" className="mb-8 w-full rounded-3xl object-cover shadow-soft" /> : null}
-              {/* HTML sudah dibersihkan di server (HtmlCleaner). */}
-              <div className="article-body" dangerouslySetInnerHTML={{ __html: news.bodyHtml }} />
-              <SmartLink href="/berita" className="mt-10 inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-navy hover:border-teal/35 hover:text-teal">
-                <ArrowLeft size={15} aria-hidden />
-                Kembali ke Berita
-              </SmartLink>
-            </div>
+          <article className="wadah pb-14">
+            {news.coverUrl ? <img src={news.coverUrl} alt="" className="mb-8 max-h-[32rem] w-full rounded-3xl object-cover" /> : null}
+            {/* HTML sudah dibersihkan di server (HtmlCleaner). */}
+            <div className="article-body" dangerouslySetInnerHTML={{ __html: news.bodyHtml }} />
+            <SmartLink href="/berita" className="tombol tombol-garis mt-10">
+              <ArrowLeft size={17} aria-hidden />
+              Kembali ke berita
+            </SmartLink>
           </article>
         </>
       ) : (
-        <div className="mx-auto max-w-3xl px-5 py-24">
+        <div className="wadah py-16">
           {query.isError ? <ErrorState onRetry={() => query.refetch()} /> : <LoadingState label="Memuat berita…" />}
         </div>
       )}
