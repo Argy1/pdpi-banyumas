@@ -109,6 +109,8 @@ Bagian yang datanya belum diisi tidak ditampilkan.
 | Tampil di web | Diisi lewat |
 |---|---|
 | Nama, kontak, media sosial, tautan keanggotaan | Pengaturan Cabang |
+| Foto beranda, kredit foto, dan judulnya | Pengaturan Cabang, tab Beranda; bila kosong dipakai foto bawaan (lihat `frontend/src/assets/SUMBER-FOTO.md`) |
+| Tombol dan kotak cari Direktori Anggota | Pengaturan Cabang, tab Tautan; bawaannya direktoripdpi.com tersaring Cabang Banyumas |
 | Sambutan ketua, sejarah cabang, visi, misi, Mars | Pengaturan Cabang |
 | Acara utama di beranda | Event; acara terdekat tampil paling besar |
 | Pengurus dan tombol unduh SK | Pengurus (SK hanya bila diizinkan) |

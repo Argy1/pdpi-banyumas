@@ -30,8 +30,8 @@ function Baris({ event }: { event: EventItem }) {
   const tahun = event.startsAt.slice(0, 4);
 
   return (
-    <li className="grid gap-4 border-b-2 border-garis py-6 sm:grid-cols-[7.5rem_1fr] sm:gap-6">
-      <p className={`flex items-baseline gap-2 self-start rounded-2xl px-4 py-3 text-white sm:flex-col sm:items-center sm:gap-0 sm:py-4 ${event.hasEnded ? "bg-redup" : "bg-wedelan"}`}>
+    <li className="grid gap-4 border-b border-garis py-6 sm:grid-cols-[7.5rem_1fr] sm:gap-6">
+      <p className={`flex items-baseline gap-2 self-start rounded-2xl px-4 py-3 text-white sm:flex-col sm:items-center sm:gap-0 sm:py-4 ${event.hasEnded ? "bg-redup" : "bg-slamet"}`}>
         <span className="font-judul text-4xl font-extrabold leading-none tabular-nums">{Number(day)}</span>
         <span className="font-bold">{month}</span>
         <span className="text-sm text-white/78">{tahun}</span>
@@ -43,12 +43,12 @@ function Baris({ event }: { event: EventItem }) {
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
           <RegistrationBadge event={event} />
-          {event.quota ? <span className="cap bg-abu text-redup">Kuota {event.quota.toLocaleString("id-ID")}</span> : null}
-          {event.skp ? <span className="cap bg-wedelan-pucat text-wedelan">{event.skp.toLocaleString("id-ID")} SKP</span> : null}
+          {event.quota ? <span className="cap bg-kabut text-redup">Kuota {event.quota.toLocaleString("id-ID")}</span> : null}
+          {event.skp ? <span className="cap bg-slamet-pucat text-slamet">{event.skp.toLocaleString("id-ID")} SKP</span> : null}
         </div>
         <div className="mt-4 flex flex-wrap gap-2.5">
           {event.registrationUrl ? (
-            <SmartLink href={event.registrationUrl} className="tombol tombol-kunyit">
+            <SmartLink href={event.registrationUrl} className="tombol tombol-senja">
               Daftar Event
             </SmartLink>
           ) : null}
@@ -82,7 +82,7 @@ export default function EventPage() {
         }}
       />
 
-      <SectionShell className="[&>div]:!pt-0">
+      <SectionShell>
         <div id="list-event" className="space-y-4">
           <FilterBar
             query={search}
@@ -124,7 +124,7 @@ export default function EventPage() {
                     <EmptyState title="Belum ada event" description="Agenda akan tampil setelah diumumkan oleh pengurus." />
                   )
                 ) : (
-                  <ul className="border-t-2 border-garis">
+                  <ul className="border-t border-garis">
                     {data.map((event) => (
                       <Baris key={event.slug} event={event} />
                     ))}

@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { JudulBagian } from "@/components/pdpi/JudulBagian";
 import { useHome } from "@/hooks/use-api";
 
 export function GallerySection() {
@@ -11,10 +11,10 @@ export function GallerySection() {
   const besar = tampil.length === 3 || tampil.length === 6;
 
   return (
-    <section id="galeri" className="bg-abu">
-      <div className="wadah py-12 lg:py-16">
-        <h2 className="text-[2rem] lg:text-[2.5rem]">Galeri kegiatan</h2>
-        <ul className={`mt-6 grid grid-cols-2 gap-3 ${besar || tampil.length === 5 ? "md:grid-cols-3" : "md:grid-cols-4"}`}>
+    <section id="galeri" className="bg-kabut">
+      <div className="wadah py-14 lg:py-20">
+        <JudulBagian judul="Galeri kegiatan" ke="/galeri" label="Lihat galeri lengkap" />
+        <ul className={`mt-7 grid grid-cols-2 gap-3 ${besar || tampil.length === 5 ? "md:grid-cols-3" : "md:grid-cols-4"}`}>
           {tampil.map((photo, index) => (
             <li key={photo.id} className={index === 0 && besar ? "col-span-2 row-span-2" : ""}>
               <figure className="flex h-full flex-col overflow-hidden rounded-2xl bg-white">
@@ -24,9 +24,6 @@ export function GallerySection() {
             </li>
           ))}
         </ul>
-        <Link to="/galeri" className="tautan mt-6 inline-block">
-          Lihat galeri lengkap
-        </Link>
       </div>
     </section>
   );

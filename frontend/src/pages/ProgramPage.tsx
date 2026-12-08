@@ -21,9 +21,9 @@ const detailFields = [
 ] as const;
 
 const tonaStatus: Record<string, string> = {
-  berjalan: "bg-kunyit-muda text-kunyit-tua",
-  rencana: "bg-wedelan-pucat text-wedelan",
-  selesai: "bg-abu text-redup",
+  berjalan: "bg-senja-pucat text-senja-tua",
+  rencana: "bg-slamet-pucat text-slamet",
+  selesai: "bg-kabut text-redup",
 };
 
 function Catalogue({ programs }: { programs: Program[] }) {
@@ -81,12 +81,12 @@ function Catalogue({ programs }: { programs: Program[] }) {
       {filtered.length === 0 ? (
         <EmptyState title="Program tidak ditemukan" description="Coba ubah kata kunci atau filter pilar/status." actionLabel="Reset Filter" onAction={reset} />
       ) : (
-        <ul className="border-t-2 border-garis">
+        <ul className="border-t border-garis">
           {filtered.map((item) => (
-            <li key={item.id} className="border-b-2 border-garis py-5">
+            <li key={item.id} className="border-b border-garis py-5">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                 <h2 className="text-2xl">{item.title}</h2>
-                <span className={`cap ${tonaStatus[item.status] ?? "bg-abu text-redup"}`}>Status {item.statusLabel}</span>
+                <span className={`cap ${tonaStatus[item.status] ?? "bg-kabut text-redup"}`}>Status {item.statusLabel}</span>
               </div>
               <p className="mt-1 text-redup">Pilar {item.pillar}</p>
               <dl className="mt-3 grid gap-x-8 gap-y-2 sm:grid-cols-3">
@@ -114,15 +114,15 @@ function Roadmap({ items }: { items: RoadmapItem[] }) {
     <div className="space-y-9">
       {years.map((year) => (
         <div key={year}>
-          <h2 className="text-3xl text-soga">{year}</h2>
-          <ul className="mt-3 border-t-2 border-garis">
+          <h2 className="text-3xl text-slamet">{year}</h2>
+          <ul className="mt-3 border-t border-garis">
             {items
               .filter((item) => item.year === year)
               .map((item) => (
-                <li key={item.id} className="grid gap-2 border-b-2 border-garis py-4 sm:grid-cols-[9rem_1fr_auto] sm:items-baseline sm:gap-6">
+                <li key={item.id} className="grid gap-2 border-b border-garis py-4 sm:grid-cols-[9rem_1fr_auto] sm:items-baseline sm:gap-6">
                   <p className="font-judul text-lg font-extrabold">Triwulan {item.quarter}</p>
                   <p>{item.task}</p>
-                  <span className={`cap justify-self-start ${tonaStatus[item.status] ?? "bg-abu text-redup"}`}>{item.statusLabel}</span>
+                  <span className={`cap justify-self-start ${tonaStatus[item.status] ?? "bg-kabut text-redup"}`}>{item.statusLabel}</span>
                 </li>
               ))}
           </ul>
@@ -134,10 +134,10 @@ function Roadmap({ items }: { items: RoadmapItem[] }) {
 
 function ImpactTable({ programs }: { programs: Program[] }) {
   return (
-    <div className="overflow-hidden rounded-2xl border-2 border-garis bg-white">
+    <div className="overflow-hidden rounded-2xl border border-garis bg-white">
       {/* Di layar kecil tiap baris ditumpuk supaya tidak ada kolom yang terpotong. */}
       <table className="block w-full text-left md:table">
-        <thead className="hidden bg-wulung text-white md:table-header-group">
+        <thead className="hidden bg-malam text-white md:table-header-group">
           <tr>
             <th className="px-4 py-3">Program</th>
             <th className="px-4 py-3">Output</th>
@@ -147,7 +147,7 @@ function ImpactTable({ programs }: { programs: Program[] }) {
         </thead>
         <tbody className="block md:table-row-group">
           {programs.map((item) => (
-            <tr key={item.id} className="block border-t-2 border-garis py-2 md:table-row md:py-0">
+            <tr key={item.id} className="block border-t border-garis py-2 md:table-row md:py-0">
               <td className="block px-4 py-1 font-bold md:table-cell md:py-3">{item.title}</td>
               {detailFields.map(([field, label]) => (
                 <td key={field} className="block px-4 py-1 text-redup md:table-cell md:py-3">
@@ -201,7 +201,7 @@ export default function ProgramPage() {
         }}
       />
 
-      <SectionShell className="[&>div]:!pt-0">
+      <SectionShell>
         {tabs.length > 1 ? (
           <div className="mb-6 flex flex-wrap gap-2.5">
             {tabs.map((item) => (
@@ -210,7 +210,7 @@ export default function ProgramPage() {
                 type="button"
                 aria-pressed={tab === item.id}
                 onClick={() => setActiveTab(item.id)}
-                className={`tombol ${tab === item.id ? "tombol-wulung" : "tombol-garis"}`}
+                className={`tombol ${tab === item.id ? "tombol-malam" : "tombol-garis"}`}
               >
                 {item.label}
               </button>

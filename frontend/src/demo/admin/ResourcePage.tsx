@@ -11,8 +11,8 @@ function Control({ field, value, onChange }: { field: Field; value: string | boo
 
   if (field.type === "checkbox") {
     return (
-      <label className="flex items-center gap-2 text-sm font-medium text-wulung">
-        <input type="checkbox" className="h-4 w-4 accent-wedelan" checked={value === true} onChange={(e) => onChange(e.target.checked)} />
+      <label className="flex items-center gap-2 text-sm font-medium text-malam">
+        <input type="checkbox" className="h-4 w-4 accent-slamet" checked={value === true} onChange={(e) => onChange(e.target.checked)} />
         {field.label}
       </label>
     );
@@ -22,7 +22,7 @@ function Control({ field, value, onChange }: { field: Field; value: string | boo
 
   return (
     <div>
-      <label htmlFor={id} className="mb-1 block text-sm font-medium text-wulung">
+      <label htmlFor={id} className="mb-1 block text-sm font-medium text-malam">
         {field.label}
         {field.required && <span className="text-merah"> *</span>}
       </label>
@@ -94,7 +94,7 @@ export function ResourcePage({ resource }: { resource: Resource }) {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-judul text-3xl font-bold text-wulung">{resource.label}</h1>
+        <h1 className="font-judul text-3xl font-bold text-malam">{resource.label}</h1>
         <button type="button" className={primaryButton} onClick={() => setEditing("baru")}>
           <Plus size={16} aria-hidden />
           Tambah {resource.one}
@@ -118,7 +118,7 @@ export function ResourcePage({ resource }: { resource: Resource }) {
           // "relative" menahan teks tersembunyi di kepala tabel agar tidak melebarkan halaman.
           <div className="relative overflow-x-auto">
             <table className="w-full min-w-[36rem] text-left text-sm">
-              <thead className="bg-abu text-xs font-semibold text-wulung">
+              <thead className="bg-kabut text-xs font-semibold text-malam">
                 <tr>
                   {resource.columns.map((column) => (
                     <th key={column.label} scope="col" className="px-4 py-3">
@@ -137,15 +137,15 @@ export function ResourcePage({ resource }: { resource: Resource }) {
               </thead>
               <tbody className="divide-y divide-garis">
                 {shown.map((row) => (
-                  <tr key={row.key} className="hover:bg-abu">
+                  <tr key={row.key} className="hover:bg-kabut">
                     {resource.columns.map((column, index) => (
-                      <td key={column.label} className={`px-4 py-3 align-top ${index === 0 ? "font-semibold text-wulung" : "text-wulung"}`}>
+                      <td key={column.label} className={`px-4 py-3 align-top ${index === 0 ? "font-semibold text-malam" : "text-malam"}`}>
                         {column.value(row)}
                       </td>
                     ))}
                     {resource.shownLabel && (
                       <td className="px-4 py-3 align-top">
-                        <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${row.shown ? "bg-wedelan-pucat text-wedelan" : "bg-abu text-redup"}`}>
+                        <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${row.shown ? "bg-slamet-pucat text-slamet" : "bg-kabut text-redup"}`}>
                           {row.shown ? "Ya" : "Tidak"}
                         </span>
                       </td>
@@ -153,7 +153,7 @@ export function ResourcePage({ resource }: { resource: Resource }) {
                     <td className="whitespace-nowrap px-4 py-2 text-right align-top">
                       <button
                         type="button"
-                        className="rounded-lg p-2 text-redup hover:bg-wedelan-pucat hover:text-wedelan"
+                        className="rounded-lg p-2 text-redup hover:bg-slamet-pucat hover:text-slamet"
                         aria-label={`Ubah ${resource.columns[0].value(row)}`}
                         onClick={() => setEditing(row.key)}
                       >
@@ -178,7 +178,7 @@ export function ResourcePage({ resource }: { resource: Resource }) {
 
       <Dialog open={editing !== null} onOpenChange={(open) => !open && close()}>
         <DialogContent className="max-h-[90vh] max-w-xl overflow-y-auto bg-white">
-          <DialogTitle className="text-wulung">
+          <DialogTitle className="text-malam">
             {current ? "Ubah" : "Tambah"} {resource.one}
           </DialogTitle>
           <DialogDescription>Mode demo: perubahan hanya tersimpan di browser ini.</DialogDescription>
@@ -188,7 +188,7 @@ export function ResourcePage({ resource }: { resource: Resource }) {
 
       <Dialog open={deleting !== null} onOpenChange={(open) => !open && setDeleting(null)}>
         <DialogContent className="max-w-md bg-white">
-          <DialogTitle className="text-wulung">Hapus {resource.one}?</DialogTitle>
+          <DialogTitle className="text-malam">Hapus {resource.one}?</DialogTitle>
           <DialogDescription>
             “{deleting && resource.columns[0].value(deleting)}” akan hilang dari demo di browser ini.
           </DialogDescription>

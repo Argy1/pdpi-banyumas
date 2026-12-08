@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 
 const tones = {
-  mori: "",
-  abu: "bg-abu",
-  wedelan: "di-gelap bg-wedelan text-white",
-  soga: "di-gelap bg-soga text-white",
+  putih: "",
+  kabut: "bg-kabut",
+  slamet: "di-gelap bg-slamet text-white",
+  malam: "di-gelap bg-malam text-white",
 };
 
 type SectionShellProps = {
@@ -14,11 +14,11 @@ type SectionShellProps = {
   className?: string;
 };
 
-/** Satu bidang kain selebar badan halaman. */
-export function SectionShell({ children, tone = "mori", id, className = "" }: SectionShellProps) {
+/** Satu bidang selebar halaman. */
+export function SectionShell({ children, tone = "putih", id, className = "" }: SectionShellProps) {
   return (
     <section id={id} className={`${tones[tone]} ${className}`}>
-      <div className="wadah py-9 lg:py-14">{children}</div>
+      <div className="wadah py-10 lg:py-16">{children}</div>
     </section>
   );
 }

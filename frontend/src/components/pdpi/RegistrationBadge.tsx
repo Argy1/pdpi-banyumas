@@ -1,9 +1,9 @@
 import type { EventItem } from "@/lib/api";
 
 const tones: Record<EventItem["registrationStatus"], string> = {
-  open: "bg-kunyit-muda text-kunyit-tua",
-  limited: "bg-soga-pucat text-soga",
-  closed: "bg-abu text-redup",
+  open: "bg-senja-pucat text-senja-tua",
+  limited: "bg-slamet-pucat text-slamet",
+  closed: "bg-kabut text-redup",
 };
 
 /** Status pendaftaran dihitung server; acara yang sudah lewat ditandai selesai. */

@@ -73,6 +73,15 @@ class PublicApiTest extends TestCase
             ->assertJsonPath('chairman.name', 'dr. Ketua');
     }
 
+    public function test_bawaan_beranda_kosong_dan_direktori_tersaring_cabang(): void
+    {
+        $this->getJson('/api/v1/settings')
+            ->assertOk()
+            ->assertJsonPath('hero.imageUrl', null)
+            ->assertJsonPath('hero.title', null)
+            ->assertJsonPath('directoryUrl', 'https://www.direktoripdpi.com/anggota?pd=Cabang+Banyumas');
+    }
+
     public function test_kepengurusan_hanya_menampilkan_masa_bakti_aktif(): void
     {
         $this->getJson('/api/v1/management')->assertOk()->assertJsonPath('period', null);

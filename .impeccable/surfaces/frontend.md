@@ -9,21 +9,21 @@ related_targets: []
 
 Surface: seluruh halaman publik di `frontend/`. Visitor mode: persuade (beranda), pola yang sama dipakai halaman baca dan daftar.
 Audience: dokter dan anggota cabang, sering lewat ponsel, mencari agenda, dokumen, pengurus, berita.
-Job: temukan dan daftar acara terdekat; unduh dokumen; hubungi sekretariat.
-Content: semua dari panel admin; bagian tanpa data disembunyikan. Foto asli menyusul.
-Constraints: hanya logo PDPI wajib dipertahankan; harus jelas berbeda dari klikpdpi.com; CSP hanya huruf Google Fonts.
-Approved comp: `.impeccable/mocks/decision/a-jahe-srimpang.html` (disetujui pengguna: "Kerjakan A"). Build path: code-led.
+Job: temukan dan daftar acara terdekat; cari anggota di Direktori PDPI; unduh dokumen; hubungi sekretariat.
+Content: semua dari panel admin; bagian tanpa data disembunyikan. Foto beranda bawaan bisa diganti admin.
+Constraints: logo PDPI dipertahankan; harus jelas berbeda dari klikpdpi.com; CSP hanya huruf Google Fonts.
+Decision (2026-12-08): klien meminta landing page berfoto Banyumas seperti gambar referensi; motif batik jahe dibuang. Mockup disetujui, foto D dipilih. Build path: code-led.
 
 ## Direction contract
 
-THESIS: Web ini adalah sehelai kain batik Banyumas: kepala kain sebagai navigasi, badan kain sebagai agenda yang bisa langsung didaftari. Menolak susunan hero foto, kartu geser, dan deretan kartu ikon.
+THESIS: Web cabang yang dibuka lewat pemandangan daerahnya sendiri: Gunung Slamet dari Stasiun Purwokerto, lalu isi yang lugas. Menolak panel samping, motif hias, dan kartu geser.
 
-OWN-WORLD: Soga 11 67% 25% (kepala kain), wedelan 220 59% 30% (bidang kedua), wulung 237 33% 12% (teks dan blok acara), kunyit 44 91% 50% (aksi), mori hampir putih. Bricolage Grotesque tebal untuk judul, Atkinson Hyperlegible untuk isi. Motif rimpang jahe srimpang dengan isen titik, tepi tumpal sebagai pembatas.
+OWN-WORLD: Malam 219 47% 11% (teks, footer, bidang gelap), slamet 214 46% 27% (biru gunung), kabut 213 32% 95%, putih, senja 23 84% 59% hanya untuk aksi, dengan teks malam. Schibsted Grotesk untuk semua. Tombol pil, garis tipis, foto penuh.
 
-STORY: Anggota melihat acara terdekat, mendaftar, lalu menemukan dokumen, pengurus, dan kabar tanpa berpindah banyak langkah.
+STORY: Anggota mengenali daerahnya, melihat acara terdekat, mendaftar, mencari anggota, lalu mengambil dokumen.
 
-FIRST VIEWPORT: Panel soga selebar 19rem di kiri berisi logo, menu besar, motif rimpang di bawah; tepi tumpal; di kanan judul "Agenda dokter paru Banyumas" dan blok acara terdekat (tanggal raksasa di wedelan, rincian di wulung, tombol kunyit "Daftar Sekarang"), disusul tabel agenda. Ponsel: pita motif di atas, menu di bilah bawah.
+FIRST VIEWPORT: Foto selebar layar; menu transparan (merek kiri, tautan dan tombol senja "Direktori Anggota" kanan); judul besar kiri, kalimat pendukung, tombol senja "Lihat Agenda" dan bergaris "Cari Dokter Paru"; kartu putih acara terdekat menumpang di tepi bawah foto. Ponsel: tombol menu di kanan atas, tombol ditumpuk.
 
-FORM: Batik Banyumasan (kepala, tumpal, badan), posisi 3 daftar kandidat. seed:51ae9fc417a08a03. Signature: rimpang tumbuh sekali saat halaman dibuka; keadaan kosong digambar sebagai kain mori bergaris motif.
+FORM: Landing page berfoto sesuai referensi klien. seed: none (pinned): "client meminta webnya dibuat begini jadi landing page dibelakangnya gambar banyumas tapi sisanya disesuaikan dengan web ini". Signature: foto mengendap sekali saat dibuka; menu menjadi bidang malam saat digulir.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

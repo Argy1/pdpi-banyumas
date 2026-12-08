@@ -19,6 +19,10 @@ export type Settings = {
   contactPerson: { name: string | null; phone: string } | null;
   social: { instagram: string | null; facebook: string | null; youtube: string | null; x: string | null };
   membershipUrl: string | null;
+  /** Daftar anggota cabang di Direktori PDPI; null berarti tautannya disembunyikan. */
+  directoryUrl: string | null;
+  /** Foto dan judul beranda; yang kosong memakai bawaan web. */
+  hero: { imageUrl: string | null; title: string | null; subtitle: string | null; credit: string | null };
   logoUrl: string | null;
   chairman: {
     name: string | null;

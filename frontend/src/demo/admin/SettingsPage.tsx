@@ -21,7 +21,7 @@ export function SettingsPage() {
 
   return (
     <form onSubmit={submit} className="space-y-4">
-      <h1 className="font-judul text-3xl font-bold text-wulung">Pengaturan Cabang</h1>
+      <h1 className="font-judul text-3xl font-bold text-malam">Pengaturan Cabang</h1>
 
       <div className="flex flex-wrap gap-2">
         {tabs.map((tab) => (
@@ -30,7 +30,7 @@ export function SettingsPage() {
             type="button"
             aria-pressed={tab.id === active.id}
             onClick={() => setParams({ tab: tab.id }, { replace: true })}
-            className={`rounded-lg px-4 py-2 text-sm font-semibold ${tab.id === active.id ? "bg-wulung text-white" : "border border-garis bg-white text-wulung hover:text-wedelan"}`}
+            className={`rounded-lg px-4 py-2 text-sm font-semibold ${tab.id === active.id ? "bg-malam text-white" : "border border-garis bg-white text-malam hover:text-slamet"}`}
           >
             {tab.label}
           </button>
@@ -50,7 +50,7 @@ export function SettingsPage() {
           };
           return (
             <div key={field.path}>
-              <label htmlFor={field.path} className="mb-1 block text-sm font-medium text-wulung">
+              <label htmlFor={field.path} className="mb-1 block text-sm font-medium text-malam">
                 {field.label}
               </label>
               {field.area ? <textarea {...props} rows={field.path === "mission" ? 7 : 3} /> : <input {...props} type={field.type ?? "text"} />}
@@ -65,7 +65,7 @@ export function SettingsPage() {
           Simpan
         </button>
         {saved && (
-          <p role="status" className="flex items-center gap-1.5 text-sm font-semibold text-wedelan">
+          <p role="status" className="flex items-center gap-1.5 text-sm font-semibold text-slamet">
             <CheckCircle2 size={16} aria-hidden />
             Tersimpan di browser ini
           </p>

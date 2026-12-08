@@ -17,6 +17,15 @@ export const tabs: { id: string; label: string; fields: Item[] }[] = [
     ],
   },
   {
+    id: "beranda",
+    label: "Beranda",
+    fields: [
+      { path: "hero.title", label: "Judul beranda" },
+      { path: "hero.subtitle", label: "Kalimat di bawah judul", area: true },
+      { path: "hero.credit", label: "Kredit foto unggahan" },
+    ],
+  },
+  {
     id: "kontak",
     label: "Kontak",
     fields: [
@@ -33,6 +42,7 @@ export const tabs: { id: string; label: string; fields: Item[] }[] = [
     label: "Tautan",
     fields: [
       { path: "mapsUrl", label: "Tautan Google Maps" },
+      { path: "directoryUrl", label: "Direktori anggota" },
       { path: "membershipUrl", label: "Tautan keanggotaan" },
       { path: "social.instagram", label: "Instagram" },
       { path: "social.facebook", label: "Facebook" },
@@ -61,7 +71,7 @@ export const tabs: { id: string; label: string; fields: Item[] }[] = [
 ];
 
 /** Kolom berisi tautan hanya menerima alamat web. */
-const tautan = ["mapsUrl", "membershipUrl", "social.instagram", "social.facebook", "social.youtube"];
+const tautan = ["mapsUrl", "directoryUrl", "membershipUrl", "social.instagram", "social.facebook", "social.youtube"];
 
 export function ambil(settings: Settings, path: string): string {
   const nilai = path.split(".").reduce<unknown>((node, key) => (node as Record<string, unknown>)?.[key], settings);

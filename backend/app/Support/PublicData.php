@@ -58,6 +58,14 @@ class PublicData
                 'x' => $s->x_url,
             ],
             'membershipUrl' => $s->membership_url,
+            'directoryUrl' => $s->directory_url,
+            // Kosong berarti web memakai foto dan judul bawaannya.
+            'hero' => [
+                'imageUrl' => self::fileUrl($s->hero_image_path),
+                'title' => $s->hero_title,
+                'subtitle' => $s->hero_subtitle,
+                'credit' => $s->hero_credit,
+            ],
             'logoUrl' => self::fileUrl($s->logo_path),
             'chairman' => [
                 'name' => $s->chairman_name ?: self::chairmanFromPeriod(),

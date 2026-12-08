@@ -8,7 +8,8 @@ import { ResultMeta } from "@/components/pdpi/ResultMeta";
 import { EmptyState } from "@/components/pdpi/EmptyState";
 import { QueryView } from "@/components/pdpi/DataState";
 import { SmartLink } from "@/components/pdpi/SmartLink";
-import { Potret } from "@/components/pdpi/Motif";
+import { AnggotaCabang } from "@/components/pdpi/AnggotaCabang";
+import { Potret } from "@/components/pdpi/Gambar";
 import { useManagement, useSiteName } from "@/hooks/use-api";
 import type { ManagementPeriod, Stat } from "@/lib/api";
 import { formatDate } from "@/lib/format";
@@ -37,15 +38,15 @@ function Keputusan({ period }: { period: ManagementPeriod }) {
   ].filter(Boolean).join(" ");
 
   return (
-    <div className="wadah pb-8">
-      <div className="flex flex-col gap-4 rounded-3xl bg-abu p-6 md:flex-row md:items-center md:justify-between">
+    <div className="wadah pt-10 lg:pt-14">
+      <div className="flex flex-col gap-4 rounded-3xl bg-kabut p-6 md:flex-row md:items-center md:justify-between">
         <div className="min-w-0">
           <h2 className="text-xl">Surat Keputusan</h2>
           <p className="mt-1 font-bold [overflow-wrap:anywhere]">Nomor {period.decreeNumber}</p>
           {rincian ? <p className="text-redup">{rincian}.</p> : null}
         </div>
         {period.decreeUrl ? (
-          <SmartLink href={period.decreeUrl} className="tombol tombol-wulung shrink-0 self-start md:self-center">
+          <SmartLink href={period.decreeUrl} className="tombol tombol-malam shrink-0 self-start md:self-center">
             <Download size={17} aria-hidden />
             Unduh SK
           </SmartLink>
@@ -79,7 +80,7 @@ function Directory({ period }: { period: ManagementPeriod }) {
     <>
       <Keputusan period={period} />
 
-      <div id="direktori" className="wadah space-y-4 pb-8">
+      <div id="direktori" className="wadah space-y-4 py-8">
         <FilterBar
           query={query}
           onQueryChange={setQuery}
@@ -112,11 +113,11 @@ function Directory({ period }: { period: ManagementPeriod }) {
       {groupByDivision(filtered).map((group) => {
         const inti = group.division === groups[0].division;
         return (
-          <SectionShell key={group.division} tone={inti ? "wedelan" : "mori"} className={inti ? "" : "[&>div]:!py-6"}>
+          <SectionShell key={group.division} tone={inti ? "slamet" : "putih"} className={inti ? "" : "[&>div]:!py-6"}>
             <h2 className="text-[1.75rem]">{group.division}</h2>
             <ul className="mt-4 grid gap-3.5 md:grid-cols-2 xl:grid-cols-3">
               {group.members.map((entry) => (
-                <li key={entry.id} className="flex items-center gap-4 rounded-2xl border-2 border-garis bg-white p-4 text-wulung">
+                <li key={entry.id} className="flex items-center gap-4 rounded-2xl border border-garis bg-white p-4 text-malam">
                   <Potret nama={entry.name} src={entry.photoUrl} className="h-16 w-16" />
                   <span className="min-w-0">
                     <span className="block font-bold leading-snug">{entry.name}</span>
@@ -153,12 +154,14 @@ export default function PengurusPage() {
           data.period?.members.length ? (
             <Directory period={data.period} />
           ) : (
-            <div className="wadah pb-12">
+            <div className="wadah py-12">
               <EmptyState title="Susunan pengurus belum tersedia" description="Daftar pengurus akan tampil setelah diisi oleh sekretariat." />
             </div>
           )
         }
       </QueryView>
+
+      <AnggotaCabang />
     </PageShell>
   );
 }

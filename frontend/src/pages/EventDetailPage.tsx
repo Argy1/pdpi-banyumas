@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useParams } from "react-router-dom";
-import { PageShell } from "@/components/pdpi/PageShell";
+import { PageShell, RuangMenu } from "@/components/pdpi/PageShell";
 import { PageHero } from "@/components/pdpi/PageHero";
 import { ErrorState, LoadingState } from "@/components/pdpi/DataState";
 import { SmartLink } from "@/components/pdpi/SmartLink";
@@ -20,6 +20,7 @@ export default function EventDetailPage() {
   if (!event) {
     return (
       <PageShell title="Event">
+        <RuangMenu />
         <div className="wadah py-16">
           {query.isError ? <ErrorState onRetry={() => query.refetch()} /> : <LoadingState label="Memuat agenda…" />}
         </div>
@@ -46,8 +47,8 @@ export default function EventDetailPage() {
         }}
       />
 
-      <div className="wadah grid gap-8 pb-12 xl:grid-cols-[1.4fr_1fr]">
-        <aside className="di-gelap h-fit rounded-3xl bg-wulung p-6 text-white xl:order-2">
+      <div className="wadah grid gap-8 py-10 lg:py-14 xl:grid-cols-[1.4fr_1fr]">
+        <aside className="di-gelap h-fit rounded-3xl bg-malam p-6 text-white xl:order-2">
           <RegistrationBadge event={event} />
           <dl className="mt-5 space-y-4">
             {facts.map(({ label, value }) =>
@@ -60,7 +61,7 @@ export default function EventDetailPage() {
             )}
           </dl>
           {event.registrationUrl ? (
-            <SmartLink href={event.registrationUrl} className="tombol tombol-kunyit mt-6 w-full">
+            <SmartLink href={event.registrationUrl} className="tombol tombol-senja mt-6 w-full">
               Daftar Sekarang
               <ArrowRight size={18} aria-hidden />
             </SmartLink>

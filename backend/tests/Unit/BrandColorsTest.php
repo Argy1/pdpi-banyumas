@@ -56,9 +56,9 @@ class BrandColorsTest extends TestCase
 
     public function test_ubah_hsl_ke_hex(): void
     {
-        $this->assertSame('#6a2515', BrandColors::token('soga'));
-        $this->assertSame('#1f3d7a', BrandColors::token('wedelan'));
-        $this->assertSame('#fbfbf9', BrandColors::token('mori'));
+        $this->assertSame('#0f1829', BrandColors::token('malam'));
+        $this->assertSame('#254165', BrandColors::token('slamet'));
+        $this->assertSame('#ffffff', BrandColors::token('dasar'));
     }
 
     public function test_teks_putih_terbaca_di_warna_tombol(): void

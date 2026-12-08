@@ -35,6 +35,8 @@ export const contohSettings: Settings = {
   contactPerson: null,
   social: { instagram: null, facebook: null, youtube: null, x: null },
   membershipUrl: null,
+  directoryUrl: "https://www.direktoripdpi.com/anggota?pd=Cabang+Banyumas",
+  hero: { imageUrl: null, title: null, subtitle: null, credit: null },
   logoUrl: null,
   chairman: { name: null, photoUrl: null, greetingTitle: null, greeting: null, quote: null },
   history: null,

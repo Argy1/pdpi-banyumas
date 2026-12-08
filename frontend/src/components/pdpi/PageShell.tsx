@@ -10,17 +10,20 @@ type PageShellProps = {
   description?: string;
 };
 
+/** Menu menumpang di atas isi, jadi tiap halaman harus dibuka dengan bidang gelap atau foto. */
 export function PageShell({ children, title, description }: PageShellProps) {
   usePageMeta(title, description);
 
   return (
-    <div className="min-h-screen">
+    <div className="flex min-h-screen flex-col">
       <Navbar />
-      {/* Ruang kiri untuk kepala kain dan tumpal; ruang bawah untuk bilah menu ponsel. */}
-      <div className="flex min-h-screen flex-col pb-[4.4rem] lg:pb-0 lg:pl-[calc(19rem+30px)]">
-        <main className="flex-1">{children}</main>
-        <Footer />
-      </div>
+      <main className="flex-1">{children}</main>
+      <Footer />
     </div>
   );
+}
+
+/** Pengganti kepala halaman selama isi belum ada: ruang gelap setinggi menu. */
+export function RuangMenu() {
+  return <div className="h-[5.25rem] bg-malam lg:h-[6.25rem]" />;
 }

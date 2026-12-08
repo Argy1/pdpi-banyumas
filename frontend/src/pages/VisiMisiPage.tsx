@@ -29,19 +29,19 @@ export default function VisiMisiPage() {
         {(settings) => (
           <>
             {settings.vision ? (
-              <SectionShell tone="wedelan">
-                <h2 className="text-2xl text-kunyit">Visi</h2>
-                <p className="mt-4 max-w-[26em] font-judul text-[1.75rem] font-semibold leading-snug sm:text-4xl">{settings.vision}</p>
+              <SectionShell tone="slamet">
+                <h2 className="text-[2rem]">Visi</h2>
+                <p className="mt-4 max-w-[26em] font-judul text-[1.75rem] font-bold leading-snug sm:text-4xl">{settings.vision}</p>
               </SectionShell>
             ) : null}
 
             {settings.mission.length ? (
               <SectionShell>
                 <h2 className="text-[2rem]">Misi</h2>
-                <ol className="mt-3 border-t-2 border-garis">
+                <ol className="mt-3 border-t border-garis">
                   {settings.mission.map((text, i) => (
-                    <li key={`${i}-${text}`} className="flex gap-5 border-b-2 border-garis py-4">
-                      <span className="w-8 font-judul text-3xl font-extrabold leading-none tabular-nums text-soga">{i + 1}</span>
+                    <li key={`${i}-${text}`} className="flex gap-5 border-b border-garis py-4">
+                      <span className="w-8 font-judul text-3xl font-extrabold leading-none tabular-nums text-slamet">{i + 1}</span>
                       <p className="max-w-[68ch]">{text}</p>
                     </li>
                   ))}
@@ -52,20 +52,20 @@ export default function VisiMisiPage() {
         )}
       </QueryView>
 
-      <SectionShell tone="abu">
+      <SectionShell tone="kabut">
         <h2 className="text-[2rem]">Nilai-nilai PDPI</h2>
         <dl className="mt-5 grid gap-x-10 gap-y-6 md:grid-cols-2">
           {nilaiData.map((item) => (
             <div key={item.title}>
-              <dt className="font-judul text-2xl font-extrabold text-wedelan">{item.title}</dt>
+              <dt className="font-judul text-2xl font-extrabold text-slamet">{item.title}</dt>
               <dd className="mt-1 max-w-[48ch]">{item.description}</dd>
             </div>
           ))}
         </dl>
       </SectionShell>
 
-      <SectionShell tone="soga">
-        <p className="font-judul text-4xl font-extrabold text-kunyit sm:text-5xl">Saya Bangga, Saya PDPI</p>
+      <SectionShell tone="slamet">
+        <p className="font-judul text-4xl font-extrabold text-senja-muda sm:text-5xl">Saya Bangga, Saya PDPI</p>
       </SectionShell>
     </PageShell>
   );

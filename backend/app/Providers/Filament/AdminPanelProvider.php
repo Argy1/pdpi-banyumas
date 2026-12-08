@@ -37,7 +37,7 @@ class AdminPanelProvider extends PanelProvider
                 'primary' => BrandColors::primary(),
                 'gray' => BrandColors::gray(),
             ])
-            ->font('Atkinson Hyperlegible')
+            ->font('Schibsted Grotesk')
             // CSS biasa di public/, tanpa proses build. Penanda waktu mencegah cache lama.
             ->renderHook(PanelsRenderHook::HEAD_END, fn (): HtmlString => new HtmlString(sprintf(
                 '<link rel="preconnect" href="https://fonts.bunny.net"><link rel="stylesheet" href="https://fonts.bunny.net/css?family=bricolage-grotesque:800&display=swap"><link rel="stylesheet" href="%s">',

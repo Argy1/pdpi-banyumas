@@ -5,116 +5,110 @@
 @tailwind utilities;
 
 /* ============================================
-   PDPI CABANG BANYUMAS — KAIN JAHE SRIMPANG
-   Warna batik Banyumasan. Tulis dalam HSL; panel admin
+   PDPI CABANG BANYUMAS: SENJA DI BAWAH SLAMET
+   Warna diambil dari foto beranda. Tulis dalam HSL; panel admin
    menyalin nilai yang sama (backend/app/Support/BrandColors.php).
    ============================================ */
 
 @layer base {
   :root {
-    --soga: 11 67% 25%;
-    --soga-tua: 12 77% 15%;
-    --soga-pucat: 17 60% 88%;
-    --wulung: 237 33% 12%;
-    --wulung-terang: 234 24% 24%;
-    --wedelan: 220 59% 30%;
-    --wedelan-pucat: 222 44% 92%;
-    --kunyit: 44 91% 50%;
-    --kunyit-muda: 47 94% 86%;
-    --kunyit-tua: 41 100% 18%;
-    --mori: 60 20% 98%;
-    --abu: 220 21% 95%;
-    --redup: 233 15% 35%;
-    --garis: 229 17% 87%;
+    --malam: 219 47% 11%;
+    --malam-terang: 217 36% 22%;
+    --slamet: 214 46% 27%;
+    --slamet-pucat: 213 44% 92%;
+    --senja: 23 84% 59%;
+    --senja-muda: 27 92% 72%;
+    --senja-pucat: 27 92% 91%;
+    --senja-tua: 19 82% 36%;
+    --langit: 214 40% 83%;
+    --dasar: 0 0% 100%;
+    --kabut: 213 32% 95%;
+    --redup: 217 17% 38%;
+    --garis: 214 28% 87%;
     --merah: 2 70% 42%;
   }
 
   * { @apply border-garis; }
-  html { background: hsl(var(--mori)); }
-  /* Bagian tujuan tautan #… diberi sedikit jarak dari tepi atas. */
-  :where(main [id]) { scroll-margin-top: 1.25rem; }
+  html { background: hsl(var(--dasar)); }
+  /* Bagian tujuan tautan #… tidak tertutup menu yang menempel di atas. */
+  :where(main [id]) { scroll-margin-top: 6rem; }
   body {
-    @apply bg-mori font-isi text-wulung;
-    line-height: 1.55;
+    @apply bg-dasar font-isi text-malam;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
   h1, h2, h3 {
     @apply font-judul font-extrabold;
-    letter-spacing: -0.022em;
-    line-height: 1.08;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
     text-wrap: balance;
   }
-  ::selection { background: hsl(var(--kunyit)); color: hsl(var(--wulung)); }
-  input, textarea { caret-color: hsl(var(--wedelan)); }
-  :focus-visible { outline: 3px solid hsl(var(--wedelan)); outline-offset: 3px; }
-  /* Di atas bidang gelap cincin fokus memakai kunyit. */
-  .di-gelap :focus-visible { outline-color: hsl(var(--kunyit)); }
+  ::selection { background: hsl(var(--senja)); color: hsl(var(--malam)); }
+  input, textarea { caret-color: hsl(var(--slamet)); }
+  :focus-visible { outline: 3px solid hsl(var(--slamet)); outline-offset: 3px; }
+  /* Di atas bidang gelap dan foto cincin fokus memakai senja. */
+  .di-gelap :focus-visible { outline-color: hsl(var(--senja-muda)); }
   ::-webkit-scrollbar { width: 10px; height: 10px; }
-  ::-webkit-scrollbar-track { background: hsl(var(--abu)); }
-  ::-webkit-scrollbar-thumb { background: hsl(var(--soga)); border: 2px solid hsl(var(--abu)); border-radius: 8px; }
+  ::-webkit-scrollbar-track { background: hsl(var(--kabut)); }
+  ::-webkit-scrollbar-thumb { background: hsl(var(--slamet)); border: 2px solid hsl(var(--kabut)); border-radius: 8px; }
 }
 
 @layer components {
   .tombol {
-    @apply inline-flex min-h-[2.9rem] items-center justify-center gap-2 rounded-full px-6 py-2 text-center text-[0.95rem] font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-52;
+    @apply inline-flex min-h-[3rem] items-center justify-center gap-2 rounded-full px-6 py-2 text-center text-[0.95rem] font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-52;
   }
-  .tombol-kunyit { @apply bg-kunyit text-wulung hover:bg-kunyit-muda; }
-  .tombol-wulung { @apply bg-wulung text-white hover:bg-wulung-terang; }
-  .tombol-garis { @apply border-2 border-garis bg-white text-wulung hover:border-wedelan hover:text-wedelan; }
-  /* Tombol bergaris di atas bidang gelap. */
-  .tombol-terang { @apply border-2 border-white/38 text-white hover:border-white hover:bg-white/8; }
-  /* Tombol kuning yang belum bisa ditekan tidak boleh tampak kusam di bidang gelap. */
-  .di-gelap .tombol-kunyit:disabled { @apply bg-white/18 text-white opacity-72; }
+  .tombol-senja { @apply bg-senja text-malam hover:bg-senja-muda; }
+  .tombol-malam { @apply bg-malam text-white hover:bg-malam-terang; }
+  .tombol-garis { @apply border-2 border-garis bg-white text-malam hover:border-slamet hover:text-slamet; }
+  /* Tombol bergaris di atas bidang gelap dan foto. */
+  .tombol-terang { @apply border-2 border-white/72 text-white hover:border-white hover:bg-white/12; }
+  /* Tombol senja yang belum bisa ditekan tidak boleh tampak kusam di bidang gelap. */
+  .di-gelap .tombol-senja:disabled { @apply bg-white/18 text-white opacity-72; }
 
-  .tautan { @apply font-bold text-wedelan underline decoration-2 underline-offset-[5px] hover:text-soga; }
+  .tautan { @apply inline-flex items-center gap-2 font-bold text-senja-tua underline-offset-[5px] hover:underline; }
   .isian {
-    @apply w-full min-w-0 rounded-xl border-2 border-garis bg-white px-4 py-2.5 text-[0.95rem] text-wulung placeholder:text-redup focus:border-wedelan focus:outline-none;
+    @apply w-full min-w-0 rounded-xl border border-garis bg-white px-4 py-2.5 text-[0.95rem] text-malam placeholder:text-redup focus:border-slamet focus:outline-none focus:ring-1 focus:ring-slamet;
   }
   .cap { @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[0.82rem] font-bold; }
-  /* Lebar isi halaman di dalam badan kain. */
-  .wadah { @apply mx-auto w-full max-w-[68rem] px-5 sm:px-8 lg:px-12; }
+  .wadah { @apply mx-auto w-full max-w-[73.75rem] px-5 sm:px-8 lg:px-10; }
 
-  /* Tumpal: deretan segitiga di tepi kepala kain. */
-  .tumpal-tegak {
-    width: 30px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='44'%3E%3Cpath d='M0 0L30 22L0 44Z' fill='%236a2415'/%3E%3Cpath d='M0 11L15 22L0 33Z' fill='%23f4b60d'/%3E%3C/svg%3E") repeat-y;
+  /* Tirai gelap di atas foto supaya tulisan putih tetap terbaca, apa pun fotonya. */
+  .tirai {
+    background:
+      linear-gradient(180deg, hsl(var(--malam) / 0.62) 0%, hsl(var(--malam) / 0.06) 28%, hsl(var(--malam) / 0.18) 40%, hsl(var(--malam) / 0.72) 62%, hsl(var(--malam) / 0.9) 100%);
   }
-  .tumpal-datar {
-    height: 18px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='18'%3E%3Cpath d='M0 0L14 18L28 0Z' fill='%236a2415'/%3E%3Cpath d='M7 0L14 9L21 0Z' fill='%23f4b60d'/%3E%3C/svg%3E") repeat-x;
+  @screen md {
+    .tirai {
+      background:
+        linear-gradient(90deg, hsl(var(--malam) / 0.86) 0%, hsl(var(--malam) / 0.56) 42%, hsl(var(--malam) / 0.08) 76%),
+        linear-gradient(180deg, hsl(var(--malam) / 0.72) 0%, hsl(var(--malam) / 0) 30%, hsl(var(--malam) / 0) 62%, hsl(var(--malam) / 0.66) 100%);
+    }
   }
 
-  /* Rimpang jahe tumbuh sekali saat halaman pertama dibuka. */
-  .rimpang path {
-    stroke-dasharray: 1400;
-    animation: tumbuh 1.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  }
-  .rimpang path:nth-child(2) { animation-delay: 0.15s; }
-  .rimpang path:nth-child(3) { animation-delay: 0.25s; }
-  .rimpang path:nth-child(4) { animation-delay: 0.35s; }
-  .rimpang path:nth-child(5) { animation-delay: 0.45s; }
-  @keyframes tumbuh { from { stroke-dashoffset: 1400; } }
+  /* Foto mengendap sekali saat web pertama dibuka. */
+  .foto-endap { animation: endap 1.8s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  @keyframes endap { from { transform: scale(1.09); } }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rimpang path { animation: none; }
+  .foto-endap { animation: none; }
 }
 
 /* Isi berita dari editor di panel admin */
 @layer components {
-  .article-body { @apply max-w-[70ch] text-[1.05rem] leading-[1.75]; overflow-wrap: anywhere; }
+  .article-body { @apply max-w-[70ch] text-[1.08rem] leading-[1.75]; overflow-wrap: anywhere; }
   .article-body > * + * { @apply mt-4; }
   .article-body h2 { @apply mt-9 text-2xl; }
   .article-body h3 { @apply mt-7 text-xl; }
-  .article-body a { @apply font-bold text-wedelan underline underline-offset-4; }
+  .article-body a { @apply font-bold text-senja-tua underline underline-offset-4; }
   .article-body ul { @apply list-disc pl-6; }
   .article-body ol { @apply list-decimal pl-6; }
   .article-body li + li { @apply mt-1; }
-  .article-body blockquote { @apply rounded-xl bg-abu px-5 py-4 italic; }
+  .article-body blockquote { @apply rounded-xl bg-kabut px-5 py-4 italic; }
   .article-body img { @apply h-auto max-w-full rounded-2xl; }
   .article-body figcaption { @apply mt-2 text-sm text-redup; }
-  .article-body pre { @apply overflow-x-auto rounded-xl bg-abu p-4 text-sm; }
+  .article-body pre { @apply overflow-x-auto rounded-xl bg-kabut p-4 text-sm; }
   .article-body table { @apply block w-full overflow-x-auto text-sm; }
   .article-body th, .article-body td { @apply border border-garis px-3 py-2 text-left align-top; }
 }

@@ -63,6 +63,30 @@ class SettingsAndMessagesTest extends TestCase
         $this->assertDatabaseCount('site_settings', 1);
     }
 
+    public function test_foto_beranda_dan_alamat_direktori_bisa_diatur(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+
+        Livewire::test(ManageSiteSettings::class)
+            ->assertSchemaStateSet(['directory_url' => SiteSetting::DEFAULT_DIRECTORY_URL])
+            ->fillForm([
+                'hero_image_path' => [UploadedFile::fake()->image('beranda.jpg', 1600, 900)],
+                'hero_credit' => 'Foto uji',
+                'hero_title' => 'Judul uji',
+                'directory_url' => '',
+            ])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $settings = SiteSetting::current();
+        Storage::disk('public')->assertExists($settings->hero_image_path);
+        $this->getJson('/api/v1/settings')
+            ->assertJsonPath('hero.title', 'Judul uji')
+            ->assertJsonPath('hero.credit', 'Foto uji')
+            ->assertJsonPath('hero.imageUrl', '/storage/'.$settings->hero_image_path)
+            ->assertJsonPath('directoryUrl', null);
+    }
+
     public function test_menyimpan_tanpa_perubahan_tidak_merusak_data(): void
     {
         // Tanpa Repeater::fake(): bentuk data di formulir sama seperti di browser.

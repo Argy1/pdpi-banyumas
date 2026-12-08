@@ -1,25 +1,22 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-01T00:00:00Z",
+  "generatedAt": "2026-12-08T00:00:00Z",
   "title": "Design System: PDPI Cabang Banyumas",
   "extensions": {
     "colorMeta": {
-      "soga": { "role": "primary", "displayName": "Soga", "canonical": "hsl(11 67% 25%)" },
-      "kunyit": { "role": "primary", "displayName": "Kunyit", "canonical": "hsl(44 91% 50%)" },
-      "wedelan": { "role": "secondary", "displayName": "Wedelan", "canonical": "hsl(220 59% 30%)" },
-      "wulung": { "role": "neutral", "displayName": "Wulung", "canonical": "hsl(237 33% 12%)" },
-      "mori": { "role": "neutral", "displayName": "Mori", "canonical": "hsl(60 20% 98%)" }
+      "malam": { "role": "neutral", "displayName": "Malam", "canonical": "hsl(219 47% 11%)" },
+      "slamet": { "role": "secondary", "displayName": "Slamet", "canonical": "hsl(214 46% 27%)" },
+      "senja": { "role": "primary", "displayName": "Senja", "canonical": "hsl(23 84% 59%)" },
+      "kabut": { "role": "neutral", "displayName": "Kabut", "canonical": "hsl(213 32% 95%)" }
     },
     "typographyMeta": {
       "display": { "displayName": "Display", "purpose": "Judul beranda." },
       "body": { "displayName": "Isi", "purpose": "Semua teks bacaan." }
     },
-    "shadows": [],
-    "motion": [
-      { "name": "rimpang-tumbuh", "value": "1.4s cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Motif tumbuh sekali saat web pertama dibuka." }
-    ],
+    "shadows": [{ "name": "kartu-acara", "value": "0 22px 50px -24px rgb(9 17 34 / 0.5)", "purpose": "Kartu acara terdekat yang menumpang di atas foto." }],
+    "motion": [{ "name": "foto-endap", "value": "1.8s cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Foto mengendap sekali saat web pertama dibuka." }],
     "breakpoints": [
-      { "name": "lg", "value": "1024px" },
+      { "name": "md", "value": "768px" },
       { "name": "xl", "value": "1280px" }
     ]
   },
@@ -27,10 +24,10 @@
     {
       "name": "Tombol utama",
       "kind": "button",
-      "refersTo": "button-kunyit",
+      "refersTo": "button-senja",
       "description": "Satu aksi utama per blok.",
-      "html": "<button class=\"ds-kunyit\">Daftar Sekarang</button>",
-      "css": ".ds-kunyit{min-height:2.9rem;padding:.5rem 1.5rem;border:0;border-radius:9999px;background:hsl(44 91% 50%);color:hsl(237 33% 12%);font:700 .95rem 'Atkinson Hyperlegible',sans-serif}.ds-kunyit:hover{background:hsl(47 94% 86%)}.ds-kunyit:focus-visible{outline:3px solid hsl(220 59% 30%);outline-offset:3px}"
+      "html": "<button class=\"ds-senja\">Lihat Agenda</button>",
+      "css": ".ds-senja{min-height:3rem;padding:.5rem 1.5rem;border:0;border-radius:9999px;background:hsl(23 84% 59%);color:hsl(219 47% 11%);font:700 .95rem 'Schibsted Grotesk',sans-serif}.ds-senja:hover{background:hsl(27 92% 72%)}.ds-senja:focus-visible{outline:3px solid hsl(214 46% 27%);outline-offset:3px}"
     },
     {
       "name": "Isian",
@@ -38,34 +35,25 @@
       "refersTo": "field",
       "description": "Kolom teks dan pilihan.",
       "html": "<input class=\"ds-isian\" placeholder=\"Cari judul dokumen\">",
-      "css": ".ds-isian{width:100%;padding:.625rem 1rem;border:2px solid hsl(229 17% 87%);border-radius:.75rem;background:#fff;color:hsl(237 33% 12%);font:400 .95rem 'Atkinson Hyperlegible',sans-serif}.ds-isian:focus{border-color:hsl(220 59% 30%);outline:none}"
-    },
-    {
-      "name": "Menu aktif",
-      "kind": "nav",
-      "refersTo": "nav-item-active",
-      "description": "Butir menu pada kepala kain.",
-      "html": "<a class=\"ds-menu\">Agenda</a>",
-      "css": ".ds-menu{display:block;padding:.6rem .9rem;border-radius:.75rem;background:hsl(44 91% 50%);color:hsl(237 33% 12%);font:700 1.6rem 'Bricolage Grotesque',sans-serif}"
+      "css": ".ds-isian{width:100%;padding:.625rem 1rem;border:1px solid hsl(214 28% 87%);border-radius:.75rem;background:#fff;color:hsl(219 47% 11%);font:400 .95rem 'Schibsted Grotesk',sans-serif}.ds-isian:focus{border-color:hsl(214 46% 27%);outline:none}"
     },
     {
       "name": "Baris agenda",
       "kind": "custom",
       "description": "Tanggal, judul, kota, dan status dalam satu baris.",
       "html": "<div class=\"ds-baris\"><b>21 Jan</b><span>Pelatihan Spirometri</span><em>Dibuka</em></div>",
-      "css": ".ds-baris{display:grid;grid-template-columns:6rem 1fr auto;gap:1rem;align-items:center;padding:1rem 0;border-bottom:2px solid hsl(229 17% 87%);font-family:'Atkinson Hyperlegible',sans-serif}.ds-baris b{color:hsl(11 67% 25%);font:800 1.4rem 'Bricolage Grotesque',sans-serif}.ds-baris em{padding:.2rem .8rem;border-radius:9999px;background:hsl(47 94% 86%);color:hsl(41 100% 18%);font:normal 700 .82rem sans-serif}"
+      "css": ".ds-baris{display:grid;grid-template-columns:6rem 1fr auto;gap:1rem;align-items:center;padding:1.25rem 0;border-bottom:1px solid hsl(214 28% 87%);font-family:'Schibsted Grotesk',sans-serif;color:hsl(219 47% 11%)}.ds-baris b{font:800 1.4rem 'Schibsted Grotesk',sans-serif}.ds-baris em{padding:.2rem .8rem;border-radius:9999px;background:hsl(27 92% 91%);color:hsl(19 82% 36%);font:normal 700 .82rem sans-serif}"
     }
   ],
   "narrative": {
-    "northStar": "Sehelai kain Banyumasan",
-    "overview": "Kepala kain memegang navigasi, tumpal menjadi tepi, badan kain memuat isi sebagai daftar rapat.",
-    "keyCharacteristics": ["Panel navigasi soga", "Daftar berbaris", "Satu warna aksi", "Bidang motif untuk keadaan kosong"],
+    "northStar": "Senja di bawah Slamet",
+    "overview": "Foto daerah membuka tiap halaman; isi disusun lugas di atas putih.",
+    "keyCharacteristics": ["Foto selebar layar", "Menu atas di atas foto", "Daftar berbaris", "Satu warna aksi"],
     "rules": [
-      { "name": "The One Action Rule", "body": "Kunyit dipakai untuk aksi utama dan posisi aktif.", "section": "colors" },
-      { "name": "The Mori Rule", "body": "Latar tetap putih netral; jangan digeser menjadi krem.", "section": "colors" },
-      { "name": "The No-Eyebrow Rule", "body": "Tidak ada label kecil di atas judul.", "section": "typography" }
+      { "name": "The One Action Rule", "body": "Senja hanya untuk aksi utama, posisi aktif, dan tautan.", "section": "colors" },
+      { "name": "The Scrim Rule", "body": "Tulisan di atas foto selalu memakai tirai gelap.", "section": "colors" }
     ],
-    "dos": ["Tampilkan isi sebagai daftar berbaris.", "Tandai isi rekaan sebagai Contoh.", "Samakan token warna dengan panel admin."],
-    "donts": ["Jangan kembali ke susunan yang mirip klikpdpi.", "Jangan memakai teks bergradasi atau kaca buram.", "Jangan menyebut motif sebagai batik asli."]
+    "dos": ["Tampilkan isi sebagai daftar berbaris.", "Tandai isi rekaan sebagai Contoh.", "Simpan sumber dan lisensi foto bawaan."],
+    "donts": ["Jangan kembali ke susunan yang mirip klikpdpi.", "Jangan memakai motif hias atau panel samping.", "Jangan menampilkan gambar buatan AI sebagai foto daerah."]
   }
 }

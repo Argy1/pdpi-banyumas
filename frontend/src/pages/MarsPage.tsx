@@ -82,7 +82,7 @@ function AudioPlayer({ src }: { src: string }) {
   };
 
   return (
-    <div className="rounded-3xl bg-abu p-6 sm:p-8">
+    <div className="rounded-3xl bg-kabut p-6 sm:p-8">
       <audio ref={audioRef} src={src} preload="metadata" />
       <h2 className="text-2xl">Dengarkan Mars PDPI</h2>
       <div className="mt-5 flex items-center gap-4">
@@ -90,12 +90,12 @@ function AudioPlayer({ src }: { src: string }) {
           type="button"
           onClick={togglePlay}
           aria-label={isPlaying ? "Jeda Mars" : "Putar Mars"}
-          className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-kunyit text-wulung hover:bg-kunyit-muda"
+          className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-senja text-malam hover:bg-senja-muda"
         >
           {isPlaying ? <Pause size={24} /> : <Play size={24} className="translate-x-[1px]" />}
         </button>
         <div className="flex-1">
-          <input type="range" min={0} max={100} value={progress} onChange={seek} aria-label="Posisi lagu" className="h-2 w-full cursor-pointer accent-soga" />
+          <input type="range" min={0} max={100} value={progress} onChange={seek} aria-label="Posisi lagu" className="h-2 w-full cursor-pointer accent-slamet" />
           <div className="mt-2 flex justify-between text-sm tabular-nums text-redup">
             <span>{formatTime(currentTime)}</span>
             <span>{duration ? formatTime(duration) : "--:--"}</span>
@@ -125,12 +125,12 @@ export default function MarsPage() {
         }}
       />
 
-      <SectionShell tone="soga">
-        <h2 className="text-2xl text-kunyit">Lirik Mars PDPI</h2>
-        <div className="mt-5 font-judul text-xl font-semibold leading-relaxed sm:text-2xl">
+      <SectionShell tone="slamet">
+        <h2 className="text-2xl text-senja-muda">Lirik Mars PDPI</h2>
+        <div className="mt-5 font-judul text-xl font-bold leading-relaxed sm:text-2xl">
           {lyrics.map((line, idx) =>
             line ? (
-              <p key={`${line}-${idx}`} className={line === "Perhimpunan Dokter Paru Indonesia" ? "text-kunyit" : ""}>
+              <p key={`${line}-${idx}`} className={line === "Perhimpunan Dokter Paru Indonesia" ? "text-senja-muda" : ""}>
                 {line}
               </p>
             ) : (
@@ -138,25 +138,25 @@ export default function MarsPage() {
             ),
           )}
         </div>
-        <p className="mt-6 text-soga-pucat">(Perhimpunan ... diulangi lagi 1x)</p>
+        <p className="mt-6 text-langit">(Perhimpunan ... diulangi lagi 1x)</p>
       </SectionShell>
 
       <SectionShell>
         {mars?.audioUrl ? <AudioPlayer src={mars.audioUrl} /> : null}
 
         <h2 className="mt-9 text-[2rem] first:mt-0">Unduh materi</h2>
-        <ul className="mt-3 border-t-2 border-garis">
+        <ul className="mt-3 border-t border-garis">
           {materials.map(({ title, desc, icon: Icon, href }) => (
-            <li key={title} className="border-b-2 border-garis">
+            <li key={title} className="border-b border-garis">
               <a href={href} download className="group flex items-center gap-4 py-4">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-soga text-white">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-kabut text-slamet">
                   <Icon size={20} aria-hidden />
                 </span>
                 <span className="flex-1">
-                  <span className="block font-bold group-hover:text-wedelan group-hover:underline">{title}</span>
+                  <span className="block font-bold group-hover:text-slamet group-hover:underline">{title}</span>
                   <span className="block text-sm text-redup">{desc}</span>
                 </span>
-                <Download size={20} className="text-wedelan" aria-hidden />
+                <Download size={20} className="text-slamet" aria-hidden />
               </a>
             </li>
           ))}

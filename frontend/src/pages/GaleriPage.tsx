@@ -28,7 +28,7 @@ function Photos({ photos }: { photos: GalleryItem[] }) {
               type="button"
               aria-pressed={category === item}
               onClick={() => setCategory(item)}
-              className={`tombol ${category === item ? "tombol-wulung" : "tombol-garis"}`}
+              className={`tombol ${category === item ? "tombol-malam" : "tombol-garis"}`}
             >
               {item === "all" ? "Semua" : item}
             </button>
@@ -42,11 +42,11 @@ function Photos({ photos }: { photos: GalleryItem[] }) {
             <button
               type="button"
               onClick={() => setSelected(photo)}
-              className="group block h-full w-full overflow-hidden rounded-2xl border-2 border-garis bg-white text-left hover:border-wedelan"
+              className="group block h-full w-full overflow-hidden rounded-2xl border border-garis bg-white text-left hover:border-slamet"
             >
               <img src={photo.imageUrl} alt="" loading="lazy" className="aspect-[4/3] w-full object-cover" />
               <span className="block p-4">
-                <span className="block font-bold group-hover:text-wedelan">{photo.title}</span>
+                <span className="block font-bold group-hover:text-senja-tua">{photo.title}</span>
                 {caption(photo) ? <span className="mt-1 block text-sm text-redup">{caption(photo)}</span> : null}
               </span>
             </button>
@@ -83,7 +83,7 @@ export default function GaleriPage() {
         }}
       />
 
-      <SectionShell className="[&>div]:!pt-0">
+      <SectionShell>
         <QueryView query={query}>
           {(photos) =>
             photos.length ? (

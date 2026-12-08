@@ -57,7 +57,7 @@ function ContactForm() {
   if (send.isSuccess) {
     return (
       <div role="status">
-        <CheckCircle2 size={34} className="text-kunyit" aria-hidden />
+        <CheckCircle2 size={34} className="text-senja" aria-hidden />
         <p className="mt-3 font-judul text-2xl font-extrabold">Pesan berhasil dikirim</p>
         <p className="mt-1.5 text-white/82">Sekretariat akan menindaklanjuti melalui email yang Anda tulis.</p>
         <button
@@ -67,7 +67,7 @@ function ContactForm() {
             setFields(empty);
             setStep(1);
           }}
-          className="tombol tombol-kunyit mt-5"
+          className="tombol tombol-senja mt-5"
         >
           Kirim Pesan Baru
         </button>
@@ -88,7 +88,7 @@ function ContactForm() {
             disabled={number === 2 && !isStepOneValid}
             onClick={() => setStep(number)}
             className={`rounded-full px-4 py-1.5 text-sm font-bold disabled:opacity-52 ${
-              step === number ? "bg-kunyit text-wulung" : "border-2 border-white/38 text-white"
+              step === number ? "bg-senja text-malam" : "border-2 border-white/38 text-white"
             }`}
           >
             Langkah {number}
@@ -115,7 +115,7 @@ function ContactForm() {
           </select>
           <input value={fields.name} onChange={set("name")} name="name" autoComplete="name" maxLength={150} aria-label="Nama lengkap" placeholder="Nama lengkap" className="isian" />
           <input value={fields.email} onChange={set("email")} type="email" name="email" autoComplete="email" maxLength={255} aria-label="Email aktif" placeholder="Email aktif" className="isian" />
-          <button type="submit" disabled={!isStepOneValid} className="tombol tombol-kunyit">
+          <button type="submit" disabled={!isStepOneValid} className="tombol tombol-senja">
             Lanjut ke Langkah 2
           </button>
         </div>
@@ -142,7 +142,7 @@ function ContactForm() {
             <button type="button" onClick={() => setStep(1)} className="tombol tombol-terang">
               Kembali
             </button>
-            <button type="submit" disabled={!isStepTwoValid || send.isPending} className="tombol tombol-kunyit">
+            <button type="submit" disabled={!isStepTwoValid || send.isPending} className="tombol tombol-senja">
               {send.isPending ? <Loader2 size={17} className="animate-spin motion-reduce:animate-none" aria-hidden /> : <MessageSquare size={17} aria-hidden />}
               {send.isPending ? "Mengirim…" : "Kirim Pesan"}
             </button>
@@ -166,7 +166,7 @@ function FaqList({ items }: { items: Faq[] }) {
       ) : (
         <div>
           {filtered.map((item) => (
-            <article key={item.id} className="border-b-2 border-garis py-5">
+            <article key={item.id} className="border-b border-garis py-5">
               <h3 className="font-isi text-[1.1rem] font-bold">{item.question}</h3>
               <p className="mt-1.5 max-w-[68ch] whitespace-pre-line text-redup">{item.answer}</p>
             </article>
@@ -195,22 +195,22 @@ export default function KontakPage() {
         }}
       />
 
-      <div className={`wadah grid gap-8 pb-12 ${channels.length ? "xl:grid-cols-[1.15fr_0.85fr]" : ""}`}>
-        <div id="form-kontak" className="di-gelap relative overflow-hidden rounded-3xl bg-wedelan p-6 text-white sm:p-8">
+      <div className={`wadah grid gap-8 py-10 lg:py-14 ${channels.length ? "xl:grid-cols-[1.15fr_0.85fr]" : ""}`}>
+        <div id="form-kontak" className="di-gelap relative overflow-hidden rounded-3xl bg-slamet p-6 text-white sm:p-8">
           <ContactForm />
         </div>
 
         {channels.length ? (
           <ul>
             {channels.map((channel) => (
-              <li key={channel.key} className="flex items-start gap-4 border-b-2 border-garis py-4 first:pt-0">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-soga text-white">
+              <li key={channel.key} className="flex items-start gap-4 border-b border-garis py-4 first:pt-0">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-kabut text-slamet">
                   <channel.icon size={20} aria-hidden />
                 </span>
                 <div className="min-w-0">
                   <p className="text-sm text-redup">{channel.label}</p>
                   {channel.href ? (
-                    <SmartLink href={channel.href} className="font-bold underline-offset-4 [overflow-wrap:anywhere] hover:text-wedelan hover:underline">
+                    <SmartLink href={channel.href} className="font-bold underline-offset-4 [overflow-wrap:anywhere] hover:text-slamet hover:underline">
                       {channel.value}
                     </SmartLink>
                   ) : (

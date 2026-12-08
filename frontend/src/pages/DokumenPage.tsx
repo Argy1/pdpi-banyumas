@@ -48,7 +48,7 @@ export default function DokumenPage() {
         }}
       />
 
-      <SectionShell className="[&>div]:!pt-0">
+      <SectionShell>
         <div id="list-dokumen" className="space-y-4">
           <FilterBar
             query={search}
@@ -81,9 +81,9 @@ export default function DokumenPage() {
                     <EmptyState title="Belum ada dokumen" description="Dokumen akan tampil setelah dibagikan oleh sekretariat." />
                   )
                 ) : (
-                  <ul className="border-t-2 border-garis">
+                  <ul className="border-t border-garis">
                     {data.map((doc) => (
-                      <li key={doc.id} className="flex flex-col gap-3 border-b-2 border-garis py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+                      <li key={doc.id} className="flex flex-col gap-3 border-b border-garis py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
                         <div className="min-w-0">
                           <h2 className="text-xl [overflow-wrap:anywhere]">{doc.title}</h2>
                           <p className="mt-1 text-sm text-redup">
@@ -92,7 +92,7 @@ export default function DokumenPage() {
                               .join(" · ")}
                           </p>
                         </div>
-                        <SmartLink href={doc.downloadUrl} aria-label={`Unduh ${doc.title}`} className="tombol tombol-wulung shrink-0 self-start sm:self-center">
+                        <SmartLink href={doc.downloadUrl} aria-label={`Unduh ${doc.title}`} className="tombol tombol-malam shrink-0 self-start sm:self-center">
                           <Download size={17} aria-hidden />
                           Unduh
                         </SmartLink>
@@ -107,10 +107,10 @@ export default function DokumenPage() {
           </QueryView>
         </div>
 
-        <div className="mt-10 rounded-3xl bg-kunyit p-7">
+        <div className="mt-10 rounded-3xl bg-kabut p-7 sm:p-9">
           <h2 className="text-2xl">Tidak menemukan dokumennya?</h2>
-          <p className="mt-2 max-w-[52ch]">Ajukan dokumen untuk kebutuhan legal, audit, atau kerja sama eksternal.</p>
-          <SmartLink href="/kontak?topic=dokumen" className="tombol tombol-wulung mt-4">
+          <p className="mt-2 max-w-[52ch] text-redup">Ajukan dokumen untuk kebutuhan legal, audit, atau kerja sama eksternal.</p>
+          <SmartLink href="/kontak?topic=dokumen" className="tombol tombol-malam mt-4">
             Ajukan dokumen
           </SmartLink>
         </div>

@@ -27,19 +27,21 @@ Frontend React (folder `frontend/`) membaca API Laravel (folder `backend/`). Hal
 - Semua isi berasal dari panel admin; desain harus tetap rapi saat data masih sedikit atau kosong.
 - Nama menu dan susunan beranda boleh diubah. Alamat halaman yang sudah ada sebaiknya tetap berfungsi.
 - Web publik hanya memuat sumber yang diizinkan `CONTENT_POLICY` di backend (huruf dari Google Fonts, tanpa skrip luar).
-- Belum diputuskan: apakah panel admin ikut disesuaikan dengan desain baru.
+- Panel admin memakai warna dan huruf yang sama dengan web publik.
 
 ## Brand Commitments
 
 - Nama: PDPI Cabang Banyumas (Perhimpunan Dokter Paru Indonesia).
 - Logo resmi PDPI dipakai apa adanya. Hanya logo ini yang wajib dipertahankan.
 - Ciri khas Banyumas boleh dan sebaiknya diangkat sebagai pembeda.
+- Permintaan klien (8 Desember 2026): beranda berupa landing page dengan foto Banyumas di latar; motif batik jahe tidak dipakai lagi.
+- Anggota cabang dapat dicari lewat Direktori PDPI (direktoripdpi.com) dari web ini; datanya tidak disalin.
 - Anti-acuan yang diminta pengguna: tampilan klikpdpi.com (blok logo di tengah, kartu geser melengkung, hijau tua dengan jingga, judul serif, menu berbentuk pil mengambang).
 
 ## Evidence on Hand
 
 - Nyata: identitas dan alamat cabang, visi dan misi, 22 pengurus masa bakti berjalan (data lokal, tidak disimpan di repositori), logo PDPI.
-- Belum ada: foto kegiatan, foto ketua dan pengurus, sambutan, sejarah, berita, agenda, dokumen. Foto asli akan menyusul. Gambar ilustrasi lama hanya dipakai di versi demo.
+- Belum ada: foto kegiatan, foto ketua dan pengurus, sambutan, sejarah, berita, agenda, dokumen. Foto asli akan menyusul. Foto beranda bawaan berlisensi CC BY-SA 4.0 dari Wikimedia Commons. Gambar ilustrasi lama hanya dipakai di versi demo.
 - Jangan mengarang angka, mitra, kutipan, atau peristiwa sebagai informasi resmi.
 
 ## Product Principles

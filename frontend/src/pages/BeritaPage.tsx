@@ -7,7 +7,7 @@ import { ResultMeta } from "@/components/pdpi/ResultMeta";
 import { EmptyState } from "@/components/pdpi/EmptyState";
 import { QueryView } from "@/components/pdpi/DataState";
 import { Pagination } from "@/components/pdpi/Pagination";
-import { Sampul } from "@/components/pdpi/Motif";
+import { Sampul } from "@/components/pdpi/Gambar";
 import { useNews, useSiteName } from "@/hooks/use-api";
 import { useDebouncedInput } from "@/hooks/use-debounced-input";
 import { useUrlQueryState } from "@/hooks/use-url-query-state";
@@ -42,12 +42,12 @@ export default function BeritaPage() {
       />
 
       {featured && !filtering ? (
-        <article className="di-gelap bg-wulung text-white">
+        <article className="di-gelap bg-malam text-white">
           <div className="wadah grid gap-6 py-8 md:grid-cols-[1.1fr_1fr] md:items-center md:gap-10 lg:py-10">
             <Sampul src={featured.coverUrl} className="aspect-[3/2] w-full rounded-2xl" />
             <div>
               <h2 className="text-[1.9rem] lg:text-[2.35rem]">
-                <Link to={`/berita/${featured.slug}`} className="hover:text-kunyit hover:underline">
+                <Link to={`/berita/${featured.slug}`} className="hover:text-senja hover:underline">
                   {featured.title}
                 </Link>
               </h2>
@@ -95,13 +95,13 @@ export default function BeritaPage() {
                     <EmptyState title="Belum ada berita" description="Berita akan tampil setelah diterbitkan oleh pengurus." />
                   )
                 ) : (
-                  <ul className="border-t-2 border-garis">
-                    {data.map((article, index) => (
-                      <li key={article.slug} className="grid gap-4 border-b-2 border-garis py-6 sm:grid-cols-[13rem_1fr] sm:gap-6">
-                        <Sampul src={article.coverUrl} urutan={index} className="aspect-[3/2] w-full rounded-2xl" />
+                  <ul className="border-t border-garis">
+                    {data.map((article) => (
+                      <li key={article.slug} className="grid gap-4 border-b border-garis py-6 sm:grid-cols-[13rem_1fr] sm:gap-6">
+                        <Sampul src={article.coverUrl} className="aspect-[3/2] w-full rounded-2xl" />
                         <div className="min-w-0">
                           <h2 className="text-2xl">
-                            <Link to={`/berita/${article.slug}`} aria-label={`Baca artikel ${article.title}`} className="hover:text-wedelan hover:underline">
+                            <Link to={`/berita/${article.slug}`} aria-label={`Baca artikel ${article.title}`} className="hover:text-senja-tua hover:underline">
                               {article.title}
                             </Link>
                           </h2>

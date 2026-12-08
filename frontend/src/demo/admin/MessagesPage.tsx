@@ -7,7 +7,7 @@ import { panel, plainButton, primaryButton } from "@/demo/admin/ui";
 import { saveRow, useDemoState, type DemoMessage, type Row } from "@/demo/store";
 
 export function StatusTag({ status }: { status: DemoMessage["status"] }) {
-  const tone = status === "baru" ? "bg-kunyit text-wulung" : status === "selesai" ? "bg-wedelan-pucat text-wedelan" : "bg-abu text-redup";
+  const tone = status === "baru" ? "bg-senja text-malam" : status === "selesai" ? "bg-slamet-pucat text-slamet" : "bg-kabut text-redup";
   const label = { baru: "Baru", dibaca: "Dibaca", selesai: "Selesai" }[status];
 
   return <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold ${tone}`}>{label}</span>;
@@ -25,14 +25,14 @@ export function MessagesPage() {
 
   return (
     <div className="space-y-4">
-      <h1 className="font-judul text-3xl font-bold text-wulung">Pesan Masuk</h1>
+      <h1 className="font-judul text-3xl font-bold text-malam">Pesan Masuk</h1>
 
       <ul className={`${panel} divide-y divide-garis overflow-hidden`}>
         {messages.map((message) => (
           <li key={message.key}>
-            <button type="button" onClick={() => open(message)} className="flex w-full items-start justify-between gap-3 p-4 text-left hover:bg-abu">
+            <button type="button" onClick={() => open(message)} className="flex w-full items-start justify-between gap-3 p-4 text-left hover:bg-kabut">
               <span className="min-w-0">
-                <span className="block text-sm font-semibold text-wulung">{message.name}</span>
+                <span className="block text-sm font-semibold text-malam">{message.name}</span>
                 <span className="mt-0.5 block text-sm text-redup">{message.message}</span>
                 <span className="mt-1 block text-xs text-redup">
                   {labelDari(contactTopics, message.topic)} · {formatDate(message.receivedAt)}
@@ -46,11 +46,11 @@ export function MessagesPage() {
 
       <Dialog open={opened !== undefined} onOpenChange={(value) => !value && setOpenKey(null)}>
         <DialogContent className="max-w-lg bg-white">
-          <DialogTitle className="text-wulung">{opened?.name}</DialogTitle>
+          <DialogTitle className="text-malam">{opened?.name}</DialogTitle>
           <DialogDescription>
             {opened && `${opened.email} · ${labelDari(contactTopics, opened.topic)} · ${formatDate(opened.receivedAt)}`}
           </DialogDescription>
-          <p className="text-sm leading-relaxed text-wulung">{opened?.message}</p>
+          <p className="text-sm leading-relaxed text-malam">{opened?.message}</p>
           <div className="flex justify-end gap-2">
             <button type="button" className={plainButton} onClick={() => setOpenKey(null)}>
               Tutup

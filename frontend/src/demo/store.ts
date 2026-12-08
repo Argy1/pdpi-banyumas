@@ -82,7 +82,8 @@ function dataAwal(): DemoState {
   const { members = [], uniqueMembers: _jumlah, ...masaBakti } = period ?? ({} as ManagementPeriod);
 
   return {
-    settings: asli.settings ?? contohSettings,
+    // DEMO_DATA lama belum memuat isian baru; yang tidak ada diisi dari contoh.
+    settings: { ...contohSettings, ...asli.settings },
     period: period ? (masaBakti as DemoState["period"]) : null,
     members: rows(members, "pengurus"),
     news: rows(contohNews.map((item, index) => ({ ...item, featured: index === 0 })), "berita"),
@@ -101,7 +102,7 @@ function dataAwal(): DemoState {
 }
 
 // Naikkan angkanya bila data awal berubah, supaya simpanan lama di browser tidak dipakai.
-const KUNCI = "pdpi-demo-data-4";
+const KUNCI = "pdpi-demo-data-5";
 
 function muat(): DemoState {
   try {

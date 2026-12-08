@@ -1,6 +1,6 @@
 import { ArrowLeft } from "lucide-react";
 import { useParams } from "react-router-dom";
-import { PageShell } from "@/components/pdpi/PageShell";
+import { PageShell, RuangMenu } from "@/components/pdpi/PageShell";
 import { PageHero } from "@/components/pdpi/PageHero";
 import { ErrorState, LoadingState } from "@/components/pdpi/DataState";
 import { SmartLink } from "@/components/pdpi/SmartLink";
@@ -27,7 +27,7 @@ export default function BeritaDetailPage() {
               breadcrumbs: [{ label: "Beranda", href: "/" }, { label: "Berita", href: "/berita" }, { label: news.categoryLabel }],
             }}
           />
-          <article className="wadah pb-14">
+          <article className="wadah py-10 lg:py-14">
             {news.coverUrl ? <img src={news.coverUrl} alt="" className="mb-8 max-h-[32rem] w-full rounded-3xl object-cover" /> : null}
             {/* HTML sudah dibersihkan di server (HtmlCleaner). */}
             <div className="article-body" dangerouslySetInnerHTML={{ __html: news.bodyHtml }} />
@@ -38,9 +38,12 @@ export default function BeritaDetailPage() {
           </article>
         </>
       ) : (
-        <div className="wadah py-16">
-          {query.isError ? <ErrorState onRetry={() => query.refetch()} /> : <LoadingState label="Memuat berita…" />}
-        </div>
+        <>
+          <RuangMenu />
+          <div className="wadah py-16">
+            {query.isError ? <ErrorState onRetry={() => query.refetch()} /> : <LoadingState label="Memuat berita…" />}
+          </div>
+        </>
       )}
     </PageShell>
   );

@@ -34,7 +34,7 @@ export default function SejarahPage() {
         }}
       />
 
-      <div className="wadah grid gap-9 pb-12 xl:grid-cols-[1.5fr_1fr] xl:items-start">
+      <div className="wadah grid gap-9 py-10 lg:py-14 xl:grid-cols-[1.5fr_1fr] xl:items-start">
         <div className="max-w-[68ch] space-y-4">
           {nationalHistory.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
@@ -50,7 +50,7 @@ export default function SejarahPage() {
           ) : null}
         </div>
 
-        <aside className="rounded-3xl bg-abu p-6">
+        <aside className="rounded-3xl bg-kabut p-6">
           <h2 className="text-2xl">Fakta singkat</h2>
           <dl className="mt-3 space-y-3">
             {facts.map(({ label, value }) =>
@@ -66,12 +66,12 @@ export default function SejarahPage() {
       </div>
 
       {milestones.length ? (
-        <SectionShell tone="wedelan">
+        <SectionShell tone="slamet">
           <h2 className="text-[2rem]">Peristiwa penting</h2>
           <ol className="mt-5">
             {milestones.map((item) => (
               <li key={item.id} className="grid gap-1 border-t border-white/24 py-4 sm:grid-cols-[7rem_1fr] sm:gap-6">
-                <span className="font-judul text-3xl font-extrabold tabular-nums text-kunyit">{item.year}</span>
+                <span className="font-judul text-3xl font-extrabold tabular-nums text-senja-muda">{item.year}</span>
                 <p className="max-w-[68ch] self-center">{item.description}</p>
               </li>
             ))}

@@ -1,4 +1,4 @@
-import { Sampul } from "@/components/pdpi/Motif";
+import { Sampul } from "@/components/pdpi/Gambar";
 import { PageHero } from "@/components/pdpi/PageHero";
 import { PageShell } from "@/components/pdpi/PageShell";
 import { SectionShell } from "@/components/pdpi/SectionShell";
@@ -24,14 +24,14 @@ export default function AnggotaMudaPage() {
         }}
       />
 
-      <SectionShell className="[&>div]:!pt-0">
+      <SectionShell>
         <QueryView query={query}>
           {(members) =>
             members.length ? (
               <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-                {members.map((item, index) => (
-                  <article key={item.id} className="overflow-hidden rounded-3xl border-2 border-garis bg-white">
-                    <Sampul src={item.photoUrl} alt={`Foto ${item.name}`} urutan={index} className="aspect-[4/3] w-full" />
+                {members.map((item) => (
+                  <article key={item.id} className="overflow-hidden rounded-3xl border border-garis bg-white">
+                    <Sampul src={item.photoUrl} alt={`Foto ${item.name}`} className="aspect-[4/3] w-full" />
                     <div className="space-y-1 p-5">
                       <h2 className="text-xl">{item.name}</h2>
                       {item.undergraduateSchool ? <p className="text-redup">{item.undergraduateSchool}</p> : null}

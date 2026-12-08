@@ -1,5 +1,5 @@
-import { Link } from "react-router-dom";
-import { Potret } from "@/components/pdpi/Motif";
+import { Potret } from "@/components/pdpi/Gambar";
+import { JudulBagian } from "@/components/pdpi/JudulBagian";
 import { useManagement } from "@/hooks/use-api";
 import { groupByDivision } from "@/lib/pdpi-data-utils";
 
@@ -12,16 +12,16 @@ export function ManagementSection() {
   const [inti, ...bidang] = groupByDivision(period.members);
 
   return (
-    <section id="pengurus" className="di-gelap mt-6 bg-wedelan text-white">
-      <div className="wadah py-11 lg:py-14">
-        <h2 className="text-[2rem] lg:text-[2.75rem]">Pengurus {period.label}</h2>
-        <ul className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+    <section id="pengurus" className="bg-kabut">
+      <div className="wadah py-14 lg:py-20">
+        <JudulBagian judul={`Pengurus ${period.label}`} ke="/pengurus" label="Susunan lengkap" />
+        <ul className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {inti.members.map((orang) => (
-            <li key={orang.id} className="flex items-center gap-4 rounded-2xl bg-white p-4 text-wulung">
-              <Potret nama={orang.name} src={orang.photoUrl} className="h-16 w-16" />
+            <li key={orang.id} className="flex items-center gap-4 rounded-2xl bg-white p-4 lg:flex-col lg:items-start lg:p-6">
+              <Potret nama={orang.name} src={orang.photoUrl} className="h-16 w-16 lg:h-[4.5rem] lg:w-[4.5rem]" />
               <span className="min-w-0">
                 <span className="block font-bold leading-snug">{orang.name}</span>
-                <span className="block text-sm text-redup">{orang.position}</span>
+                <span className="mt-0.5 block text-sm text-redup">{orang.position}</span>
               </span>
             </li>
           ))}
@@ -29,15 +29,12 @@ export function ManagementSection() {
         {bidang.length ? (
           <ul aria-label="Bidang kerja" className="mt-6 flex flex-wrap gap-2.5">
             {bidang.map((group) => (
-              <li key={group.division} className="rounded-full border border-white/38 px-4 py-1.5 text-[0.95rem]">
+              <li key={group.division} className="rounded-full border border-garis bg-white px-4 py-1.5 text-[0.95rem]">
                 {group.division}
               </li>
             ))}
           </ul>
         ) : null}
-        <Link to="/pengurus" className="tombol tombol-kunyit mt-7">
-          Lihat susunan lengkap
-        </Link>
       </div>
     </section>
   );

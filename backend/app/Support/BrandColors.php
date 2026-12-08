@@ -10,63 +10,62 @@ class BrandColors
 {
     /** Token web publik: [hue, saturasi %, terang %]. */
     public const TOKENS = [
-        'soga' => [11, 67, 25],
-        'soga-tua' => [12, 77, 15],
-        'soga-pucat' => [17, 60, 88],
-        'wulung' => [237, 33, 12],
-        'wulung-terang' => [234, 24, 24],
-        'wedelan' => [220, 59, 30],
-        'wedelan-pucat' => [222, 44, 92],
-        'kunyit' => [44, 91, 50],
-        'kunyit-muda' => [47, 94, 86],
-        'kunyit-tua' => [41, 100, 18],
-        'mori' => [60, 20, 98],
-        'abu' => [220, 21, 95],
-        'redup' => [233, 15, 35],
-        'garis' => [229, 17, 87],
+        'malam' => [219, 47, 11],
+        'malam-terang' => [217, 36, 22],
+        'slamet' => [214, 46, 27],
+        'slamet-pucat' => [213, 44, 92],
+        'senja' => [23, 84, 59],
+        'senja-muda' => [27, 92, 72],
+        'senja-pucat' => [27, 92, 91],
+        'senja-tua' => [19, 82, 36],
+        'langit' => [214, 40, 83],
+        'dasar' => [0, 0, 100],
+        'kabut' => [213, 32, 95],
+        'redup' => [217, 17, 38],
+        'garis' => [214, 28, 87],
     ];
 
     /**
-     * Turunan biru wedelan untuk tombol dan tautan Filament; tingkat 600 sama dengan web.
+     * Turunan biru slamet untuk tombol dan tautan Filament; tingkat 600 sama dengan web.
      *
      * @return array<int, string>
      */
     public static function primary(): array
     {
         return [
-            50 => self::token('wedelan-pucat'),
-            100 => self::hex(221, 46, 86),
-            200 => self::hex(220, 48, 76),
-            300 => self::hex(220, 50, 64),
-            400 => self::hex(220, 52, 50),
-            500 => self::hex(220, 57, 36),
-            600 => self::token('wedelan'),
-            700 => self::hex(220, 60, 25),
-            800 => self::hex(220, 60, 20),
-            900 => self::hex(221, 58, 15),
-            950 => self::hex(224, 55, 9),
+            50 => self::token('slamet-pucat'),
+            100 => self::hex(214, 44, 86),
+            200 => self::hex(214, 45, 76),
+            300 => self::hex(214, 44, 64),
+            400 => self::hex(214, 44, 50),
+            500 => self::hex(214, 45, 35),
+            600 => self::token('slamet'),
+            700 => self::hex(214, 47, 22),
+            800 => self::hex(216, 47, 18),
+            900 => self::hex(218, 47, 14),
+            950 => self::hex(220, 50, 8),
         ];
     }
 
     /**
-     * Netral: putih mori untuk latar, abu untuk garis, wulung untuk teks dan mode gelap.
+     * Netral: kabut untuk latar, garis untuk pemisah, malam untuk teks dan mode gelap.
      *
      * @return array<int, string>
      */
     public static function gray(): array
     {
         return [
-            50 => self::token('mori'),
-            100 => self::token('abu'),
+            50 => self::hex(213, 32, 98),
+            100 => self::token('kabut'),
             200 => self::token('garis'),
-            300 => self::hex(229, 14, 74),
-            400 => self::hex(233, 12, 58),
+            300 => self::hex(214, 20, 74),
+            400 => self::hex(216, 14, 58),
             500 => self::token('redup'),
-            600 => self::hex(233, 18, 29),
-            700 => self::token('wulung-terang'),
-            800 => self::hex(236, 28, 18),
-            900 => self::token('wulung'),
-            950 => self::hex(238, 38, 8),
+            600 => self::hex(218, 22, 30),
+            700 => self::token('malam-terang'),
+            800 => self::hex(218, 40, 16),
+            900 => self::token('malam'),
+            950 => self::hex(220, 50, 7),
         ];
     }
 

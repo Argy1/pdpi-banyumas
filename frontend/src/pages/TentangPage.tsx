@@ -49,17 +49,17 @@ export default function TentangPage() {
         }}
       />
 
-      <div className="wadah grid gap-10 pb-12 xl:grid-cols-2">
+      <div className="wadah grid gap-10 py-10 lg:py-14 xl:grid-cols-2">
         <section>
           <h2 className="text-[1.9rem]">Data resmi</h2>
-          <dl className="mt-3 border-t-2 border-garis">
+          <dl className="mt-3 border-t border-garis">
             {rows.map(({ label, value, href }) =>
               value ? (
-                <div key={label} className="border-b-2 border-garis py-3">
+                <div key={label} className="border-b border-garis py-3">
                   <dt className="text-sm text-redup">{label}</dt>
                   <dd className="font-bold [overflow-wrap:anywhere]">
                     {href ? (
-                      <a href={href} className="text-wedelan underline underline-offset-4">
+                      <a href={href} className="text-slamet underline underline-offset-4">
                         {value}
                       </a>
                     ) : (
@@ -74,15 +74,15 @@ export default function TentangPage() {
 
         <section>
           <h2 className="text-[1.9rem]">Halaman organisasi</h2>
-          <ul className="mt-3 border-t-2 border-garis">
+          <ul className="mt-3 border-t border-garis">
             {subPages.map((page) => (
-              <li key={page.href} className="border-b-2 border-garis">
+              <li key={page.href} className="border-b border-garis">
                 <SmartLink href={page.href} className="group flex items-center justify-between gap-4 py-3.5">
                   <span>
-                    <span className="block font-judul text-xl font-bold group-hover:text-wedelan group-hover:underline">{page.title}</span>
+                    <span className="block font-judul text-xl font-bold group-hover:text-slamet group-hover:underline">{page.title}</span>
                     <span className="block text-sm text-redup">{page.desc}</span>
                   </span>
-                  <ArrowRight size={20} className="shrink-0 text-wedelan" aria-hidden />
+                  <ArrowRight size={20} className="shrink-0 text-slamet" aria-hidden />
                 </SmartLink>
               </li>
             ))}
@@ -90,9 +90,9 @@ export default function TentangPage() {
         </section>
       </div>
 
-      <SectionShell tone="soga">
-        <p className="font-judul text-4xl font-extrabold text-kunyit sm:text-5xl">Saya Bangga, Saya PDPI</p>
-        {settings?.tagline ? <p className="mt-3 text-soga-pucat">{settings.tagline}</p> : null}
+      <SectionShell tone="slamet">
+        <p className="font-judul text-4xl font-extrabold text-senja-muda sm:text-5xl">Saya Bangga, Saya PDPI</p>
+        {settings?.tagline ? <p className="mt-3 text-langit">{settings.tagline}</p> : null}
         {address ? <p className="mt-6 max-w-[52ch]">Sekretariat: {address}</p> : null}
       </SectionShell>
     </PageShell>

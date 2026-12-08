@@ -1,4 +1,4 @@
-import { Potret } from "@/components/pdpi/Motif";
+import { Potret } from "@/components/pdpi/Gambar";
 import { useManagement, useSettings, useSiteName } from "@/hooks/use-api";
 import { paragraphs } from "@/lib/format";
 
@@ -14,10 +14,10 @@ export function ChairmanSection() {
   const keterangan = `Ketua ${siteName}${period ? `, masa bakti ${period.label}` : ""}`;
 
   return (
-    <section id="tentang" className="wadah grid gap-8 py-12 md:grid-cols-[15rem_1fr] md:gap-12 lg:py-16">
+    <section id="tentang" className="wadah grid gap-8 py-14 md:grid-cols-[17rem_1fr] md:gap-14 lg:py-20">
       <div>
         {chairman.photoUrl ? (
-          <img src={chairman.photoUrl} alt={chairman.name ? `Foto ${chairman.name}` : "Foto ketua cabang"} className="aspect-[4/5] w-full max-w-[15rem] rounded-3xl object-cover object-top" />
+          <img src={chairman.photoUrl} alt={chairman.name ? `Foto ${chairman.name}` : "Foto ketua cabang"} className="aspect-[4/5] w-full max-w-[17rem] rounded-3xl object-cover object-top" />
         ) : (
           <Potret nama={chairman.name ?? "Ketua"} src={null} className="h-24 w-24 !text-4xl" />
         )}
@@ -25,9 +25,9 @@ export function ChairmanSection() {
         <p className="mt-1 text-sm text-redup">{keterangan}</p>
       </div>
       <div>
-        <h2 className="max-w-[18em] text-[2rem] lg:text-[2.5rem]">{chairman.greetingTitle || "Sambutan ketua"}</h2>
+        <h2 className="max-w-[18em] text-[2rem] lg:text-[2.6rem]">{chairman.greetingTitle || "Sambutan ketua"}</h2>
         {chairman.quote ? (
-          <blockquote className="mt-5 max-w-[34ch] font-judul text-2xl font-semibold leading-snug text-soga">“{chairman.quote}”</blockquote>
+          <blockquote className="mt-5 max-w-[34ch] font-judul text-2xl font-bold leading-snug text-slamet">“{chairman.quote}”</blockquote>
         ) : null}
         {isi.map((text, index) => (
           <p key={index} className="mt-4 max-w-[68ch]">

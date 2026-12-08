@@ -62,7 +62,7 @@ export default function AdArtPage() {
         }}
       />
 
-      <SectionShell className="[&>div]:!pt-0">
+      <SectionShell>
         <p className="max-w-[68ch]">
           AD/ART PDPI merupakan pedoman dasar yang mengatur seluruh aspek organisasi, mulai dari tujuan pendirian, struktur kepengurusan, hingga tata cara pengambilan keputusan.
         </p>
@@ -77,10 +77,10 @@ export default function AdArtPage() {
             <section key={section.title}>
               <h2 className="text-2xl">{section.title}</h2>
               <p className="mt-1.5 text-redup">{section.desc}</p>
-              <ol aria-label={`Pokok bahasan ${section.title}`} className="mt-3 border-t-2 border-garis">
+              <ol aria-label={`Pokok bahasan ${section.title}`} className="mt-3 border-t border-garis">
                 {section.items.map((item, idx) => (
-                  <li key={item} className="flex gap-4 border-b-2 border-garis py-2.5">
-                    <span className="w-6 font-judul font-extrabold tabular-nums text-soga">{idx + 1}</span>
+                  <li key={item} className="flex gap-4 border-b border-garis py-2.5">
+                    <span className="w-6 font-judul font-extrabold tabular-nums text-slamet">{idx + 1}</span>
                     {item}
                   </li>
                 ))}
@@ -90,7 +90,7 @@ export default function AdArtPage() {
         </div>
       </SectionShell>
 
-      <SectionShell tone="wedelan" id="berkas-ad-art">
+      <SectionShell tone="slamet" id="berkas-ad-art">
         <h2 className="text-[2rem]">Dokumen lengkap</h2>
         <p className="mt-2 text-white/82">Berkas AD/ART PDPI untuk referensi lengkap.</p>
         <div className="mt-6">
@@ -99,7 +99,7 @@ export default function AdArtPage() {
               files.length ? (
                 <div className="flex flex-wrap gap-3">
                   {files.map((doc) => (
-                    <SmartLink key={doc.id} href={doc.downloadUrl} className="tombol tombol-kunyit">
+                    <SmartLink key={doc.id} href={doc.downloadUrl} className="tombol tombol-senja">
                       <Download size={18} aria-hidden />
                       Unduh {doc.title}
                       {doc.fileSize ? ` (${formatFileSize(doc.fileSize)})` : ""}

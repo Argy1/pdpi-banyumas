@@ -29,7 +29,7 @@ export function FilterBar({
   onReset,
 }: FilterBarProps) {
   return (
-    <div className="rounded-2xl bg-abu p-3 sm:p-4">
+    <div className="rounded-2xl bg-kabut p-3 sm:p-4">
       <label className="relative block">
         <Search size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-redup" aria-hidden />
         <input

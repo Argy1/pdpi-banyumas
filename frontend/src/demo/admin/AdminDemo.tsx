@@ -42,28 +42,28 @@ function Login({ onEnter }: { onEnter: () => void }) {
   };
 
   return (
-    <main className="grid min-h-screen place-items-center bg-wulung p-4">
+    <main className="grid min-h-screen place-items-center bg-malam p-4">
       <form onSubmit={submit} autoComplete="off" noValidate className="w-full max-w-sm rounded-3xl bg-white p-7 shadow-xl">
         <div className="flex flex-col items-center text-center">
           <img src="/logo-pdpi.webp" alt="" className="h-20 w-20 rounded-full" />
-          <p className="mt-3 text-sm font-bold text-wulung">PDPI Banyumas</p>
-          <h1 className="mt-1 font-judul text-3xl font-bold text-wulung">Masuk</h1>
+          <p className="mt-3 text-sm font-bold text-malam">PDPI Banyumas</p>
+          <h1 className="mt-1 font-judul text-3xl font-bold text-malam">Masuk</h1>
         </div>
-        <label className="mt-6 block text-sm font-medium text-wulung">
+        <label className="mt-6 block text-sm font-medium text-malam">
           Alamat email
           <input type="text" inputMode="email" autoComplete="off" className={`${input} mt-1`} />
         </label>
-        <label className="mt-4 block text-sm font-medium text-wulung">
+        <label className="mt-4 block text-sm font-medium text-malam">
           Kata sandi
           <input type="password" autoComplete="new-password" className={`${input} mt-1`} />
         </label>
         <button type="submit" className={`${primaryButton} mt-6 w-full py-2.5`}>
           Masuk
         </button>
-        <p className="mt-4 rounded-lg bg-abu p-3 text-center text-xs text-wulung">
+        <p className="mt-4 rounded-lg bg-kabut p-3 text-center text-xs text-malam">
           Versi demo: isi apa saja, atau langsung tekan Masuk. Jangan memakai kata sandi asli.
         </p>
-        <Link to="/" className="mt-4 block text-center text-sm font-semibold text-wedelan hover:underline">
+        <Link to="/" className="mt-4 block text-center text-sm font-semibold text-slamet hover:underline">
           Kembali ke web
         </Link>
       </form>
@@ -77,12 +77,12 @@ function MenuLink({ to, label, icon: Icon, badge, end }: { to: string; label: st
       to={to}
       end={end}
       className={({ isActive }) =>
-        `flex items-center gap-3 rounded-lg px-3 py-2 text-sm ${isActive ? "bg-kunyit font-bold text-wulung" : "text-white/82 hover:bg-soga-tua hover:text-white"}`
+        `flex items-center gap-3 rounded-lg px-3 py-2 text-sm ${isActive ? "bg-senja font-bold text-malam" : "text-white/82 hover:bg-malam-terang hover:text-white"}`
       }
     >
       <Icon size={17} aria-hidden />
       {label}
-      {badge ? <span className="ml-auto rounded-full bg-kunyit px-2 text-xs font-bold text-wulung">{badge}</span> : null}
+      {badge ? <span className="ml-auto rounded-full bg-senja px-2 text-xs font-bold text-malam">{badge}</span> : null}
     </NavLink>
   );
 }
@@ -105,10 +105,10 @@ function Shell({ onLeave }: { onLeave: () => void }) {
   };
 
   return (
-    <div className="min-h-screen bg-abu lg:flex">
+    <div className="min-h-screen bg-kabut lg:flex">
       {open && <button type="button" aria-label="Tutup menu" className="fixed inset-0 z-30 bg-black/52 lg:hidden" onClick={() => setOpen(false)} />}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-64 flex-col overflow-y-auto bg-soga text-white lg:sticky lg:top-0 lg:flex lg:h-screen ${open ? "flex" : "hidden"}`}
+        className={`fixed inset-y-0 left-0 z-40 w-64 flex-col overflow-y-auto bg-malam text-white lg:sticky lg:top-0 lg:flex lg:h-screen ${open ? "flex" : "hidden"}`}
       >
         <div className="flex items-center justify-between border-b border-white/12 p-4">
           <Brand />
@@ -135,10 +135,10 @@ function Shell({ onLeave }: { onLeave: () => void }) {
 
       <div className="min-w-0 flex-1">
         <header className="flex flex-wrap items-center gap-2 border-b border-garis bg-white px-4 py-3 sm:px-6">
-          <button type="button" aria-label="Buka menu" className="rounded-lg p-2 text-wulung lg:hidden" onClick={() => setOpen(true)}>
+          <button type="button" aria-label="Buka menu" className="rounded-lg p-2 text-malam lg:hidden" onClick={() => setOpen(true)}>
             <Menu size={20} aria-hidden />
           </button>
-          <p className="mr-auto rounded-full bg-kunyit/38 px-3 py-1 text-xs font-semibold text-wulung">
+          <p className="mr-auto rounded-full bg-senja/38 px-3 py-1 text-xs font-semibold text-malam">
             Mode demo: perubahan hanya tersimpan di browser ini
           </p>
           <button type="button" className={plainButton} onClick={reset}>

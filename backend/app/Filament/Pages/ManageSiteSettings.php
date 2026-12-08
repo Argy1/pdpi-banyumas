@@ -54,6 +54,17 @@ class ManageSiteSettings extends Page
                     Textarea::make('coverage_area')->label('Wilayah cakupan')->rows(2)->maxLength(1000)->columnSpanFull(),
                     Uploads::image('logo_path', 'branding', 600)->label('Logo khusus cabang')->columnSpanFull(),
                 ]),
+                Tab::make('Beranda')->id('beranda')->schema([
+                    Uploads::image('hero_image_path', 'hero', 2400)
+                        ->label('Foto beranda')
+                        ->helperText('Foto mendatar, minimal selebar 1600 piksel. Bila kosong, dipakai foto Gunung Slamet bawaan.'),
+                    TextInput::make('hero_credit')
+                        ->label('Kredit foto')
+                        ->helperText('Nama pemotret dan lisensinya. Tampil di bagian bawah web.')
+                        ->maxLength(255),
+                    TextInput::make('hero_title')->label('Judul beranda')->helperText('Bila kosong, dipakai nama resmi cabang.')->maxLength(80),
+                    Textarea::make('hero_subtitle')->label('Kalimat di bawah judul')->rows(2)->maxLength(200),
+                ]),
                 Tab::make('Kontak')->id('kontak')->columns(2)->schema([
                     Textarea::make('address')->label('Alamat sekretariat')->rows(2)->maxLength(1000)->columnSpanFull(),
                     TextInput::make('postal_code')->label('Kode pos')->maxLength(10),
@@ -70,6 +81,9 @@ class ManageSiteSettings extends Page
                         ->columnSpanFull(),
                 ]),
                 Tab::make('Tautan')->id('tautan')->columns(2)->schema([
+                    self::link('directory_url', 'Direktori anggota')
+                        ->helperText('Alamat daftar anggota cabang di direktoripdpi.com. Bila kosong, tombol dan kotak cari direktori disembunyikan.')
+                        ->columnSpanFull(),
                     self::link('membership_url', 'Halaman keanggotaan')->columnSpanFull(),
                     self::link('instagram_url', 'Instagram'),
                     self::link('facebook_url', 'Facebook'),
