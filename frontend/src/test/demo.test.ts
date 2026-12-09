@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { fotoPengurusInti } from "@/demo/foto-pengurus";
 import { demoRequest } from "@/demo/server";
 import { bacaData } from "@/demo/store";
 import type { DocumentList, EventList, HomeData, NewsDetail, NewsList, Settings } from "@/lib/api";
@@ -16,6 +17,18 @@ describe("versi demo", () => {
     expect((await demoRequest<Settings>("/settings")).chairman.name).toBeNull();
     expect(bacaData("")).toEqual({});
     expect(() => bacaData("{")).toThrow("DEMO_DATA");
+  });
+
+  it("memberi foto hanya pada ketua, sekretaris, dan bendahara pengurus inti", () => {
+    const anggota = (division: string, position: string, photoUrl: string | null = null) => ({ division, position, photoUrl });
+
+    for (const jabatan of ["Ketua", "Sekretaris", "Bendahara"]) {
+      expect(fotoPengurusInti(anggota("Pengurus Inti", jabatan)).photoUrl).toEqual(expect.any(String));
+    }
+    // Ketua bidang, jabatan lain, dan foto yang sudah ada tidak diubah.
+    expect(fotoPengurusInti(anggota("Bidang Dana", "Ketua")).photoUrl).toBeNull();
+    expect(fotoPengurusInti(anggota("Pengurus Inti", "Wakil Ketua")).photoUrl).toBeNull();
+    expect(fotoPengurusInti(anggota("Pengurus Inti", "Ketua", "/foto-lain.jpg")).photoUrl).toBe("/foto-lain.jpg");
   });
 
   it("menyaring daftar seperti API", async () => {

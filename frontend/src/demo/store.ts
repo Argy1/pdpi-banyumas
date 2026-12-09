@@ -29,6 +29,7 @@ import {
   contohPrograms,
   contohSettings,
 } from "@/demo/contoh";
+import { fotoPengurusInti } from "@/demo/foto-pengurus";
 
 export type DemoData = { settings?: Settings; management?: ManagementData };
 
@@ -85,7 +86,7 @@ function dataAwal(): DemoState {
     // DEMO_DATA lama belum memuat isian baru; yang tidak ada diisi dari contoh.
     settings: { ...contohSettings, ...asli.settings },
     period: period ? (masaBakti as DemoState["period"]) : null,
-    members: rows(members, "pengurus"),
+    members: rows(members.map(fotoPengurusInti), "pengurus"),
     news: rows(contohNews.map((item, index) => ({ ...item, featured: index === 0 })), "berita"),
     events: rows(contohEvents, "event"),
     documents: rows(contohDocuments, "dokumen"),
@@ -102,7 +103,7 @@ function dataAwal(): DemoState {
 }
 
 // Naikkan angkanya bila data awal berubah, supaya simpanan lama di browser tidak dipakai.
-const KUNCI = "pdpi-demo-data-5";
+const KUNCI = "pdpi-demo-data-6";
 
 function muat(): DemoState {
   try {
