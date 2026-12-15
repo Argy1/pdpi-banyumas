@@ -8,7 +8,7 @@ use App\Http\Controllers\Api\SiteController;
 use Illuminate\Support\Facades\Route;
 
 // API publik: hanya baca, kecuali formulir kontak. Awalan /api/v1.
-Route::middleware('throttle:240,1')->group(function (): void {
+Route::middleware('throttle:publik')->group(function (): void {
     Route::get('settings', [SiteController::class, 'settings']);
     Route::get('home', [SiteController::class, 'home']);
     Route::get('management', [SiteController::class, 'management']);
@@ -29,4 +29,4 @@ Route::middleware('throttle:240,1')->group(function (): void {
 });
 
 // Batas terpisah dan lebih ketat untuk mengirim pesan.
-Route::post('contact', [ContactController::class, 'store'])->middleware('throttle:5,1,contact');
+Route::post('contact', [ContactController::class, 'store'])->middleware('throttle:kontak');

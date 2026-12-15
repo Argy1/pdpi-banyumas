@@ -89,6 +89,7 @@ class ImportBranchData extends Command
             'management_periods.*.members.*.name' => ['required', 'string'],
             'management_periods.*.members.*.position' => ['required', 'string'],
             'management_periods.*.members.*.division' => ['required', 'string'],
+            'management_periods.*.members.*.photo_file' => ['sometimes', 'nullable', 'string'],
         ]);
 
         if ($validator->fails()) {
@@ -96,7 +97,7 @@ class ImportBranchData extends Command
         }
 
         $periodKeys = [...(new ManagementPeriod)->getFillable(), 'members', 'decree_file'];
-        $memberKeys = ['name', 'position', 'division'];
+        $memberKeys = ['name', 'position', 'division', 'photo_file'];
         $unknown = [
             ...$this->unknownKeys($data, ['settings', 'management_periods'], ''),
             ...$this->unknownKeys($data['settings'] ?? [], (new SiteSetting)->getFillable(), 'settings.'),
@@ -125,12 +126,19 @@ class ImportBranchData extends Command
             return $data;
         }
 
-        foreach ($data['management_periods'] as $i => $period) {
-            $file = $period['decree_file'] ?? null;
-            $isRelative = is_string($file) && $file !== '' && ! preg_match('#^([A-Za-z]:)?[\\\\/]#', $file);
+        $resolve = fn (mixed $file): mixed => is_string($file) && $file !== '' && ! preg_match('#^([A-Za-z]:)?[\\\\/]#', $file)
+            ? $directory.DIRECTORY_SEPARATOR.$file
+            : $file;
 
-            if ($isRelative) {
-                $data['management_periods'][$i]['decree_file'] = $directory.DIRECTORY_SEPARATOR.$file;
+        foreach ($data['management_periods'] as $i => $period) {
+            if (isset($period['decree_file'])) {
+                $data['management_periods'][$i]['decree_file'] = $resolve($period['decree_file']);
+            }
+
+            foreach (is_array($period['members'] ?? null) ? $period['members'] : [] as $j => $member) {
+                if (isset($member['photo_file'])) {
+                    $data['management_periods'][$i]['members'][$j]['photo_file'] = $resolve($member['photo_file']);
+                }
             }
         }
 
@@ -147,17 +155,23 @@ class ImportBranchData extends Command
 
         foreach ($data['management_periods'] ?? [] as $period) {
             $file = $period['decree_file'] ?? null;
-
-            if (blank($file)) {
-                continue;
-            }
-
-            $isPdf = is_file($file)
+            $isPdf = blank($file) || (is_file($file)
                 && filesize($file) <= Uploads::DOCUMENT_MAX_KB * 1024
-                && file_get_contents($file, false, null, 0, 5) === '%PDF-';
+                && file_get_contents($file, false, null, 0, 5) === '%PDF-');
 
             if (! $isPdf) {
                 $problems[] = "File SK harus berupa PDF yang ada dan paling besar 10 MB: {$file}";
+            }
+
+            foreach ($period['members'] as $member) {
+                $photo = $member['photo_file'] ?? null;
+                $isImage = blank($photo) || (is_file($photo)
+                    && filesize($photo) <= Uploads::IMAGE_MAX_KB * 1024
+                    && in_array(@getimagesize($photo)['mime'] ?? null, ['image/jpeg', 'image/png', 'image/webp'], true));
+
+                if (! $isImage) {
+                    $problems[] = "Foto harus berupa JPG, PNG, atau WebP yang ada dan paling besar 10 MB: {$photo}";
+                }
             }
         }
 
@@ -218,16 +232,20 @@ class ImportBranchData extends Command
                 $this->attachDecree($period, $decree);
             }
 
+            $this->attachMissingPhotos($period, $data['members']);
+
             return;
         }
 
         $period ??= new ManagementPeriod;
         $period->fill(Arr::except($data, ['members', 'decree_file']))->save();
-        $period->members()->delete();
+        // Dihapus satu per satu supaya file foto lamanya ikut terhapus.
+        $period->members()->get()->each->delete();
 
         foreach (array_values($data['members']) as $index => $member) {
             ManagementMember::query()->create([
-                ...$member,
+                ...Arr::except($member, ['photo_file']),
+                'photo_path' => $this->storePhoto($member['photo_file'] ?? null),
                 'management_period_id' => $period->getKey(),
                 'sort_order' => $index + 1,
             ]);
@@ -238,6 +256,48 @@ class ImportBranchData extends Command
         if (filled($decree)) {
             $this->attachDecree($period, $decree);
         }
+    }
+
+    /**
+     * Melengkapi foto pengurus yang belum punya, tanpa menyentuh foto yang sudah ada.
+     *
+     * @param  list<array<string, mixed>>  $members
+     */
+    private function attachMissingPhotos(ManagementPeriod $period, array $members): void
+    {
+        $added = 0;
+
+        foreach ($members as $member) {
+            if (blank($member['photo_file'] ?? null)) {
+                continue;
+            }
+
+            $existing = $period->members()->where(Arr::only($member, ['name', 'position', 'division']))->whereNull('photo_path')->first();
+
+            if ($existing) {
+                $existing->update(['photo_path' => $this->storePhoto($member['photo_file'])]);
+                $added++;
+            }
+        }
+
+        if ($added) {
+            $this->info("{$added} foto pengurus ditambahkan.");
+        }
+    }
+
+    private function storePhoto(?string $source): ?string
+    {
+        if (blank($source)) {
+            return null;
+        }
+
+        $path = Storage::disk('public')->putFile('management', new File($source));
+
+        if ($path === false) {
+            throw new RuntimeException("Foto gagal disalin: {$source}");
+        }
+
+        return $path;
     }
 
     /** Disalin ke penyimpanan tertutup. Boleh tidaknya diunduh pengunjung diatur terpisah. */

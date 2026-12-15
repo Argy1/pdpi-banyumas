@@ -85,4 +85,11 @@ class WebPageTest extends TestCase
             ->assertSee('/pengurus</loc>', false)
             ->assertDontSee('/berita/draf', false);
     }
+
+    public function test_tautan_canonical_dan_peta_situs_memakai_alamat_web_publik(): void
+    {
+        config(['web.public_url' => 'https://publik.example.test']);
+
+        $this->get('/sitemap.xml')->assertSee('<loc>https://publik.example.test/event</loc>', false);
+    }
 }

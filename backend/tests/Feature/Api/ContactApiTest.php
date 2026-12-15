@@ -53,4 +53,16 @@ class ContactApiTest extends TestCase
         $this->postJson('/api/v1/contact', self::VALID)->assertTooManyRequests();
         $this->assertDatabaseCount('contact_messages', 5);
     }
+
+    public function test_batas_dihitung_per_pengunjung_walau_lewat_vercel(): void
+    {
+        $from = fn (string $ip) => $this->withHeader('x-vercel-forwarded-for', $ip)->postJson('/api/v1/contact', []);
+
+        foreach (range(1, 5) as $_) {
+            $from('203.0.113.10')->assertStatus(422);
+        }
+
+        $from('203.0.113.10')->assertStatus(429);
+        $from('203.0.113.20')->assertStatus(422);
+    }
 }

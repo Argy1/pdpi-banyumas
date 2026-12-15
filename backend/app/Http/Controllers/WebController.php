@@ -50,7 +50,7 @@ class WebController extends Controller
     public function sitemap(): Response
     {
         $entries = collect(array_keys(PageMeta::PAGES))
-            ->map(fn (string $path): array => ['url' => url($path), 'updated' => null])
+            ->map(fn (string $path): array => ['url' => $this->publicUrl($path), 'updated' => null])
             ->concat($this->entries(News::query()->published()->latest('published_at')->get(['slug', 'updated_at']), 'berita'))
             ->concat($this->entries(Event::query()->published()->latest('starts_at')->get(['slug', 'updated_at']), 'event'));
 
@@ -66,9 +66,16 @@ class WebController extends Controller
     private function entries(Collection $items, string $section): Collection
     {
         return $items->toBase()->map(fn ($item): array => [
-            'url' => url("{$section}/{$item->slug}"),
+            'url' => $this->publicUrl("{$section}/{$item->slug}"),
             'updated' => $item->updated_at?->toDateString(),
         ]);
+    }
+
+    private function publicUrl(string $path): string
+    {
+        $base = config('web.public_url');
+
+        return $base ? rtrim($base.'/'.ltrim($path, '/'), '/') : url($path);
     }
 
     /** @param array{title: string, description: string, path: string, image: string, type: string} $meta */
@@ -76,7 +83,7 @@ class WebController extends Controller
     {
         $title = e($meta['title']);
         $description = e($meta['description']);
-        $url = e(url($meta['path']));
+        $url = e($this->publicUrl($meta['path']));
         $image = e(url($meta['image']));
 
         return implode("\n    ", [

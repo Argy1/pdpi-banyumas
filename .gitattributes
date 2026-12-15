@@ -1,0 +1,2 @@
+# Skrip untuk server Linux harus berakhiran LF walau diedit di Windows.
+*.sh text eol=lf

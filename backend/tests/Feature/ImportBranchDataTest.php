@@ -7,6 +7,7 @@ use App\Models\ManagementPeriod;
 use App\Models\SiteSetting;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Testing\PendingCommand;
 use Tests\TestCase;
@@ -161,6 +162,45 @@ class ImportBranchDataTest extends TestCase
 
         $this->assertDatabaseCount('management_periods', 0);
         $this->assertSame([], Storage::disk('local')->allFiles());
+    }
+
+    public function test_foto_pengurus_disalin_dan_impor_ulang_hanya_melengkapi(): void
+    {
+        Storage::fake('public');
+        $photo = tempnam(sys_get_temp_dir(), 'foto').'.png';
+        file_put_contents($photo, UploadedFile::fake()->image('a.png', 40, 40)->getContent());
+        $this->beforeApplicationDestroyed(fn () => @unlink($photo));
+        $data = json_decode((string) file_get_contents(database_path('data/cabang.example.json')), true);
+
+        // Impor pertama tanpa foto, lalu diulang dengan foto untuk satu orang.
+        $this->importContents($data)->assertSuccessful()->run();
+        $data['management_periods'][0]['members'][0]['photo_file'] = $photo;
+        $this->importContents($data)->assertSuccessful()->run();
+
+        $members = ManagementMember::query()->orderBy('sort_order')->get();
+        $this->assertNotNull($members[0]->photo_path);
+        $this->assertNull($members[1]->photo_path);
+        Storage::disk('public')->assertExists($members[0]->photo_path);
+
+        // --timpa mengganti pengurus dan membuang foto lama.
+        $old = $members[0]->photo_path;
+        $path = tempnam(sys_get_temp_dir(), 'cabang');
+        file_put_contents($path, json_encode($data));
+        $this->beforeApplicationDestroyed(fn () => @unlink($path));
+        $this->artisan('cabang:impor', ['file' => $path, '--timpa' => true])->assertSuccessful()->run();
+
+        Storage::disk('public')->assertMissing($old);
+        Storage::disk('public')->assertExists(ManagementMember::query()->orderBy('sort_order')->first()->photo_path);
+    }
+
+    public function test_menolak_foto_yang_bukan_gambar(): void
+    {
+        $data = json_decode((string) file_get_contents(database_path('data/cabang.example.json')), true);
+        $data['management_periods'][0]['members'][0]['photo_file'] = database_path('data/cabang.example.json');
+
+        $this->importContents($data)->assertFailed()->run();
+
+        $this->assertSame(0, ManagementMember::query()->count());
     }
 
     public function test_memberi_tahu_bila_file_tidak_ada(): void
