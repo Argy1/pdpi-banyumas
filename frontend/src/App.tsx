@@ -1,8 +1,6 @@
-import { lazy, Suspense } from "react";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { ScrollManager } from "@/components/pdpi/ScrollManager";
-import { DemoBanner } from "@/demo/DemoBanner";
 import { createQueryClient } from "@/lib/query-client";
 import Index from "./pages/Index.tsx";
 import TentangPage from "./pages/TentangPage.tsx";
@@ -24,15 +22,11 @@ import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = createQueryClient();
 
-// Panel admin tiruan hanya ada di versi demo; di server asli /admin dilayani Laravel.
-const AdminDemo = import.meta.env.VITE_DEMO === "1" ? lazy(() => import("@/demo/admin/AdminDemo")) : null;
-
 // Daftar alamat ini harus sejalan dengan PageMeta::PAGES di backend (judul halaman dan sitemap).
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <BrowserRouter>
       <ScrollManager />
-      {import.meta.env.VITE_DEMO === "1" && <DemoBanner />}
       <Routes>
         <Route path="/" element={<Index />} />
         <Route path="/beranda" element={<Index />} />
@@ -52,16 +46,6 @@ const App = () => (
         <Route path="/galeri" element={<GaleriPage />} />
         <Route path="/dokumen" element={<DokumenPage />} />
         <Route path="/kontak" element={<KontakPage />} />
-        {AdminDemo && (
-          <Route
-            path="/admin/*"
-            element={
-              <Suspense fallback={null}>
-                <AdminDemo />
-              </Suspense>
-            }
-          />
-        )}
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>

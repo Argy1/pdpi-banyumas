@@ -20,7 +20,7 @@ Ini web cabang daerah Banyumas, bukan salinan web pusat: identitas daerahnya ter
 
 ## Operating Context
 
-Frontend React (folder `frontend/`) membaca API Laravel (folder `backend/`). Halaman: beranda, tentang, sejarah, visi misi, AD/ART, Mars, pengurus, anggota muda, program, event, berita, galeri, dokumen, kontak. Bagian yang datanya belum diisi tidak ditampilkan. Ada versi demo tanpa server di Vercel untuk presentasi.
+Frontend React (folder `frontend/`) membaca API Laravel (folder `backend/`). Halaman: beranda, tentang, sejarah, visi misi, AD/ART, Mars, pengurus, anggota muda, program, event, berita, galeri, dokumen, kontak. Bagian yang datanya belum diisi tidak ditampilkan. Web publik tayang di Vercel; backend, database, dan panel admin di Railway.
 
 ## Capabilities and Constraints
 
@@ -41,7 +41,7 @@ Frontend React (folder `frontend/`) membaca API Laravel (folder `backend/`). Hal
 ## Evidence on Hand
 
 - Nyata: identitas dan alamat cabang, visi dan misi, 22 pengurus masa bakti berjalan (data lokal, tidak disimpan di repositori), logo PDPI.
-- Belum ada: foto kegiatan, foto ketua dan pengurus, sambutan, sejarah, berita, agenda, dokumen. Foto asli akan menyusul. Foto beranda bawaan berlisensi CC BY-SA 4.0 dari Wikimedia Commons. Gambar ilustrasi lama hanya dipakai di versi demo.
+- Belum ada: foto kegiatan, foto ketua dan pengurus, sambutan, sejarah, berita, agenda, dokumen. Foto asli akan menyusul. Foto beranda bawaan berlisensi CC BY-SA 4.0 dari Wikimedia Commons.
 - Jangan mengarang angka, mitra, kutipan, atau peristiwa sebagai informasi resmi.
 
 ## Product Principles

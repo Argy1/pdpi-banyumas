@@ -119,16 +119,9 @@ export function Footer() {
             © {new Date().getFullYear()} {name}
           </p>
           <KreditFoto />
-          {/* Peta situs dibuat Laravel; di versi demo diganti pintu ke panel admin tiruan. */}
-          {import.meta.env.VITE_DEMO === "1" ? (
-            <SmartLink href="/admin" className={`${tautan} font-bold`}>
-              Panel Admin (demo)
-            </SmartLink>
-          ) : (
-            <a href="/sitemap.xml" className={tautan}>
-              Peta Situs
-            </a>
-          )}
+          <a href="/sitemap.xml" className={tautan}>
+            Peta Situs
+          </a>
         </div>
       </div>
     </footer>

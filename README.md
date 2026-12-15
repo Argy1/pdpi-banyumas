@@ -124,19 +124,22 @@ Bila menambah halaman baru, daftarkan alamatnya di `frontend/src/App.tsx` dan di
 
 ## Hosting
 
-Disiapkan di Fase 7. Satu domain: jalankan `npm run pasang`, lalu unggah folder `backend/`.
+Web berjalan di dua tempat, dan keduanya terbit otomatis saat `main` di-push:
 
-- Salin `backend/.env.production.example` menjadi `.env` di server. `APP_DEBUG` harus tetap `false`.
-- PHP di server perlu `upload_max_filesize` minimal 12M dan `post_max_size` minimal 16M.
-- Aturan untuk Apache ada di `backend/public/.htaccess`. Nginx memerlukan aturan setara.
+| Bagian | Tempat | Berkas pengaturan |
+|---|---|---|
+| Web publik | Vercel (`pdpi-banyumas`, Root Directory `frontend`) | `frontend/vercel.json` |
+| Backend, database, unggahan, panel admin | Railway (proyek `pdpi-banyumas`: layanan `web` dan `MySQL`) | `Dockerfile`, `docker/` |
 
-## Versi demo untuk presentasi
+Vercel meneruskan `/api`, `/storage`, dan `/sitemap.xml` ke Railway, dan mengalihkan `/admin` ke sana. Bila alamat Railway berubah (misalnya memakai domain sendiri), ganti di `frontend/vercel.json`, serta variabel `APP_URL` di Railway. Alamat web publik diisi di variabel `WEB_URL`.
 
-`npm run build:demo` di folder `frontend` membuat web tanpa server: isinya salinan tetap di dalam browser dan formulir kontak tidak mengirim apa pun. Di Vercel, Root Directory diisi `frontend`; pengaturan lainnya sudah ada di `frontend/vercel.json`.
+- Unggahan admin disimpan di volume Railway yang dipasang di `/var/www/html/storage/app`. Jangan dilepas: isinya tidak ada di tempat lain.
+- Migrasi database dijalankan otomatis tiap layanan menyala (`docker/start.sh`).
+- `APP_KEY` hanya disimpan di variabel Railway.
+- Akun admin dibuat lewat terminal: `railway ssh`, lalu `php artisan admin:buat`.
+- Selama masa uji, `frontend/vercel.json` mengirim `X-Robots-Tag: noindex`. Hapus baris itu saat web diresmikan supaya muncul di mesin pencari.
 
-Di versi demo, `/admin` membuka panel admin tiruan (`frontend/src/demo/admin`): tombol Masuk menerima isian apa pun, dan perubahan hanya tersimpan di browser pengunjung sampai tab ditutup. Panel ini tidak ikut ke build biasa. Panel admin asli di server tetap memerlukan akun dan kata sandi.
-
-Tanpa pengaturan tambahan, nama dan isi yang tampil adalah contoh. Data asli diberikan lewat variabel `DEMO_DATA`, berupa JSON `{"settings": ..., "management": ...}` dari alamat `/api/v1/settings` dan `/api/v1/management`. Variabel itu disimpan di pengaturan Vercel, jangan di repositori. Siapa pun yang punya tautan demo bisa membaca isinya.
+Hosting PHP biasa (cPanel atau VPS) juga bisa, dengan satu domain: `npm run pasang`, unggah folder `backend/`, salin `.env.production.example` menjadi `.env` (`APP_DEBUG` tetap `false`), dan setel `upload_max_filesize` minimal 12M serta `post_max_size` minimal 16M.
 
 ## Keamanan
 
