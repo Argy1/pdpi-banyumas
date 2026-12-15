@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Model;
     'instagram_url', 'facebook_url', 'youtube_url', 'x_url', 'membership_url', 'directory_url',
     'logo_path', 'hero_image_path', 'hero_cards', 'hero_title', 'hero_subtitle', 'hero_credit',
     'chairman_name', 'chairman_photo_path', 'chairman_greeting_title', 'chairman_greeting', 'chairman_quote',
+    'popup_enabled', 'popup_text',
     'history', 'vision', 'mission', 'mars_audio_path', 'mars_score_path',
 ])]
 class SiteSetting extends Model
@@ -51,6 +52,7 @@ class SiteSetting extends Model
         return [
             'founded_year' => 'integer',
             'show_contact_person' => 'boolean',
+            'popup_enabled' => 'boolean',
             'hero_cards' => 'array',
             'mission' => 'array',
         ];

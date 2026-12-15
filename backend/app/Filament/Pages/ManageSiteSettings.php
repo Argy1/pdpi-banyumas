@@ -92,7 +92,17 @@ class ManageSiteSettings extends Page
                 ]),
                 Tab::make('Ketua')->id('ketua')->schema([
                     TextInput::make('chairman_name')->label('Nama dan gelar ketua')->maxLength(255),
-                    Uploads::image('chairman_photo_path', 'chairman', 1200)->label('Foto ketua'),
+                    Uploads::image('chairman_photo_path', 'chairman', 1200)
+                        ->label('Foto ketua')
+                        ->helperText('JPG, PNG, atau WebP, paling besar 10 MB. Foto tegak paling pas. Bila latarnya sudah dibuang (PNG atau WebP tembus pandang), web memasang latar senja.'),
+                    Toggle::make('popup_enabled')
+                        ->label('Tampilkan popup sambutan')
+                        ->helperText('Muncul setiap web dibuka, berisi foto ketua dan teks di bawah ini.'),
+                    Textarea::make('popup_text')
+                        ->label('Teks popup')
+                        ->helperText('Sambutan singkat, paling banyak 400 huruf. Bila kosong, popup tidak muncul.')
+                        ->rows(5)
+                        ->maxLength(400),
                     TextInput::make('chairman_greeting_title')->label('Judul sambutan')->maxLength(255),
                     Textarea::make('chairman_greeting')->label('Isi sambutan')->rows(8)->maxLength(5000),
                     Textarea::make('chairman_quote')->label('Kutipan')->rows(3)->maxLength(500),

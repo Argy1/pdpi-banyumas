@@ -122,6 +122,7 @@ Tombol dan cap berbentuk pil. Isian 0,75rem, kartu 1rem, bidang besar 1,5rem. Ga
 - **Menu:** garis senja di bawah butir aktif; Berita dan Profil punya menu turun lewat sentuhan penunjuk atau fokus papan tik.
 - **Pencarian anggota:** kotak putih berbentuk pil di bidang malam; membuka Direktori PDPI di tab baru. Hilang bila alamat direktori dikosongkan.
 - **Kredit foto:** selalu ada di footer selama foto yang dipakai mensyaratkannya.
+- **Popup sambutan:** muncul sekali tiap web dibuka, hanya bila teksnya diisi di admin. Potret ketua di kiri (di ponsel: di atas), teks dan satu tombol senja di kanan. Potret berdiri di depan langit senja dan siluet Slamet yang digambar datar (`PanggungFoto`), dipakai juga di bagian sambutan beranda.
 - **Gerak:** foto mengendap sekali (1,8 detik) saat web pertama dibuka; dimatikan bila pengunjung mengurangi gerak.
 
 ## Do's and Don'ts

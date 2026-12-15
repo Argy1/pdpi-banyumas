@@ -73,6 +73,8 @@ class PublicData
                 'greetingTitle' => $s->chairman_greeting_title,
                 'greeting' => $s->chairman_greeting,
                 'quote' => $s->chairman_quote,
+                // Kosong berarti popup sambutan tidak ditampilkan.
+                'popupText' => $s->popup_enabled && filled($s->popup_text) ? $s->popup_text : null,
             ],
             'history' => $s->history,
             'vision' => $s->vision,

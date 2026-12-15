@@ -112,6 +112,7 @@ Bagian yang datanya belum diisi tidak ditampilkan.
 | Foto beranda, kredit foto, dan judulnya | Pengaturan Cabang, tab Beranda; bila kosong dipakai foto bawaan (lihat `frontend/src/assets/SUMBER-FOTO.md`) |
 | Tombol dan kotak cari Direktori Anggota | Pengaturan Cabang, tab Tautan; bawaannya direktoripdpi.com tersaring Cabang Banyumas |
 | Sambutan ketua, sejarah cabang, visi, misi, Mars | Pengaturan Cabang |
+| Popup sambutan saat web dibuka (nyala/mati dan teksnya) | Pengaturan Cabang, tab Ketua; tidak muncul bila teksnya kosong |
 | Acara utama di beranda | Event; acara terdekat tampil paling besar |
 | Pengurus dan tombol unduh SK | Pengurus (SK hanya bila diizinkan) |
 | Berkas AD/ART | Dokumen, kategori Tata Kelola, judul memuat "AD", "ART", atau "Anggaran Dasar" |

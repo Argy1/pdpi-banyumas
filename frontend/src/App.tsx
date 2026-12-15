@@ -1,5 +1,6 @@
 import { QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { PopupSambutan } from "@/components/pdpi/PopupSambutan";
 import { ScrollManager } from "@/components/pdpi/ScrollManager";
 import { createQueryClient } from "@/lib/query-client";
 import Index from "./pages/Index.tsx";
@@ -27,6 +28,8 @@ const App = () => (
   <QueryClientProvider client={queryClient}>
     <BrowserRouter>
       <ScrollManager />
+      {/* Di luar Routes supaya hanya muncul sekali tiap web dibuka, bukan tiap pindah menu. */}
+      <PopupSambutan />
       <Routes>
         <Route path="/" element={<Index />} />
         <Route path="/beranda" element={<Index />} />

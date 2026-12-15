@@ -86,6 +86,11 @@
     }
   }
 
+  /* Langit senja di belakang potret ketua; terlihat bila latar fotonya sudah dibuang. */
+  .langit-senja {
+    background: linear-gradient(180deg, hsl(var(--malam-terang)) 0%, hsl(var(--slamet)) 16%, color-mix(in srgb, hsl(var(--slamet)), hsl(var(--langit))) 34%, hsl(var(--senja-muda)) 48%, hsl(var(--senja)) 62%);
+  }
+
   /* Foto mengendap sekali saat web pertama dibuka. */
   .foto-endap { animation: endap 1.8s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
   @keyframes endap { from { transform: scale(1.09); } }

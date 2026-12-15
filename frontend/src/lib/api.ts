@@ -30,6 +30,8 @@ export type Settings = {
     greetingTitle: string | null;
     greeting: string | null;
     quote: string | null;
+    /** Isi popup sambutan; null berarti popup tidak ditampilkan. */
+    popupText: string | null;
   };
   history: string | null;
   vision: string | null;
