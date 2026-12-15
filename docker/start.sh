@@ -18,4 +18,8 @@ php artisan optimize
 
 chown -R www-data:www-data storage bootstrap/cache
 
+# Di Railway lebih dari satu modul MPM Apache bisa ikut aktif; PHP hanya jalan dengan prefork.
+rm -f /etc/apache2/mods-enabled/mpm_*.load /etc/apache2/mods-enabled/mpm_*.conf
+a2enmod -q mpm_prefork
+
 exec apache2-foreground
