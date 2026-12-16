@@ -50,7 +50,7 @@ export function PopupSambutan() {
   return (
     <Dialog open onOpenChange={(terbuka) => !terbuka && tutup()}>
       <DialogPortal>
-        <DialogOverlay className="bg-malam/72 motion-reduce:animate-none" />
+        <DialogOverlay className="bg-malam/58 motion-reduce:animate-none" />
         <DialogPrimitive.Content
           ref={kotak}
           tabIndex={-1}
@@ -61,40 +61,56 @@ export function PopupSambutan() {
           }}
           onCloseAutoFocus={(event) => event.preventDefault()}
           className={cn(
-            "fixed inset-0 z-50 m-auto flex h-fit max-h-[calc(100dvh-1.5rem)] w-[calc(100%-1.5rem)] flex-col overflow-hidden rounded-3xl bg-dasar text-malam shadow-2xl focus-visible:outline-none",
+            "fixed inset-0 z-50 m-auto flex h-fit max-h-[calc(100dvh-1.5rem)] w-[calc(100%-2rem)] flex-col overflow-hidden rounded-3xl bg-dasar text-malam shadow-2xl focus-visible:outline-none",
             "duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-bottom-4 motion-reduce:animate-none",
-            foto ? "max-w-[26rem] md:max-w-[57.5rem]" : "max-w-[32rem]",
+            foto ? "max-w-[20.5rem] md:max-w-[46rem]" : "max-w-[26rem]",
           )}
         >
-          {/* Hanya isinya yang digulir, supaya tombol tutup tetap di tempat di layar pendek. */}
-          <div className={cn("min-h-0 overflow-y-auto", foto && "md:grid md:grid-cols-[24rem_1fr]")}>
+          {/* Hanya isinya yang digulir, supaya tombol tutup tetap di tempat di layar pendek.
+              Di ponsel potret mengecil di samping judul supaya popup tidak menutupi beranda. */}
+          <div
+            className={cn(
+              "min-h-0 overflow-y-auto",
+              foto ? "grid grid-cols-[5.5rem_1fr] gap-x-3.5 gap-y-3 p-5 md:grid-cols-[17rem_1fr] md:gap-0 md:p-0" : "p-5 md:p-8",
+            )}
+          >
             {foto ? (
               <PanggungFoto
                 src={foto}
                 alt={chairman.name ? `Foto ${chairman.name}` : "Foto ketua cabang"}
-                // Di ponsel paling pendek pun dagu tidak boleh terpotong.
-                className="h-[clamp(16rem,40dvh,18.75rem)] md:h-auto md:min-h-[35rem]"
+                className="row-span-2 min-h-[8.5rem] rounded-2xl md:row-span-1 md:min-h-[26rem] md:rounded-none"
               />
             ) : null}
-            <div className="flex flex-col justify-center p-6 md:p-12">
-              <DialogTitle className="text-balance pr-8 font-judul text-2xl font-extrabold leading-tight tracking-tight md:pr-0 md:text-[2.15rem]">
+            <div className={foto ? "contents md:flex md:flex-col md:justify-center md:p-8" : "flex flex-col"}>
+              <DialogTitle
+                className={cn(
+                  "text-balance font-judul font-extrabold leading-tight tracking-tight",
+                  foto ? "col-start-2 row-start-1 self-end pr-9 text-[1.05rem] md:pr-6 md:text-[1.6rem]" : "pr-9 text-xl md:text-[1.6rem]",
+                )}
+              >
                 {chairman.greetingTitle || `Selamat datang di ${siteName}`}
               </DialogTitle>
-              <DialogDescription asChild className="mt-3 max-w-[46ch] space-y-3 text-[0.95rem] leading-relaxed text-malam md:mt-5 md:text-[1.06rem]">
+              <DialogDescription
+                asChild
+                className={cn(
+                  "max-w-[46ch] space-y-2 text-[0.9rem] leading-relaxed text-malam md:mt-4 md:text-[0.98rem]",
+                  foto ? "col-span-2 row-start-3" : "mt-2.5",
+                )}
+              >
                 <div>
                   {isi.map((text, index) => (
                     <p key={index}>{text}</p>
                   ))}
                 </div>
               </DialogDescription>
-              <div className="mt-4 border-t border-garis pt-4 md:mt-6 md:pt-5">
-                {chairman.name ? <p className="font-judul text-[1.05rem] font-extrabold leading-snug">{chairman.name}</p> : null}
-                <p className="mt-0.5 text-sm text-redup">Ketua {siteName}</p>
+              <div className={foto ? "col-start-2 row-start-2 self-start md:mt-5 md:border-t md:border-garis md:pt-4" : "mt-3.5 border-t border-garis pt-3 md:mt-5 md:pt-4"}>
+                {chairman.name ? <p className="font-judul text-[0.88rem] font-extrabold leading-snug md:text-[0.98rem]">{chairman.name}</p> : null}
+                <p className="mt-0.5 text-[0.8rem] leading-snug text-redup md:text-[0.85rem]">Ketua {siteName}</p>
               </div>
-              <div className="mt-5 flex flex-col items-center gap-3 md:mt-7 md:flex-row md:gap-6">
-                <DialogClose className="tombol tombol-senja w-full md:w-auto">{diBeranda ? "Masuk ke beranda" : "Lanjutkan"}</DialogClose>
+              <div className={cn("flex flex-col items-center gap-2.5 md:mt-5 md:flex-row md:gap-5", foto ? "col-span-2 row-start-4" : "mt-4")}>
+                <DialogClose className="tombol tombol-senja w-full whitespace-nowrap md:w-auto">{diBeranda ? "Masuk ke beranda" : "Lanjutkan"}</DialogClose>
                 {chairman.greeting ? (
-                  <Link to="/#tentang" onClick={tutup} className="tautan text-[0.95rem]">
+                  <Link to="/#tentang" onClick={tutup} className="tautan whitespace-nowrap text-[0.95rem]">
                     Baca sambutan lengkap <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 ) : null}
