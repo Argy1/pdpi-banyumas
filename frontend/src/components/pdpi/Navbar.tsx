@@ -16,7 +16,7 @@ export function Merek() {
   const settings = useSettings().data;
 
   return (
-    <Link to="/" className="flex min-w-0 items-center gap-3 rounded-xl">
+    <Link to="/" className="flex min-w-0 items-center gap-3 rounded-xl xl:shrink-0 xl:whitespace-nowrap">
       <img
         src={settings?.logoUrl ?? "/logo-pdpi.webp"}
         alt="Logo PDPI"
@@ -102,7 +102,7 @@ export function Navbar() {
 
   return (
     <header className={`di-gelap fixed inset-x-0 top-0 z-40 text-white transition-[background-color,box-shadow] duration-300 ${digulir ? "bg-malam shadow-lg" : ""}`}>
-      <div className={`wadah flex items-center justify-between gap-4 transition-[height] duration-300 ${digulir ? "h-[4.75rem]" : "h-[5.25rem] lg:h-[6.25rem]"}`}>
+      <div className={`wadah flex items-center justify-between gap-4 xl:!max-w-[88rem] transition-[height] duration-300 ${digulir ? "h-[4.75rem]" : "h-[5.25rem] lg:h-[6.25rem]"}`}>
         <Merek />
 
         <div className="hidden shrink-0 items-center gap-4 xl:flex 2xl:gap-6">
@@ -113,15 +113,10 @@ export function Navbar() {
               ))}
             </ul>
           </nav>
-          {/* Bergaris dan lebih kecil dari tombol senja: aksi utama pengunjung tetap Direktori Anggota.
-              Di layar 1280px hanya ikon gembok supaya menu tidak berdesakan; tulisannya muncul di layar lebih lebar. */}
-          <a
-            href={MASUK}
-            title={KETERANGAN_MASUK}
-            className="tombol tombol-terang !min-h-[2.75rem] !gap-1.5 !px-0 w-[2.75rem] shrink-0 2xl:w-auto 2xl:!px-4"
-          >
-            <LockKeyhole size={17} aria-hidden />
-            <span className="sr-only 2xl:not-sr-only">Masuk</span>
+          {/* Bergaris dan lebih kecil dari tombol senja: aksi utama pengunjung tetap Direktori Anggota. */}
+          <a href={MASUK} title={KETERANGAN_MASUK} className="tombol tombol-terang !min-h-[2.75rem] !gap-1.5 !px-4 whitespace-nowrap">
+            <LockKeyhole size={16} aria-hidden />
+            Masuk
           </a>
           {direktori ? (
             <a href={direktori} {...luar} className="tombol tombol-senja !min-h-[2.75rem] whitespace-nowrap !px-5">
