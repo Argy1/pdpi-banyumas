@@ -12,6 +12,7 @@
     { "source": "/sitemap.xml", "destination": "https://web-production-64f7b351.up.railway.app/sitemap.xml" },
 
     { "source": "/login", "destination": "https://web-production-64f7b351.up.railway.app/admin/login" },
+    { "source": "/admin", "destination": "https://web-production-64f7b351.up.railway.app/admin" },
     { "source": "/admin/:path*", "destination": "https://web-production-64f7b351.up.railway.app/admin/:path*" },
     { "source": "/livewire-:id/:path*", "destination": "https://web-production-64f7b351.up.railway.app/livewire-:id/:path*" },
     { "source": "/css/filament/:path*", "destination": "https://web-production-64f7b351.up.railway.app/css/filament/:path*" },
