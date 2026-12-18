@@ -42,7 +42,7 @@ php artisan serve             # http://localhost:8000
 
 ## Panel admin
 
-Buka `http://localhost:8000/admin`, lalu masuk dengan akun dari `php artisan admin:buat`. Alamat dan port harus sama dengan `APP_URL` di `.env`, supaya pratinjau foto tampil.
+Buka `http://localhost:8000/admin`, lalu masuk dengan akun dari `php artisan admin:buat`. Di web yang tayang, alamat masuknya `/login` di domain web publik (ada juga tombol "Masuk" di header). Alamat dan port harus sama dengan `APP_URL` di `.env`, supaya pratinjau foto tampil.
 
 Tidak ada pendaftaran atau reset password lewat web. Lupa password: jalankan lagi `php artisan admin:buat`.
 
@@ -134,7 +134,9 @@ Web berjalan di dua tempat, dan keduanya terbit otomatis saat `main` di-push:
 | Web publik | Vercel (`pdpi-banyumas`, Root Directory `frontend`) | `frontend/vercel.json` |
 | Backend, database, unggahan, panel admin | Railway (proyek `pdpi-banyumas`: layanan `web` dan `MySQL`) | `Dockerfile`, `docker/` |
 
-Vercel meneruskan `/api`, `/storage`, dan `/sitemap.xml` ke Railway, dan mengalihkan `/admin` ke sana. Bila alamat Railway berubah (misalnya memakai domain sendiri), ganti di `frontend/vercel.json`, serta variabel `APP_URL` di Railway. Alamat web publik diisi di variabel `WEB_URL`.
+Vercel meneruskan (proxy, bukan pengalihan) `/api`, `/storage`, `/sitemap.xml`, serta semua yang dipakai panel admin ke Railway: `/login`, `/admin`, `/livewire-*`, dan aset panel (`/css/filament`, `/js/filament`, `/fonts/filament`, `/css/pdpi-panel.css`, `/images`). Jadi admin masuk lewat satu domain: **`/login`** di domain web publik (tombol "Masuk" di header web). `/admin/login` dialihkan ke `/login`. Alamat Railway tidak pernah terlihat pengunjung.
+
+Agar panel mau bekerja di belakang proxy, Laravel harus menganggap domain web publik sebagai alamatnya sendiri (`App\Http\Middleware\UseCanonicalHost`): **variabel `WEB_URL` di Railway wajib berisi domain web publik** (sekarang `https://pdpi-banyumas.vercel.app`). Bila kosong, tautan, aset, dan unggahan panel memakai domain Railway sehingga login dari domain web publik gagal. Bila alamat Railway berubah (misalnya memakai domain sendiri), ganti di `frontend/vercel.json`, serta variabel `APP_URL` di Railway. Bila domain web publik berubah, ganti `WEB_URL`.
 
 - Unggahan admin disimpan di volume Railway yang dipasang di `/var/www/html/storage/app`. Jangan dilepas: isinya tidak ada di tempat lain.
 - Migrasi database dijalankan otomatis tiap layanan menyala (`docker/start.sh`).

@@ -24,7 +24,7 @@ afterEach(() => {
 const hrefs = () => screen.queryAllByRole("link").map((link) => link.getAttribute("href"));
 
 describe("pengaturan dari panel admin", () => {
-  it("menyembunyikan keanggotaan, media sosial, dan login bila tidak ada", async () => {
+  it("menyembunyikan keanggotaan dan media sosial bila tidak ada", async () => {
     mockApi();
     renderWithApp(
       <>
@@ -36,7 +36,24 @@ describe("pengaturan dari panel admin", () => {
     expect((await screen.findAllByText("Cabang Uji")).length).toBeGreaterThan(0);
     expect(screen.queryByText("Keanggotaan")).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Instagram" })).not.toBeInTheDocument();
-    expect(hrefs()).not.toContain("/login");
+  });
+
+  it("tombol Masuk di header menuju halaman login admin dengan tautan biasa", async () => {
+    mockApi();
+    renderWithApp(<Navbar />);
+
+    await screen.findAllByText("Cabang Uji");
+    const masuk = screen.getAllByRole("link", { name: /Masuk/ });
+
+    // Satu untuk layar lebar dan satu untuk tablet; keduanya keluar dari aplikasi React (bukan rute di dalamnya).
+    expect(masuk.length).toBeGreaterThanOrEqual(2);
+    for (const link of masuk) {
+      expect(link).toHaveAttribute("href", "/login");
+      expect(link).not.toHaveAttribute("target");
+    }
+
+    fireEvent.click(screen.getByRole("button", { name: "Buka menu" }));
+    expect(await screen.findByRole("link", { name: "Masuk admin" })).toHaveAttribute("href", "/login");
   });
 
   it("menampilkan tautan dan kontak yang sudah diisi", async () => {

@@ -13,7 +13,8 @@ export default defineConfig({
     hmr: {
       overlay: false,
     },
-    proxy: { "/api": backend, "/storage": backend },
+    // "/login" dan "/admin" milik panel admin; di hosting keduanya diteruskan ke Laravel (vercel.json).
+    proxy: { "/api": backend, "/storage": backend, "/login": backend, "/admin": backend },
   },
   // Folder khusus supaya hasil build tidak bercampur dengan file di "public".
   build: {

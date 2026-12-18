@@ -1,11 +1,15 @@
 import { useEffect, useState } from "react";
 import * as Lembar from "@radix-ui/react-dialog";
-import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, LockKeyhole, Menu, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { useSettings, useSiteName } from "@/hooks/use-api";
 import { bagianAktif, menu, type MenuItem } from "@/lib/menu";
 
 const luar = { target: "_blank", rel: "noopener noreferrer" };
+
+/** Panel admin ada di luar aplikasi React (Laravel), jadi ditautkan dengan <a> biasa, bukan <Link>. */
+const MASUK = "/login";
+const KETERANGAN_MASUK = "Masuk ke panel admin";
 
 export function Merek() {
   const name = useSiteName();
@@ -101,86 +105,113 @@ export function Navbar() {
       <div className={`wadah flex items-center justify-between gap-4 transition-[height] duration-300 ${digulir ? "h-[4.75rem]" : "h-[5.25rem] lg:h-[6.25rem]"}`}>
         <Merek />
 
-        <div className="hidden items-center gap-6 xl:flex">
+        <div className="hidden shrink-0 items-center gap-4 xl:flex 2xl:gap-6">
           <nav aria-label="Menu utama">
-            <ul className="flex items-center gap-5">
+            <ul className="flex items-center gap-4 2xl:gap-5">
               {menu.map((item) => (
                 <Butir key={item.to} item={item} keanggotaan={keanggotaan} />
               ))}
             </ul>
           </nav>
+          {/* Bergaris dan lebih kecil dari tombol senja: aksi utama pengunjung tetap Direktori Anggota.
+              Di layar 1280px hanya ikon gembok supaya menu tidak berdesakan; tulisannya muncul di layar lebih lebar. */}
+          <a
+            href={MASUK}
+            title={KETERANGAN_MASUK}
+            className="tombol tombol-terang !min-h-[2.75rem] !gap-1.5 !px-0 w-[2.75rem] shrink-0 2xl:w-auto 2xl:!px-4"
+          >
+            <LockKeyhole size={17} aria-hidden />
+            <span className="sr-only 2xl:not-sr-only">Masuk</span>
+          </a>
           {direktori ? (
-            <a href={direktori} {...luar} className="tombol tombol-senja !min-h-[2.75rem] !px-5">
+            <a href={direktori} {...luar} className="tombol tombol-senja !min-h-[2.75rem] whitespace-nowrap !px-5">
               Direktori Anggota
               <ArrowUpRight size={17} aria-hidden />
             </a>
           ) : null}
         </div>
 
-        <Lembar.Root open={terbuka} onOpenChange={setTerbuka}>
-          <Lembar.Trigger aria-label="Buka menu" className="grid h-12 w-12 shrink-0 place-items-center rounded-full border-2 border-white/52 hover:border-white xl:hidden">
-            <Menu size={22} aria-hidden />
-          </Lembar.Trigger>
-          <Lembar.Portal>
-            <Lembar.Overlay className="fixed inset-0 z-50 bg-malam/58 xl:hidden" />
-            <Lembar.Content
-              aria-describedby={undefined}
-              className="di-gelap fixed inset-y-0 right-0 z-50 w-[min(22rem,100vw)] overflow-y-auto bg-malam px-5 pb-8 pt-4 text-white xl:hidden"
-            >
-              <div className="flex items-center justify-between">
-                <Lembar.Title className="font-judul text-lg font-extrabold">Menu</Lembar.Title>
-                <Lembar.Close aria-label="Tutup menu" className="grid h-11 w-11 place-items-center rounded-full hover:bg-white/12">
-                  <X size={22} aria-hidden />
-                </Lembar.Close>
-              </div>
-              <nav aria-label="Semua halaman" className="mt-3">
-                <ul>
-                  {menu.map((item) => (
-                    <li key={item.to} className="border-b border-white/14 py-1">
-                      <Link
-                        to={item.to}
-                        onClick={() => setTerbuka(false)}
-                        aria-current={pathname === item.to ? "page" : undefined}
-                        className={`block py-2 font-judul text-xl font-extrabold ${bagianAktif(item, pathname) ? "text-senja-muda" : ""}`}
-                      >
-                        {item.label}
-                      </Link>
-                      {item.children ? (
-                        <ul className="mb-2 grid grid-cols-2 gap-x-3">
-                          {item.children.map((child) => (
-                            <li key={child.to}>
-                              <Link
-                                to={child.to}
-                                onClick={() => setTerbuka(false)}
-                                aria-current={dibuka(pathname, child.to) ? "page" : undefined}
-                                className={`block py-1.5 text-[0.95rem] ${dibuka(pathname, child.to) ? "font-bold text-senja-muda" : "text-langit"}`}
-                              >
-                                {child.label}
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      ) : null}
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-              <div className="mt-6 grid gap-3">
-                {direktori ? (
-                  <a href={direktori} {...luar} className="tombol tombol-senja">
-                    Direktori Anggota
-                    <ArrowUpRight size={17} aria-hidden />
+        <div className="flex items-center gap-2.5 xl:hidden">
+          <a
+            href={MASUK}
+            aria-label={KETERANGAN_MASUK}
+            title={KETERANGAN_MASUK}
+            className="hidden h-12 w-12 shrink-0 place-items-center rounded-full border-2 border-white/52 hover:border-white sm:grid"
+          >
+            <LockKeyhole size={20} aria-hidden />
+          </a>
+          <Lembar.Root open={terbuka} onOpenChange={setTerbuka}>
+            <Lembar.Trigger aria-label="Buka menu" className="grid h-12 w-12 shrink-0 place-items-center rounded-full border-2 border-white/52 hover:border-white xl:hidden">
+              <Menu size={22} aria-hidden />
+            </Lembar.Trigger>
+            <Lembar.Portal>
+              <Lembar.Overlay className="fixed inset-0 z-50 bg-malam/58 xl:hidden" />
+              <Lembar.Content
+                aria-describedby={undefined}
+                className="di-gelap fixed inset-y-0 right-0 z-50 w-[min(22rem,100vw)] overflow-y-auto bg-malam px-5 pb-8 pt-4 text-white xl:hidden"
+              >
+                <div className="flex items-center justify-between">
+                  <Lembar.Title className="font-judul text-lg font-extrabold">Menu</Lembar.Title>
+                  <Lembar.Close aria-label="Tutup menu" className="grid h-11 w-11 place-items-center rounded-full hover:bg-white/12">
+                    <X size={22} aria-hidden />
+                  </Lembar.Close>
+                </div>
+                <nav aria-label="Semua halaman" className="mt-3">
+                  <ul>
+                    {menu.map((item) => (
+                      <li key={item.to} className="border-b border-white/14 py-1">
+                        <Link
+                          to={item.to}
+                          onClick={() => setTerbuka(false)}
+                          aria-current={pathname === item.to ? "page" : undefined}
+                          className={`block py-2 font-judul text-xl font-extrabold ${bagianAktif(item, pathname) ? "text-senja-muda" : ""}`}
+                        >
+                          {item.label}
+                        </Link>
+                        {item.children ? (
+                          <ul className="mb-2 grid grid-cols-2 gap-x-3">
+                            {item.children.map((child) => (
+                              <li key={child.to}>
+                                <Link
+                                  to={child.to}
+                                  onClick={() => setTerbuka(false)}
+                                  aria-current={dibuka(pathname, child.to) ? "page" : undefined}
+                                  className={`block py-1.5 text-[0.95rem] ${dibuka(pathname, child.to) ? "font-bold text-senja-muda" : "text-langit"}`}
+                                >
+                                  {child.label}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        ) : null}
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+                <div className="mt-6 grid gap-3">
+                  {direktori ? (
+                    <a href={direktori} {...luar} className="tombol tombol-senja">
+                      Direktori Anggota
+                      <ArrowUpRight size={17} aria-hidden />
+                    </a>
+                  ) : null}
+                  {keanggotaan ? (
+                    <a href={keanggotaan} {...luar} className="tombol tombol-terang">
+                      Keanggotaan
+                    </a>
+                  ) : null}
+                </div>
+                <div className="mt-6 border-t border-white/14 pt-5">
+                  <a href={MASUK} className="tombol tombol-terang w-full">
+                    <LockKeyhole size={17} aria-hidden />
+                    Masuk admin
                   </a>
-                ) : null}
-                {keanggotaan ? (
-                  <a href={keanggotaan} {...luar} className="tombol tombol-terang">
-                    Keanggotaan
-                  </a>
-                ) : null}
-              </div>
-            </Lembar.Content>
-          </Lembar.Portal>
-        </Lembar.Root>
+                  <p className="mt-2.5 text-center text-[0.8rem] text-langit">Khusus pengurus yang mengelola isi web.</p>
+                </div>
+              </Lembar.Content>
+            </Lembar.Portal>
+          </Lembar.Root>
+        </div>
       </div>
     </header>
   );

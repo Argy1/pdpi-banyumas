@@ -31,7 +31,8 @@ class AdminPanelProvider extends PanelProvider
             ->brandName('PDPI Banyumas')
             ->brandLogo(fn () => view('filament.brand'))
             ->brandLogoHeight('2.75rem')
-            ->favicon(asset('favicon.ico'))
+            // Closure: alamatnya baru dibuat saat halaman ditampilkan, sesudah domain web publik dikenali.
+            ->favicon(fn (): string => asset('favicon.ico'))
             // Warna mengikuti web publik; lihat App\Support\BrandColors.
             ->colors([
                 'primary' => BrandColors::primary(),

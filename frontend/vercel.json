@@ -4,14 +4,22 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "redirects": [
-    { "source": "/admin", "destination": "https://web-production-64f7b351.up.railway.app/admin", "permanent": false },
-    { "source": "/admin/:path*", "destination": "https://web-production-64f7b351.up.railway.app/admin/:path*", "permanent": false },
-    { "source": "/login", "destination": "https://web-production-64f7b351.up.railway.app/admin", "permanent": false }
+    { "source": "/admin/login", "destination": "/login", "permanent": false }
   ],
   "rewrites": [
     { "source": "/api/:path*", "destination": "https://web-production-64f7b351.up.railway.app/api/:path*" },
     { "source": "/storage/:path*", "destination": "https://web-production-64f7b351.up.railway.app/storage/:path*" },
     { "source": "/sitemap.xml", "destination": "https://web-production-64f7b351.up.railway.app/sitemap.xml" },
+
+    { "source": "/login", "destination": "https://web-production-64f7b351.up.railway.app/admin/login" },
+    { "source": "/admin/:path*", "destination": "https://web-production-64f7b351.up.railway.app/admin/:path*" },
+    { "source": "/livewire-:id/:path*", "destination": "https://web-production-64f7b351.up.railway.app/livewire-:id/:path*" },
+    { "source": "/css/filament/:path*", "destination": "https://web-production-64f7b351.up.railway.app/css/filament/:path*" },
+    { "source": "/js/filament/:path*", "destination": "https://web-production-64f7b351.up.railway.app/js/filament/:path*" },
+    { "source": "/fonts/filament/:path*", "destination": "https://web-production-64f7b351.up.railway.app/fonts/filament/:path*" },
+    { "source": "/css/pdpi-panel.css", "destination": "https://web-production-64f7b351.up.railway.app/css/pdpi-panel.css" },
+    { "source": "/images/:path*", "destination": "https://web-production-64f7b351.up.railway.app/images/:path*" },
+
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [
@@ -21,7 +29,12 @@
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    },
+    {
+      "source": "/((?!login|admin|livewire-|css/|js/|fonts/|images/).*)",
+      "headers": [
         {
           "key": "Content-Security-Policy",
           "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
