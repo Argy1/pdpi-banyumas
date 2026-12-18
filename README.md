@@ -49,7 +49,7 @@ Tidak ada pendaftaran atau reset password lewat web. Lupa password: jalankan lag
 | Kelompok | Menu |
 |---|---|
 | Utama | Dasbor, Pesan Masuk, Pengaturan Cabang |
-| Konten | Berita, Event, Dokumen, Galeri |
+| Konten | Berita, Event, Dokumen, Galeri (album) |
 | Organisasi | Pengurus, Anggota Muda, Program, Peta Jalan, Sejarah |
 | Beranda | Mitra, FAQ, Statistik |
 
@@ -112,7 +112,9 @@ Bagian yang datanya belum diisi tidak ditampilkan.
 | Foto beranda, kredit foto, dan judulnya | Pengaturan Cabang, tab Beranda; bila kosong dipakai foto bawaan (lihat `frontend/src/assets/SUMBER-FOTO.md`) |
 | Tombol dan kotak cari Direktori Anggota | Pengaturan Cabang, tab Tautan; bawaannya direktoripdpi.com tersaring Cabang Banyumas |
 | Sambutan ketua, sejarah cabang, visi, misi, Mars | Pengaturan Cabang |
-| Popup sambutan saat web dibuka (nyala/mati dan teksnya) | Pengaturan Cabang, tab Ketua; tidak muncul bila teksnya kosong |
+| Popup sambutan saat web dibuka (nyala/mati dan teksnya; teks di kiri, potret ketua di kanan) | Pengaturan Cabang, tab Ketua; tidak muncul bila teksnya kosong |
+| Galeri | Galeri: satu entri adalah satu album. Pilih banyak foto sekaligus (paling banyak 40, paling besar 10 MB per foto), seret untuk mengatur urutan; foto pertama menjadi sampul. Di web, album berisi lebih dari satu foto ditandai "N foto" dan dibuka dengan tombol sebelumnya/berikutnya |
+| Audio, partitur, dan lirik Mars | Audio dan partitur lewat Pengaturan Cabang, tab Mars. Bila audio kosong dipakai rekaman bawaan `frontend/public/assets/mars-pdpi.mp3` (bersumber dari video YouTube "MARS PDPI (Aransemen by Tenno Ukaga & Erwin Hadinata)" unggahan Aris Darsono; kredit aransemen tampil di halaman Mars) |
 | Acara utama di beranda | Event; acara terdekat tampil paling besar |
 | Pengurus dan tombol unduh SK | Pengurus (SK hanya bila diizinkan) |
 | Berkas AD/ART | Dokumen, kategori Tata Kelola, judul memuat "AD", "ART", atau "Anggaran Dasar" |

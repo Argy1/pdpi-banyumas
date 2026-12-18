@@ -41,6 +41,21 @@ class Uploads
             ->helperText('JPG, PNG, atau WebP, paling besar 10 MB. Foto besar otomatis diperkecil.');
     }
 
+    /**
+     * Beberapa foto sekaligus (album). Aturan tiap foto sama dengan image(); urutan di
+     * formulir adalah urutan tampil di web dan dapat diseret.
+     */
+    public static function images(string $name, string $directory, int $maxSide = 1600, int $maxFiles = 40): FileUpload
+    {
+        return self::image($name, $directory, $maxSide)
+            ->multiple()
+            ->reorderable()
+            ->appendFiles()
+            ->maxFiles($maxFiles)
+            ->panelLayout('grid')
+            ->helperText("Pilih banyak foto sekaligus (paling banyak {$maxFiles}). JPG, PNG, atau WebP, paling besar 10 MB per foto; foto besar otomatis diperkecil. Seret untuk mengatur urutan; foto pertama menjadi sampul.");
+    }
+
     /** Dokumen disimpan privat; web publik hanya boleh mengambilnya lewat aplikasi. */
     public static function privateDocument(string $name, string $directory): FileUpload
     {

@@ -245,22 +245,66 @@ class ContentCrudTest extends TestCase
     {
         Livewire::test(ManageGalleries::class)
             ->callAction(CreateAction::class, data: [
-                'title' => 'Skrip', 'image_path' => UploadedFile::fake()->create('x.svg', 2, 'image/svg+xml'),
+                'title' => 'Skrip', 'photos' => [UploadedFile::fake()->create('x.svg', 2, 'image/svg+xml')],
             ])
-            ->assertHasActionErrors(['image_path']);
+            ->assertHasActionErrors(['photos']);
 
         Livewire::test(ManageGalleries::class)
-            ->callAction(CreateAction::class, data: ['title' => 'Foto', 'image_path' => UploadedFile::fake()->image('foto.jpg')])
+            ->callAction(CreateAction::class, data: ['title' => 'Foto', 'photos' => [UploadedFile::fake()->image('foto.jpg')]])
             ->assertHasNoActionErrors();
 
         $gallery = Gallery::query()->sole();
-        $oldPath = $gallery->image_path;
+        $oldPath = $gallery->photoPaths()[0];
         Storage::disk('public')->assertExists($oldPath);
 
-        $gallery->update(['image_path' => 'gallery/baru.jpg']);
+        $gallery->update(['photos' => ['gallery/baru.jpg']]);
         Storage::disk('public')->assertMissing($oldPath);
 
         Livewire::test(ManageGalleries::class)->callAction(TestAction::make('delete')->table($gallery));
+        $this->assertDatabaseCount('galleries', 0);
+    }
+
+    public function test_album_galeri_menerima_banyak_foto_dan_menghapus_yang_dibuang(): void
+    {
+        Livewire::test(ManageGalleries::class)
+            ->callAction(CreateAction::class, data: [
+                'title' => 'Seminar',
+                'photos' => [
+                    UploadedFile::fake()->image('satu.jpg'),
+                    UploadedFile::fake()->image('dua.png'),
+                    UploadedFile::fake()->image('tiga.webp'),
+                ],
+            ])
+            ->assertHasNoActionErrors();
+
+        $gallery = Gallery::query()->sole();
+        $paths = $gallery->photoPaths();
+        $this->assertCount(3, $paths);
+        foreach ($paths as $path) {
+            Storage::disk('public')->assertExists($path);
+        }
+
+        // Membuang satu foto menghapus filenya; dua lainnya tetap ada dan urutannya terjaga.
+        $gallery->update(['photos' => [$paths[2], $paths[0]]]);
+        Storage::disk('public')->assertMissing($paths[1]);
+        Storage::disk('public')->assertExists($paths[0]);
+        Storage::disk('public')->assertExists($paths[2]);
+        $this->assertSame([$paths[2], $paths[0]], $gallery->fresh()->photoPaths());
+
+        // Menghapus album menghapus semua fotonya.
+        Livewire::test(ManageGalleries::class)->callAction(TestAction::make('delete')->table($gallery));
+        Storage::disk('public')->assertMissing($paths[0]);
+        Storage::disk('public')->assertMissing($paths[2]);
+    }
+
+    public function test_album_galeri_menolak_lebih_dari_batas_foto(): void
+    {
+        $photos = array_map(fn (int $i) => UploadedFile::fake()->image("f{$i}.jpg"), range(1, 41));
+
+        Livewire::test(ManageGalleries::class)
+            ->callAction(CreateAction::class, data: ['title' => 'Terlalu banyak', 'photos' => $photos])
+            ->assertHasActionErrors(['photos']);
+
         $this->assertDatabaseCount('galleries', 0);
     }
 

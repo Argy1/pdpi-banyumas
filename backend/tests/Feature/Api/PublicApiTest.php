@@ -188,12 +188,27 @@ class PublicApiTest extends TestCase
     {
         Program::query()->create(['title' => 'P', 'pillar' => 'Ilmiah', 'status' => 'berjalan']);
         YoungMember::query()->create(['name' => 'dr. Belum Setuju']);
-        Gallery::query()->create(['title' => 'F', 'image_path' => 'gallery/f.jpg']);
+        Gallery::query()->create(['title' => 'F', 'photos' => ['gallery/f.jpg']]);
 
         $this->getJson('/api/v1/programs')->assertJsonCount(0, 'programs');
         $this->getJson('/api/v1/young-members')->assertJsonCount(0);
         $this->getJson('/api/v1/galleries')->assertJsonCount(0);
         $this->getJson('/api/v1/home')->assertJsonCount(0, 'galleries');
+    }
+
+    public function test_album_galeri_memuat_semua_foto_dengan_sampul_foto_pertama(): void
+    {
+        Gallery::query()->create(['title' => 'Seminar', 'photos' => ['gallery/a.jpg', 'gallery/b.jpg', 'gallery/c.jpg'], 'is_published' => true]);
+        Gallery::query()->create(['title' => 'Satu foto', 'photos' => ['gallery/z.jpg'], 'is_published' => true, 'sort_order' => 5]);
+        Gallery::query()->create(['title' => 'Kosong', 'photos' => [], 'is_published' => true, 'sort_order' => 9]);
+
+        $this->getJson('/api/v1/galleries')
+            ->assertJsonCount(2)
+            ->assertJsonPath('0.title', 'Seminar')
+            ->assertJsonPath('0.imageUrl', '/storage/gallery/a.jpg')
+            ->assertJsonPath('0.photos', ['/storage/gallery/a.jpg', '/storage/gallery/b.jpg', '/storage/gallery/c.jpg'])
+            ->assertJsonPath('1.photos', ['/storage/gallery/z.jpg']);
+        $this->getJson('/api/v1/home')->assertJsonCount(2, 'galleries');
     }
 
     public function test_statistik_per_halaman_dan_alamat_lain(): void

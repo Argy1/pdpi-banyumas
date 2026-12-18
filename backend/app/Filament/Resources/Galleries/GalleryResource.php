@@ -28,7 +28,7 @@ class GalleryResource extends ContentResource
 
     protected static ?int $navigationSort = 4;
 
-    protected static ?string $modelLabel = 'foto';
+    protected static ?string $modelLabel = 'album';
 
     protected static ?string $pluralModelLabel = 'Galeri';
 
@@ -40,7 +40,7 @@ class GalleryResource extends ContentResource
             TextInput::make('title')->label('Judul')->required()->maxLength(200)->columnSpanFull(),
             TextInput::make('category')->label('Kategori')->maxLength(100),
             DatePicker::make('taken_on')->label('Tanggal foto'),
-            Uploads::image('image_path', 'gallery', 1920)->label('Foto')->required()->columnSpanFull(),
+            Uploads::images('photos', 'gallery', 1920)->label('Foto')->required()->columnSpanFull(),
             Toggle::make('is_published')->label('Tampilkan di web'),
         ]);
     }
@@ -49,8 +49,9 @@ class GalleryResource extends ContentResource
     {
         $table
             ->columns([
-                ImageColumn::make('image_path')->label('Foto')->disk('public'),
+                ImageColumn::make('photos')->label('Foto')->disk('public')->stacked()->limit(3)->limitedRemainingText(),
                 TextColumn::make('title')->label('Judul')->searchable()->wrap(),
+                TextColumn::make('photo_count')->label('Jumlah')->state(fn (Gallery $record): string => count($record->photoPaths()).' foto'),
                 TextColumn::make('category')->label('Kategori')->placeholder('-'),
                 TextColumn::make('taken_on')->label('Tanggal')->date('d M Y')->placeholder('-'),
                 IconColumn::make('is_published')->label('Tampil')->boolean(),

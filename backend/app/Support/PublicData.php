@@ -201,11 +201,15 @@ class PublicData
     /** @return array<string, mixed> */
     public static function gallery(Gallery $gallery): array
     {
+        $photos = array_map(fn (string $path): ?string => self::fileUrl($path), $gallery->photoPaths());
+
         return [
             'id' => $gallery->id,
             'title' => $gallery->title,
             'category' => $gallery->category,
-            'imageUrl' => self::fileUrl($gallery->image_path),
+            // Sampul album = foto pertama; `photos` memuat semua foto sesuai urutan.
+            'imageUrl' => $photos[0] ?? null,
+            'photos' => $photos,
             'takenOn' => $gallery->taken_on?->toDateString(),
         ];
     }

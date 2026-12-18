@@ -1,3 +1,4 @@
+import { JumlahFoto } from "@/components/pdpi/AlbumFoto";
 import { JudulBagian } from "@/components/pdpi/JudulBagian";
 import { useHome } from "@/hooks/use-api";
 
@@ -18,7 +19,10 @@ export function GallerySection() {
           {tampil.map((photo, index) => (
             <li key={photo.id} className={index === 0 && besar ? "col-span-2 row-span-2" : ""}>
               <figure className="flex h-full flex-col overflow-hidden rounded-2xl bg-white">
-                <img src={photo.imageUrl} alt={photo.title} loading="lazy" className="aspect-[4/3] w-full flex-1 object-cover" />
+                <div className="relative aspect-[4/3] w-full flex-1">
+                  <img src={photo.imageUrl} alt={photo.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                  <JumlahFoto album={photo} className="absolute bottom-2 right-2" />
+                </div>
                 <figcaption className="px-4 py-3 text-sm font-bold leading-snug">{photo.title}</figcaption>
               </figure>
             </li>

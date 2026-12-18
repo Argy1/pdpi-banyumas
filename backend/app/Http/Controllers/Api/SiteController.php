@@ -39,8 +39,7 @@ class SiteController extends Controller
                 ->map(fn (News $news) => PublicData::news($news)),
             'documents' => Document::query()->published()->latest('document_date')->latest('id')->limit(3)->get()
                 ->map(fn (Document $document) => PublicData::document($document)),
-            'galleries' => Gallery::query()->published()->orderBy('sort_order')->latest('id')->limit(6)->get()
-                ->map(fn (Gallery $gallery) => PublicData::gallery($gallery)),
+            'galleries' => $this->albums(6),
             'partners' => $this->partnerList(),
         ]);
     }
@@ -100,13 +99,22 @@ class SiteController extends Controller
 
     public function galleries(): JsonResponse
     {
-        return response()->json(Gallery::query()->published()->orderBy('sort_order')->latest('id')->get()
-            ->map(fn (Gallery $gallery) => PublicData::gallery($gallery)));
+        return response()->json($this->albums());
     }
 
     public function stats(string $placement): JsonResponse
     {
         return response()->json(PublicData::stats($placement));
+    }
+
+    /** Album yang boleh tampil dan punya foto, terbaru atau terurut lebih dulu. */
+    private function albums(?int $limit = null): mixed
+    {
+        return Gallery::query()->published()->whereNotNull('photos')->orderBy('sort_order')->latest('id')
+            ->when($limit, fn ($query) => $query->limit($limit))->get()
+            ->filter(fn (Gallery $gallery): bool => $gallery->photoPaths() !== [])
+            ->map(fn (Gallery $gallery) => PublicData::gallery($gallery))
+            ->values();
     }
 
     private function partnerList(): mixed

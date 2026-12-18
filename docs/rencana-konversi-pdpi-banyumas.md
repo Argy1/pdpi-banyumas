@@ -126,7 +126,7 @@ pdpi banyumas/
 | `events` | Judul, jadwal, tempat, format, kategori, kuota, SKP, poster, tautan daftar |
 | `news` | Judul, isi, sampul, penulis, kategori, draf atau terbit |
 | `documents` | Judul, kategori, file, versi, tanggal |
-| `galleries` | Foto, judul, kategori |
+| `galleries` | Album: judul, kategori, tanggal, daftar foto (kolom JSON `photos`, foto pertama jadi sampul) |
 | `partners`, `faqs`, `stats` | Mitra, tanya jawab, angka statistik |
 | `contact_messages` | Pesan masuk dan status tindak lanjut |
 

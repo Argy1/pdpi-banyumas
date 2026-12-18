@@ -163,13 +163,24 @@ describe("unduhan hanya bila filenya ada", () => {
     expect(screen.queryByRole("link", { name: "Unduh SK" })).not.toBeInTheDocument();
   });
 
-  it("Mars: tanpa audio tidak ada pemutar", async () => {
+  it("Mars: tanpa unggahan admin memakai rekaman bawaan web", async () => {
     mockApi();
     const { container } = renderWithApp(<MarsPage />);
 
     expect(await screen.findByRole("link", { name: /Lirik Teks/ })).toBeInTheDocument();
-    expect(container.querySelector("audio")).toBeNull();
+    expect(container.querySelector("audio")).toHaveAttribute("src", "/assets/mars-pdpi.mp3");
+    expect(screen.getByRole("link", { name: /Audio/ })).toHaveAttribute("href", "/assets/mars-pdpi.mp3");
+    expect(screen.getByText(/Aransemen: Tenno Ukaga/)).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /Partitur/ })).not.toBeInTheDocument();
+  });
+
+  it("Mars: rekaman unggahan admin menggantikan yang bawaan", async () => {
+    mockApi({ "/settings": { ...settings, mars: { audioUrl: "/storage/mars/baru.mp3", scoreUrl: "/storage/mars/partitur.pdf" } } });
+    const { container } = renderWithApp(<MarsPage />);
+
+    expect(await screen.findByRole("link", { name: /Partitur/ })).toHaveAttribute("href", "/storage/mars/partitur.pdf");
+    expect(container.querySelector("audio")).toHaveAttribute("src", "/storage/mars/baru.mp3");
+    expect(screen.queryByText(/Aransemen: Tenno Ukaga/)).not.toBeInTheDocument();
   });
 });
 

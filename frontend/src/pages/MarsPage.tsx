@@ -106,11 +106,16 @@ function AudioPlayer({ src }: { src: string }) {
   );
 }
 
+/** Rekaman bawaan web; dipakai selama admin belum mengunggah rekaman sendiri. */
+const MARS_BAWAAN = "/assets/mars-pdpi.mp3";
+
 export default function MarsPage() {
   const mars = useSettings().data?.mars;
+  const audioUrl = mars?.audioUrl ?? MARS_BAWAAN;
+  const bawaan = !mars?.audioUrl;
 
   const materials: Array<{ title: string; desc: string; icon: LucideIcon; href: string }> = [
-    ...(mars?.audioUrl ? [{ title: "Audio", desc: "Rekaman Mars PDPI", icon: Music2, href: mars.audioUrl }] : []),
+    { title: "Audio", desc: "Rekaman Mars PDPI", icon: Music2, href: audioUrl },
     ...(mars?.scoreUrl ? [{ title: "Partitur PDF", desc: "Not lagu lengkap", icon: Music2, href: mars.scoreUrl }] : []),
     { title: "Lirik Teks", desc: "Berkas lirik", icon: FileText, href: "/assets/lirik-mars-pdpi.txt" },
   ];
@@ -142,7 +147,8 @@ export default function MarsPage() {
       </SectionShell>
 
       <SectionShell>
-        {mars?.audioUrl ? <AudioPlayer src={mars.audioUrl} /> : null}
+        <AudioPlayer src={audioUrl} />
+        {bawaan ? <p className="mt-3 text-sm text-redup">Aransemen: Tenno Ukaga dan Erwin Hadinata.</p> : null}
 
         <h2 className="mt-9 text-[2rem] first:mt-0">Unduh materi</h2>
         <ul className="mt-3 border-t border-garis">

@@ -121,8 +121,9 @@ Tombol dan cap berbentuk pil. Isian 0,75rem, kartu 1rem, bidang besar 1,5rem. Ga
 - **Tombol:** senja (utama), malam (kedua di latar terang), bergaris, dan bergaris putih di atas foto.
 - **Menu:** garis senja di bawah butir aktif; Berita dan Profil punya menu turun lewat sentuhan penunjuk atau fokus papan tik.
 - **Pencarian anggota:** kotak putih berbentuk pil di bidang malam; membuka Direktori PDPI di tab baru. Hilang bila alamat direktori dikosongkan.
+- **Galeri:** satu entri adalah album; sampulnya foto pertama dan album berisi lebih dari satu foto diberi cap jumlah foto di pojok sampul. Penampil album memakai tombol sebelumnya/berikutnya, panah papan tik, dan deretan gambar kecil.
 - **Kredit foto:** selalu ada di footer selama foto yang dipakai mensyaratkannya.
-- **Popup sambutan:** muncul sekali tiap web dibuka, hanya bila teksnya diisi di admin. Potret ketua di kiri (di ponsel: di atas), teks dan satu tombol senja di kanan. Potret berdiri di depan langit senja dan siluet Slamet yang digambar datar (`PanggungFoto`), dipakai juga di bagian sambutan beranda.
+- **Popup sambutan:** muncul sekali tiap web dibuka, hanya bila teksnya diisi di admin. Teks dan satu tombol senja di kiri, potret ketua di kanan (di ponsel: potret kecil di kanan judul, tombol tutup di strip kosong di atasnya). Potret berdiri di depan langit senja dan siluet Slamet yang digambar datar (`PanggungFoto`), dipakai juga di bagian sambutan beranda.
 - **Gerak:** foto mengendap sekali (1,8 detik) saat web pertama dibuka; dimatikan bila pengunjung mengurangi gerak.
 
 ## Do's and Don'ts

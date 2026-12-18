@@ -111,7 +111,10 @@ export type GalleryItem = {
   id: number;
   title: string;
   category: string | null;
+  /** Sampul album (foto pertama). */
   imageUrl: string;
+  /** Semua foto album sesuai urutan tampil, termasuk sampul. */
+  photos: string[];
   takenOn: string | null;
 };
 

@@ -67,25 +67,26 @@ export function PopupSambutan() {
           )}
         >
           {/* Hanya isinya yang digulir, supaya tombol tutup tetap di tempat di layar pendek.
-              Di ponsel potret mengecil di samping judul supaya popup tidak menutupi beranda. */}
+              Teks di kiri, potret di kanan. Di ponsel potret mengecil di samping judul supaya popup
+              tidak menutupi beranda, dan ruang kosong di atasnya dipakai tombol tutup. */}
           <div
             className={cn(
               "min-h-0 overflow-y-auto",
-              foto ? "grid grid-cols-[5.5rem_1fr] gap-x-3.5 gap-y-3 p-5 md:grid-cols-[17rem_1fr] md:gap-0 md:p-0" : "p-5 md:p-8",
+              foto ? "grid grid-cols-[minmax(0,1fr)_5.5rem] gap-x-3.5 gap-y-3 p-5 pt-16 md:grid-cols-[minmax(0,1fr)_17rem] md:gap-0 md:p-0" : "p-5 md:p-8",
             )}
           >
             {foto ? (
               <PanggungFoto
                 src={foto}
                 alt={chairman.name ? `Foto ${chairman.name}` : "Foto ketua cabang"}
-                className="row-span-2 min-h-[8.5rem] rounded-2xl md:row-span-1 md:min-h-[26rem] md:rounded-none"
+                className="col-start-2 row-span-2 row-start-1 min-h-[8.5rem] rounded-2xl md:row-span-1 md:min-h-[26rem] md:rounded-none"
               />
             ) : null}
-            <div className={foto ? "contents md:flex md:flex-col md:justify-center md:p-8" : "flex flex-col"}>
+            <div className={foto ? "contents md:col-start-1 md:row-start-1 md:flex md:flex-col md:justify-center md:p-8" : "flex flex-col"}>
               <DialogTitle
                 className={cn(
                   "text-balance font-judul font-extrabold leading-tight tracking-tight",
-                  foto ? "col-start-2 row-start-1 self-end pr-9 text-[1.05rem] md:pr-6 md:text-[1.6rem]" : "pr-9 text-xl md:text-[1.6rem]",
+                  foto ? "col-start-1 row-start-1 self-end text-[1.05rem] md:text-[1.6rem]" : "pr-9 text-xl md:text-[1.6rem]",
                 )}
               >
                 {chairman.greetingTitle || `Selamat datang di ${siteName}`}
@@ -103,11 +104,11 @@ export function PopupSambutan() {
                   ))}
                 </div>
               </DialogDescription>
-              <div className={foto ? "col-start-2 row-start-2 self-start md:mt-5 md:border-t md:border-garis md:pt-4" : "mt-3.5 border-t border-garis pt-3 md:mt-5 md:pt-4"}>
+              <div className={foto ? "col-start-1 row-start-2 self-start md:mt-5 md:border-t md:border-garis md:pt-4" : "mt-3.5 border-t border-garis pt-3 md:mt-5 md:pt-4"}>
                 {chairman.name ? <p className="font-judul text-[0.88rem] font-extrabold leading-snug md:text-[0.98rem]">{chairman.name}</p> : null}
                 <p className="mt-0.5 text-[0.8rem] leading-snug text-redup md:text-[0.85rem]">Ketua {siteName}</p>
               </div>
-              <div className={cn("flex flex-col items-center gap-2.5 md:mt-5 md:flex-row md:gap-5", foto ? "col-span-2 row-start-4" : "mt-4")}>
+              <div className={cn("flex flex-col items-center gap-2.5 md:mt-5 md:flex-row md:flex-wrap md:gap-x-5 md:gap-y-3", foto ? "col-span-2 row-start-4" : "mt-4")}>
                 <DialogClose className="tombol tombol-senja w-full whitespace-nowrap md:w-auto">{diBeranda ? "Masuk ke beranda" : "Lanjutkan"}</DialogClose>
                 {chairman.greeting ? (
                   <Link to="/#tentang" onClick={tutup} className="tautan whitespace-nowrap text-[0.95rem]">

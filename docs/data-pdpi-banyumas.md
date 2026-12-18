@@ -45,7 +45,7 @@ Foto paling besar 10 MB (JPG, PNG, atau WebP). Foto besar otomatis diperkecil sa
 | Cerita singkat berdirinya cabang | Pengaturan Cabang, Profil |
 | Tonggak sejarah: tahun dan peristiwa | Sejarah |
 | AD/ART (PDF): kategori Tata Kelola, judul memuat "AD/ART" | Dokumen |
-| Audio (MP3) dan partitur (PDF) Mars PDPI | Pengaturan Cabang, Mars |
+| Audio (MP3) dan partitur (PDF) Mars PDPI; bila audio belum diunggah, web memakai rekaman bawaan | Pengaturan Cabang, Mars |
 | Domain (bila sudah ada) | Dipakai saat hosting |
 
 ## Prioritas 3: isi berkala
@@ -55,7 +55,7 @@ Foto paling besar 10 MB (JPG, PNG, atau WebP). Foto besar otomatis diperkecil sa
 | Event | Judul, tanggal dan jam, tempat, kota, format, kategori, kuota, SKP, deskripsi, poster, tautan pendaftaran | Event |
 | Berita | Judul, tanggal, penulis, kategori, isi, foto sampul | Berita |
 | Dokumen | Judul, kategori, tanggal, versi, file | Dokumen |
-| Galeri | Foto kegiatan dengan judul dan kategori | Galeri |
+| Galeri | Album kegiatan: judul, kategori, tanggal, dan banyak foto sekaligus (foto pertama jadi sampul) | Galeri |
 | Program | Judul, pilar, status, keluaran, hasil, penerima manfaat; peta jalan per triwulan | Program, Peta Jalan |
 | Anggota muda | Nama, asal S1, bulan masuk PPDS, foto; hanya yang setuju ditampilkan | Anggota Muda |
 | Mitra | Nama, singkatan, logo, situs | Mitra |
