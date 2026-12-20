@@ -27,7 +27,7 @@ Dokumen pendamping: [data-pdpi-banyumas.md](data-pdpi-banyumas.md) (data yang su
 - Nama, data, dan gambar cabang lama sudah tidak ada di kode. Komponen dan paket yang tidak dipakai sudah dihapus.
 - Jejak Lovable sudah dihapus.
 - Test (20 Desember 2026): backend 118 lolos, frontend 73 lolos. Lint, cek tipe, dan build lolos.
-- `npm audit`: paket yang dipakai pengunjung bersih. `composer audit`: **ada peringatan keamanan baru pada pustaka backend yang perlu diperbarui.**
+- `npm audit` (paket yang dipakai pengunjung) dan `composer audit`: tidak ada kerentanan yang diketahui (20 Desember 2026).
 - Daftar di bagian 3 menggambarkan kondisi awal.
 
 ## 3. Daftar masalah yang harus diperbaiki

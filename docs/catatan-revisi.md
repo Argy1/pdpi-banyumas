@@ -14,7 +14,7 @@ Dokumen ini mencatat apa yang diminta, apa yang berubah, dan apa yang masih ters
 | Mesin pencari | Masih **ditolak** (`noindex`), karena masa uji |
 | Domain sendiri | Belum ada |
 | Test otomatis | Backend 118 lolos, frontend 73 lolos; lint, cek tipe, dan build lolos (20 Desember) |
-| Pustaka | Frontend: paket yang dipakai pengunjung bersih, alat pengembangan punya 2 peringatan. Backend: **perlu pembaruan keamanan** (`composer audit`) |
+| Pustaka | Backend bersih (`composer audit`, diperbarui 20 Desember). Frontend: paket yang dipakai pengunjung bersih, alat pengembangan masih punya 2 peringatan |
 
 ## Riwayat revisi
 
@@ -27,6 +27,7 @@ Dokumen ini mencatat apa yang diminta, apa yang berubah, dan apa yang masih ters
 | Header terlalu penuh | Menu atas tinggal Agenda, Dokumen, Berita, Profil, Kontak. Pengurus masuk ke Profil; Beranda lewat logo | `c643cce` |
 | Halaman bisa dibaca berurutan tanpa naik ke header | Blok "Selanjutnya/Sebelumnya" di bawah tiap halaman, tab halaman Profil serta Berita dan Galeri, daftar "lainnya" di halaman isi berita dan agenda | `c643cce` |
 | Cek apakah semua menu admin tersambung ke web | Audit (lihat di bawah). Tombol "Jadikan acara utama" yang tidak berpengaruh dihapus | `56f807a` |
+| Perbarui pustaka backend yang punya peringatan keamanan | 28 paket PHP naik versi kecil (termasuk Laravel 13.48 dan Symfony 7.4.27); 118 test lolos, `composer audit` bersih | pembaruan `composer.lock` |
 
 ### 18 Desember 2026
 
@@ -102,7 +103,6 @@ Belum terisi:
 
 | Prioritas | Pekerjaan | Siapa |
 |---|---|---|
-| Tinggi | Memperbarui pustaka backend yang punya peringatan keamanan, lalu uji ulang | Pengembang |
 | Tinggi | Cadangan otomatis database dan file unggahan di Railway (belum diatur) | Pengembang, pemilik akun |
 | Sedang | Mengisi isi web di atas lewat panel admin | Pengurus cabang |
 | Sedang | Memastikan rekaman Mars boleh dipakai, atau mengganti dengan rekaman resmi | Pengurus cabang |
