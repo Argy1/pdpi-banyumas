@@ -50,8 +50,10 @@ function Butir({ item, keanggotaan }: { item: MenuItem; keanggotaan?: string | n
         {item.children ? <ChevronDown size={14} aria-hidden /> : null}
       </Link>
       {item.children ? (
-        <div className="invisible absolute left-0 top-full z-10 w-56 pt-3 opacity-0 transition-[opacity,visibility] group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-          <ul className="rounded-2xl border border-garis bg-white p-2 text-malam shadow-xl [&_:focus-visible]:outline-slamet">
+        <div className={`${item.children.length > 4 ? "w-[25rem]" : "w-56"} invisible absolute left-0 top-full z-10 pt-3 opacity-0 transition-[opacity,visibility] group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100`}>
+          <ul
+            className={`${item.children.length > 4 ? "grid grid-flow-col grid-cols-2 grid-rows-[repeat(4,auto)] gap-x-1" : ""} rounded-2xl border border-garis bg-white p-2 text-malam shadow-xl [&_:focus-visible]:outline-slamet`}
+          >
             {item.children.map((child) => (
               <li key={child.to}>
                 <Link
@@ -64,7 +66,7 @@ function Butir({ item, keanggotaan }: { item: MenuItem; keanggotaan?: string | n
               </li>
             ))}
             {item.to === "/tentang" && keanggotaan ? (
-              <li>
+              <li className="col-start-1">
                 <a href={keanggotaan} {...luar} className="flex items-center gap-2 rounded-xl px-3 py-2 text-[0.95rem] hover:bg-kabut">
                   Keanggotaan
                   <ArrowUpRight size={15} aria-hidden />
@@ -104,12 +106,12 @@ export function Navbar() {
 
   return (
     <header className={`di-gelap fixed inset-x-0 top-0 z-40 text-white transition-[background-color,box-shadow] duration-300 ${digulir ? "bg-malam shadow-lg" : beranda ? "bg-malam" : ""}`}>
-      <div className={`wadah flex items-center justify-between gap-4 xl:!max-w-[88rem] transition-[height] duration-300 ${digulir ? "h-[4.75rem]" : "h-[5.25rem] lg:h-[6.25rem]"}`}>
+      <div className={`wadah flex items-center justify-between gap-4 transition-[height] duration-300 ${digulir ? "h-[4.75rem]" : "h-[5.25rem] lg:h-[6.25rem]"}`}>
         <Merek />
 
-        <div className="hidden shrink-0 items-center gap-4 xl:flex 2xl:gap-6">
+        <div className="hidden shrink-0 items-center gap-6 xl:flex">
           <nav aria-label="Menu utama">
-            <ul className="flex items-center gap-4 2xl:gap-5">
+            <ul className="flex items-center gap-5">
               {menu.map((item) => (
                 <Butir key={item.to} item={item} keanggotaan={keanggotaan} />
               ))}

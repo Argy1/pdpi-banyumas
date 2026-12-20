@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Navbar } from "@/components/pdpi/Navbar";
 import { Footer } from "@/components/pdpi/Footer";
+import { LanjutBaca } from "@/components/pdpi/LanjutBaca";
 import { usePageMeta } from "@/hooks/use-page-meta";
 
 type PageShellProps = {
@@ -18,6 +19,7 @@ export function PageShell({ children, title, description }: PageShellProps) {
     <div className="flex min-h-screen flex-col">
       <Navbar />
       <main className="flex-1">{children}</main>
+      <LanjutBaca />
       <Footer />
     </div>
   );

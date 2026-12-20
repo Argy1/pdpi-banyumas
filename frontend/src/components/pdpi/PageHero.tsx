@@ -1,6 +1,7 @@
 import { ChevronRight } from "lucide-react";
 import { FotoLatar } from "@/components/pdpi/FotoLatar";
 import { SmartLink } from "@/components/pdpi/SmartLink";
+import { TabHalaman } from "@/components/pdpi/TabHalaman";
 import type { PageHeroConfig } from "@/types/pdpi";
 
 /** Kepala halaman dalam: foto pendek berisi jejak, judul, keterangan, dan tombol; angka di bawahnya. */
@@ -45,6 +46,8 @@ export function PageHero({ config }: { config: PageHeroConfig }) {
           ) : null}
         </div>
       </header>
+
+      <TabHalaman />
 
       {config.stats?.length ? (
         <div className="wadah">

@@ -4,6 +4,7 @@ import { PageShell, RuangMenu } from "@/components/pdpi/PageShell";
 import { PageHero } from "@/components/pdpi/PageHero";
 import { ErrorState, LoadingState } from "@/components/pdpi/DataState";
 import { SmartLink } from "@/components/pdpi/SmartLink";
+import { BeritaLainnya } from "@/components/pdpi/Lainnya";
 import { useNewsItem } from "@/hooks/use-api";
 import { ApiError } from "@/lib/api";
 import { formatDate } from "@/lib/format";
@@ -36,6 +37,7 @@ export default function BeritaDetailPage() {
               Kembali ke berita
             </SmartLink>
           </article>
+          <BeritaLainnya kecuali={news.slug} />
         </>
       ) : (
         <>

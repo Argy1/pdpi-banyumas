@@ -63,18 +63,14 @@ export function Footer() {
           <nav aria-label="Peta halaman">
             <p className="font-judul text-lg font-extrabold">Halaman</p>
             <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 md:grid-cols-1">
-              {menu.map((item) => (
+              {/* Footer juga memuat halaman yang tidak lagi ada di deretan menu atas. */}
+              {[{ label: "Beranda", to: "/" }, ...menu, { label: "Galeri", to: "/galeri" }, { label: "Pengurus", to: "/pengurus" }].map((item) => (
                 <li key={item.to}>
                   <Link to={item.to} className={tautan}>
                     {item.label}
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link to="/galeri" className={tautan}>
-                  Galeri
-                </Link>
-              </li>
             </ul>
           </nav>
 

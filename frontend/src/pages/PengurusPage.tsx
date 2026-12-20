@@ -144,7 +144,7 @@ export default function PengurusPage() {
         config={{
           title: period ? `Pengurus ${period.label}` : "Pengurus cabang",
           description: `Susunan pengurus ${name}.`,
-          breadcrumbs: [{ label: "Beranda", href: "/" }, { label: "Pengurus" }],
+          breadcrumbs: [{ label: "Beranda", href: "/" }, { label: "Profil", href: "/tentang" }, { label: "Pengurus" }],
           stats: heroStats(period, query.data?.stats ?? []),
         }}
       />

@@ -31,7 +31,7 @@
   * { @apply border-garis; }
   html { background: hsl(var(--dasar)); }
   /* Bagian tujuan tautan #… tidak tertutup menu yang menempel di atas. */
-  :where(main [id]) { scroll-margin-top: 6rem; }
+  :where(main [id]) { scroll-margin-top: 8.5rem; }
   body {
     @apply bg-dasar font-isi text-malam;
     line-height: 1.6;
@@ -87,6 +87,11 @@
   }
 
   /* Langit senja di belakang potret ketua; terlihat bila latar fotonya sudah dibuang. */
+  /* Penutup halaman: tetap gelap di balik tulisan, senja hanya di kaki gunung. */
+  .langit-lanjut {
+    background: linear-gradient(180deg, hsl(var(--malam)) 0%, hsl(var(--malam-terang)) 30%, hsl(var(--slamet)) 50%, color-mix(in srgb, hsl(var(--slamet)), hsl(var(--senja))) 62%, hsl(var(--senja)) 74%, hsl(var(--senja-muda)) 90%);
+  }
+
   .langit-senja {
     background: linear-gradient(180deg, hsl(var(--malam-terang)) 0%, hsl(var(--slamet)) 16%, color-mix(in srgb, hsl(var(--slamet)), hsl(var(--langit))) 34%, hsl(var(--senja-muda)) 48%, hsl(var(--senja)) 62%);
   }

@@ -5,6 +5,7 @@ import { PageHero } from "@/components/pdpi/PageHero";
 import { ErrorState, LoadingState } from "@/components/pdpi/DataState";
 import { SmartLink } from "@/components/pdpi/SmartLink";
 import { RegistrationBadge } from "@/components/pdpi/RegistrationBadge";
+import { AgendaLainnya } from "@/components/pdpi/Lainnya";
 import { useEvent } from "@/hooks/use-api";
 import { ApiError } from "@/lib/api";
 import { eventPlace, formatSchedule, paragraphs } from "@/lib/format";
@@ -86,6 +87,8 @@ export default function EventDetailPage() {
           </SmartLink>
         </div>
       </div>
+
+      <AgendaLainnya kecuali={event.slug} />
     </PageShell>
   );
 }

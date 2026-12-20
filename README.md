@@ -125,7 +125,7 @@ Bagian yang datanya belum diisi tidak ditampilkan.
 
 Pesan dari formulir kontak masuk ke menu Pesan Masuk (dibatasi lima kiriman per menit per pengunjung).
 
-Bila menambah halaman baru, daftarkan alamatnya di `frontend/src/App.tsx` dan di `backend/app/Support/PageMeta.php` (judul halaman dan sitemap).
+Bila menambah halaman baru, daftarkan alamatnya di `frontend/src/App.tsx` dan di `backend/app/Support/PageMeta.php` (judul halaman dan sitemap), lalu letakkan di urutan baca `frontend/src/lib/alur.ts` (blok "Selanjutnya" di bawah tiap halaman dan tab halaman Profil) serta di `frontend/src/lib/menu.ts` bila perlu muncul di menu.
 
 ## Hosting
 
