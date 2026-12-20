@@ -41,8 +41,8 @@ Frontend React (folder `frontend/`) membaca API Laravel (folder `backend/`). Hal
 
 ## Evidence on Hand
 
-- Nyata: identitas dan alamat cabang, visi dan misi, 22 pengurus masa bakti berjalan (data lokal, tidak disimpan di repositori), logo PDPI.
-- Belum ada: foto kegiatan, foto ketua dan pengurus, sambutan, sejarah, berita, agenda, dokumen. Foto asli akan menyusul. Foto beranda bawaan berlisensi CC BY-SA 4.0 dari Wikimedia Commons.
+- Nyata: identitas dan alamat cabang, visi dan misi, 22 pengurus masa bakti berjalan (data lokal, tidak disimpan di repositori), logo PDPI, foto ketua, sekretaris, dan bendahara, teks popup sambutan, satu berita, satu album galeri.
+- Belum ada: gambar slider, agenda, dokumen, sejarah cabang, sambutan lengkap. Selama slider kosong dipakai foto bawaan berlisensi CC BY-SA 4.0 dari Wikimedia Commons.
 - Jangan mengarang angka, mitra, kutipan, atau peristiwa sebagai informasi resmi.
 
 ## Product Principles

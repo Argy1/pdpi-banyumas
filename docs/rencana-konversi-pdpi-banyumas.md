@@ -1,8 +1,8 @@
 # Rencana Konversi Web PDPI Banyumas
 
-Tanggal: 30 November 2026 · Status: **Fase 0 sampai 4 dan Fase 6 selesai; Fase 5 menunggu data cabang**
+Tanggal: 30 November 2026 · Diperbarui: 20 Desember 2026 · Status: **Fase 0 sampai 4 dan Fase 6 selesai; Fase 5 menunggu data cabang; Fase 7 sebagian (sudah tayang untuk uji)**
 
-Dokumen pendamping: [data-pdpi-banyumas.md](data-pdpi-banyumas.md) (data yang sudah ada dan yang masih perlu).
+Dokumen pendamping: [data-pdpi-banyumas.md](data-pdpi-banyumas.md) (data yang sudah ada dan yang masih perlu) dan [catatan-revisi.md](catatan-revisi.md) (revisi sesudah rencana ini, keadaan terbaru, dan pekerjaan tersisa).
 
 ## 1. Keputusan yang sudah disepakati
 
@@ -11,11 +11,11 @@ Dokumen pendamping: [data-pdpi-banyumas.md](data-pdpi-banyumas.md) (data yang su
 | Cakupan | Web publik dan panel admin sekaligus |
 | Backend | Laravel dan MySQL |
 | Tampilan publik | React yang sekarang dipertahankan, datanya diambil lewat API |
-| Desain | Tetap; yang diganti foto, teks, dan identitas, plus perbaikan tampilan rusak |
+| Desain | Berubah atas permintaan klien: landing page berfoto (8 Desember), lalu slider gambar di beranda (20 Desember). Rinciannya di `DESIGN.md` |
 | Akun login | Satu admin |
 | Dikelola dari admin | Berita, Event, Pengurus, Anggota Muda, Dokumen, Galeri, Profil, Program, Beranda; pesan kontak masuk ke panel |
 | Data resmi | SK kepengurusan dan kontak sekretariat sudah diterima; sisanya menyusul |
-| Hosting | Di luar Lovable, jenisnya belum ditentukan |
+| Hosting | Vercel (web publik) dan Railway (backend, MySQL, unggahan), sejak 15 Desember 2026 |
 | Repositori | `pdpi-banyumas`, publik, riwayat baru |
 | Nama organisasi | PDPI Cabang Banyumas, disimpan di pengaturan agar bisa diubah |
 | File data asli | Folder `data-banyumas/` di komputer lokal, tidak masuk git |
@@ -26,8 +26,8 @@ Dokumen pendamping: [data-pdpi-banyumas.md](data-pdpi-banyumas.md) (data yang su
 - Backend Laravel ada di `backend/`: panel admin di `/admin`, API publik di `/api/v1`, dan penyajian hasil build web beserta judul tiap halaman serta sitemap.
 - Nama, data, dan gambar cabang lama sudah tidak ada di kode. Komponen dan paket yang tidak dipakai sudah dihapus.
 - Jejak Lovable sudah dihapus.
-- Test: backend 98 lolos (di SQLite dan MySQL 8.4), frontend 50 lolos. Lint, cek tipe, dan build lolos.
-- `npm audit` dan `composer audit`: tidak ada kerentanan yang diketahui.
+- Test (20 Desember 2026): backend 118 lolos, frontend 73 lolos. Lint, cek tipe, dan build lolos.
+- `npm audit`: paket yang dipakai pengunjung bersih. `composer audit`: **ada peringatan keamanan baru pada pustaka backend yang perlu diperbarui.**
 - Daftar di bagian 3 menggambarkan kondisi awal.
 
 ## 3. Daftar masalah yang harus diperbaiki
@@ -138,7 +138,7 @@ Semua hanya-baca kecuali kontak.
 
 | Alamat `/api/v1` | Kegunaan |
 |---|---|
-| `GET /settings`, `/home` | Identitas dan isi beranda |
+| `GET /settings`, `/home` | Identitas dan isi beranda; popup tambahan ikut di `/settings`, gambar slider di `/home` |
 | `GET /management`, `/young-members`, `/milestones` | Organisasi |
 | `GET /programs`, `/faqs`, `/galleries` | Konten pendukung; mitra ikut dalam `/home` |
 | `GET /stats/{penempatan}` | Angka per halaman |
@@ -277,11 +277,12 @@ Naik versi: Vite 8, Vitest 5, React Router 7, jsdom 28; plugin React diganti ke 
 
 ### Fase 7. Hosting dan serah terima (sedang)
 
-- [ ] Pilih hosting, pasang domain dan HTTPS (termasuk pengalihan dari http)
-- [ ] Salin `backend/.env.production.example` menjadi `.env` di server
-- [ ] Bila di belakang proxy atau CDN: atur proxy tepercaya, supaya batas kirim formulir dihitung per pengunjung
+- [x] Pilih hosting dan HTTPS (Vercel dan Railway)
+- [ ] Pasang domain sendiri
+- [x] Pengaturan server diisi lewat variabel Railway
+- [x] Proxy tepercaya diatur; batas kirim dihitung per pengunjung
 - [ ] Bila memakai Nginx: tiru aturan `public/.htaccess` (tolak skrip di `/storage`, simpan lama file `/web`, kompresi)
-- [ ] Unggah, migrasi database, tautkan penyimpanan
+- [x] Unggah, migrasi database (otomatis tiap penerbitan), tautkan penyimpanan
 - [ ] Cadangan database dan file otomatis
 - [ ] Panduan singkat pemakaian admin dan cara memperbarui web
 
@@ -313,4 +314,4 @@ Akun anggota, pendaftaran dan pembayaran event di dalam web, langganan newslette
 | Q2 | Nomor narahubung boleh tampil di web? | Tetap tersembunyi sampai yang bersangkutan setuju |
 | Q3 | File SK boleh diunduh pengunjung? | Tetap tertutup karena memuat tanda tangan dan nomor anggota |
 | Q5 | Pesan kontak juga diteruskan ke email? Perlu akun SMTP | Simpan di panel dulu, email menyusul saat hosting siap |
-| Q6 | Sudah punya domain? | Tentukan sebelum Fase 7 |
+| Q6 | Sudah punya domain? | Belum; web masih memakai alamat Vercel |

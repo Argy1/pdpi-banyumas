@@ -2,7 +2,10 @@
 
 Website Perhimpunan Dokter Paru Indonesia (PDPI) Cabang Banyumas.
 
-> Web publik sudah mengambil data dari panel admin. Foto asli dan sebagian isi masih menunggu data cabang. Tahapan dan daftar datanya ada di [docs/rencana-konversi-pdpi-banyumas.md](docs/rencana-konversi-pdpi-banyumas.md).
+> Web sudah tayang untuk uji. Foto asli dan sebagian isi masih menunggu data cabang.
+>
+> - Riwayat revisi, keadaan terbaru, dan pekerjaan tersisa: [docs/catatan-revisi.md](docs/catatan-revisi.md)
+> - Rencana awal dan tahapannya: [docs/rencana-konversi-pdpi-banyumas.md](docs/rencana-konversi-pdpi-banyumas.md)
 
 ## Isi repositori
 
@@ -10,7 +13,7 @@ Website Perhimpunan Dokter Paru Indonesia (PDPI) Cabang Banyumas.
 |---|---|
 | `frontend/` | Tampilan publik: React 18, TypeScript, Vite, Tailwind |
 | `backend/` | Laravel 13, MySQL, panel admin Filament, dan API publik |
-| `docs/` | Rencana konversi dan daftar data yang diperlukan |
+| `docs/` | Catatan revisi, rencana konversi, dan daftar data yang diperlukan |
 | `data-banyumas/` | Data asli cabang. Hanya di komputer lokal, tidak masuk git |
 
 Di versi jadi, satu domain Laravel menyajikan web publik, API (`/api/v1`), panel admin (`/admin`), dan file unggahan (`/storage`).
