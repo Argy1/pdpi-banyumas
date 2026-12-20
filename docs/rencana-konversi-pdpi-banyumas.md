@@ -129,6 +129,8 @@ pdpi banyumas/
 | `galleries` | Album: judul, kategori, tanggal, daftar foto (kolom JSON `photos`, foto pertama jadi sampul) |
 | `partners`, `faqs`, `stats` | Mitra, tanya jawab, angka statistik |
 | `contact_messages` | Pesan masuk dan status tindak lanjut |
+| `slides` | Gambar slider beranda (lebar dan ponsel), tautan, urutan |
+| `popups` | Halaman popup tambahan: gambar, judul, teks, tombol, tanggal akhir |
 
 ## 6. API publik
 

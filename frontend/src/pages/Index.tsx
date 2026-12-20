@@ -1,5 +1,5 @@
 import { PageShell } from "@/components/pdpi/PageShell";
-import { HeroBeranda } from "@/components/pdpi/HeroBeranda";
+import { SliderBeranda } from "@/components/pdpi/SliderBeranda";
 import { EventsSection } from "@/components/pdpi/EventsSection";
 import { DirektoriSection } from "@/components/pdpi/DirektoriSection";
 import { DocumentsSection } from "@/components/pdpi/DocumentsSection";
@@ -12,7 +12,7 @@ import { PartnersSection } from "@/components/pdpi/PartnersSection";
 
 const Index = () => (
   <PageShell>
-    <HeroBeranda />
+    <SliderBeranda />
     <EventsSection />
     <DirektoriSection />
     <DocumentsSection />

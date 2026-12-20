@@ -10,7 +10,7 @@ import { calendarParts, eventPlace, formatSchedule, shortDate } from "@/lib/form
 
 const bulanTahun = new Intl.DateTimeFormat("id-ID", { month: "short", year: "numeric", timeZone: "Asia/Jakarta" });
 
-/** Kartu yang menumpang di tepi bawah foto, supaya acara terdekat terlihat tanpa mencari. */
+/** Kartu acara terdekat tepat di bawah slider, supaya terlihat tanpa mencari. */
 function AcaraTerdekat({ acara }: { acara: EventItem }) {
   const { day } = calendarParts(acara.startsAt);
   const jam = formatSchedule(acara.startsAt, acara.endsAt).replace(/^[^,]+, /, "");
@@ -89,7 +89,7 @@ export function EventsSection() {
 
         return (
           <section id="event" aria-label="Agenda mendatang">
-            <div className="wadah relative z-10 -mt-14">
+            <div className="wadah pt-8 lg:pt-12">
               <AcaraTerdekat acara={terdekat} />
             </div>
             <div className="wadah py-12 lg:py-20">

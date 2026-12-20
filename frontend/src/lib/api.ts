@@ -21,8 +21,10 @@ export type Settings = {
   membershipUrl: string | null;
   /** Daftar anggota cabang di Direktori PDPI; null berarti tautannya disembunyikan. */
   directoryUrl: string | null;
-  /** Foto dan judul beranda; yang kosong memakai bawaan web. */
-  hero: { imageUrl: string | null; title: string | null; subtitle: string | null; credit: string | null };
+  /** Foto kepala halaman; kosong memakai bawaan web. */
+  hero: { imageUrl: string | null; credit: string | null };
+  /** Halaman popup tambahan, tampil sesudah sambutan ketua. */
+  popups: Popup[];
   logoUrl: string | null;
   chairman: {
     name: string | null;
@@ -37,6 +39,26 @@ export type Settings = {
   vision: string | null;
   mission: string[];
   mars: { audioUrl: string | null; scoreUrl: string | null };
+};
+
+export type Popup = {
+  id: number;
+  title: string | null;
+  imageUrl: string;
+  text: string | null;
+  buttonLabel: string | null;
+  buttonUrl: string | null;
+};
+
+export type Slide = {
+  id: number;
+  /** Tidak ditulis di atas gambar; dipakai pembaca layar. */
+  title: string;
+  imageUrl: string;
+  mobileImageUrl: string | null;
+  linkUrl: string | null;
+  /** Poster bertulisan: ditampilkan utuh, tidak dipotong mengikuti bingkai. */
+  showWhole: boolean;
 };
 
 export type ProgramStatus = "berjalan" | "rencana" | "selesai";
@@ -159,6 +181,7 @@ export type Milestone = { id: number; year: number; description: string };
 export type Faq = { id: number; question: string; answer: string; tag: string | null };
 
 export type HomeData = {
+  slides: Slide[];
   stats: Stat[];
   events: EventItem[];
   news: NewsItem[];

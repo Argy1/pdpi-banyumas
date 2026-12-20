@@ -25,7 +25,8 @@ export const settings: Settings = {
   social: { instagram: null, facebook: null, youtube: null, x: null },
   membershipUrl: null,
   directoryUrl: null,
-  hero: { imageUrl: null, title: null, subtitle: null, credit: null },
+  hero: { imageUrl: null, credit: null },
+  popups: [],
   logoUrl: null,
   chairman: { name: null, photoUrl: null, greetingTitle: null, greeting: null, quote: null, popupText: null },
   history: null,
@@ -34,7 +35,7 @@ export const settings: Settings = {
   mars: { audioUrl: null, scoreUrl: null },
 };
 
-export const emptyHome: HomeData = { stats: [], events: [], news: [], documents: [], galleries: [], partners: [] };
+export const emptyHome: HomeData = { slides: [], stats: [], events: [], news: [], documents: [], galleries: [], partners: [] };
 
 export const noManagement: ManagementData = { period: null, stats: [] };
 

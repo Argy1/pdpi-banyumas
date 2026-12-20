@@ -75,12 +75,12 @@ components:
 
 **Creative North Star: "Senja di bawah Slamet"**
 
-Layar pertama adalah foto daerah (bawaan: Gunung Slamet dari Stasiun Purwokerto) dengan menu transparan, nama cabang besar, dan dua tombol. Di bawahnya isi disusun lugas di atas putih: daftar bergaris tipis, bidang kabut, dan satu bidang malam untuk pencarian anggota. Arah ini mengikuti gambar referensi klien (disetujui 8 Desember 2026) dan menggantikan desain batik sebelumnya.
+Layar pertama beranda adalah slider gambar dari admin di bawah bilah menu biru malam, tanpa tulisan tambahan di atasnya; selama slider kosong tampil foto daerah (bawaan: Gunung Slamet dari Stasiun Purwokerto). Di bawahnya isi disusun lugas di atas putih: daftar bergaris tipis, bidang kabut, dan satu bidang malam untuk pencarian anggota. Slider beranda dan popup yang bisa digeser diminta klien pada 20 Desember 2026 (acuan: papdipurwokerto.or.id), menggantikan layar pertama berjudul besar yang disetujui 8 Desember 2026.
 
 Tetap ditolak: kemiripan dengan klikpdpi.com (blok logo di tengah, kartu geser melengkung, hijau tua dengan jingga, judul serif, menu pil mengambang).
 
 **Key Characteristics:**
-- Foto selebar layar di beranda; foto yang sama, lebih pendek, di tiap halaman dalam.
+- Slider selebar layar di beranda; halaman dalam dibuka dengan foto kepala halaman yang lebih pendek.
 - Menu di atas foto, berubah menjadi bidang malam saat digulir; di bawah 1280px menjadi tombol menu.
 - Daftar berbaris untuk agenda dan dokumen; kartu hanya untuk orang, berita, dan foto.
 - Satu warna aksi: senja.
@@ -106,11 +106,11 @@ Schibsted Grotesk untuk judul dan isi. Judul 800 dengan jarak huruf rapat; angka
 
 ## Layout
 
-Wadah 73,75rem dengan tepi 1,25rem (ponsel) sampai 2,5rem. Jarak antarbagian beranda 5rem di layar lebar, 3,5rem di ponsel. Kartu acara terdekat menumpang 3,5rem di atas tepi foto. Menu menumpang di atas isi, jadi tiap halaman dibuka dengan foto atau bidang gelap (`RuangMenu`).
+Wadah 73,75rem dengan tepi 1,25rem (ponsel) sampai 2,5rem. Jarak antarbagian beranda 5rem di layar lebar, 3,5rem di ponsel. Kartu acara terdekat berada tepat di bawah slider. Menu menumpang di atas isi, jadi tiap halaman dibuka dengan foto atau bidang gelap (`RuangMenu`).
 
 ## Elevation & Depth
 
-Datar, dengan dua pengecualian: kartu acara terdekat dan menu turun memakai bayangan lembut karena menumpang di atas isi lain.
+Datar, dengan pengecualian: kartu acara terdekat, menu turun, dan tombol di atas slider memakai bayangan lembut.
 
 ## Shapes
 
@@ -119,12 +119,13 @@ Tombol dan cap berbentuk pil. Isian 0,75rem, kartu 1rem, bidang besar 1,5rem. Ga
 ## Components
 
 - **Tombol:** senja (utama), malam (kedua di latar terang), bergaris, dan bergaris putih di atas foto.
-- **Menu:** garis senja di bawah butir aktif; Berita dan Profil punya menu turun lewat sentuhan penunjuk atau fokus papan tik.
+- **Menu:** garis senja di bawah butir aktif; Berita dan Profil punya menu turun lewat sentuhan penunjuk atau fokus papan tik. Di beranda bilahnya selalu biru malam supaya gambar slider tidak tertutup; di halaman lain transparan di atas foto sampai digulir.
+- **Slider beranda:** bingkai 12:5 (di ponsel 4:5 bila ada gambar khusus ponsel), tombol panah bulat putih, titik penanda dalam pil putih beserta tombol jeda. Geser jari, panah papan tik, pindah sendiri tiap 6 detik (berhenti saat disorot atau bila pengunjung mengurangi gerak).
 - **Tombol Masuk (admin):** pil bergaris putih dengan ikon gembok, di sebelah kiri tombol senja "Direktori Anggota"; sengaja bergaris dan kecil karena senja hanya untuk aksi utama pengunjung. Tulisan "Masuk" selalu tampil di layar desktop (mulai 1280px); kotak header desktop dilebarkan sampai 88rem (isi halaman tetap 73,75rem) supaya nama cabang, menu, Masuk, dan Direktori Anggota tetap satu baris; di tablet berupa lingkaran bergembok di samping tombol menu; di ponsel ada di dasar laci menu sebagai "Masuk admin" dengan keterangan "Khusus pengurus". Menuju `/login`, di luar aplikasi React, jadi memakai tautan biasa.
 - **Pencarian anggota:** kotak putih berbentuk pil di bidang malam; membuka Direktori PDPI di tab baru. Hilang bila alamat direktori dikosongkan.
 - **Galeri:** satu entri adalah album; sampulnya foto pertama dan album berisi lebih dari satu foto diberi cap jumlah foto di pojok sampul. Penampil album memakai tombol sebelumnya/berikutnya, panah papan tik, dan deretan gambar kecil.
 - **Kredit foto:** selalu ada di footer selama foto yang dipakai mensyaratkannya.
-- **Popup sambutan:** muncul sekali tiap web dibuka, hanya bila teksnya diisi di admin. Teks dan satu tombol senja di kiri, potret ketua di kanan (di ponsel: potret kecil di kanan judul, tombol tutup di strip kosong di atasnya). Potret berdiri di depan langit senja dan siluet Slamet yang digambar datar (`PanggungFoto`), dipakai juga di bagian sambutan beranda.
+- **Popup:** muncul sekali tiap web dibuka. Halaman pertama sambutan ketua (hanya bila teksnya diisi): teks dan satu tombol senja di kiri, potret ketua di kanan (di ponsel: potret kecil di kanan judul). Potret berdiri di depan langit senja dan siluet Slamet yang digambar datar (`PanggungFoto`), dipakai juga di bagian sambutan beranda. Halaman berikutnya dari menu Popup: gambar utuh di atas, lalu judul, teks, dan tombol bila diisi. Geser dengan panah, titik, jari, atau papan tik; tidak berpindah sendiri; X menutup semuanya.
 - **Gerak:** foto mengendap sekali (1,8 detik) saat web pertama dibuka; dimatikan bila pengunjung mengurangi gerak.
 
 ## Do's and Don'ts
@@ -136,6 +137,7 @@ Tombol dan cap berbentuk pil. Isian 0,75rem, kartu 1rem, bidang besar 1,5rem. Ga
 - **Do** simpan sumber dan lisensi setiap foto bawaan di `frontend/src/assets/SUMBER-FOTO.md`.
 
 ### Don't:
-- **Don't** memakai panel samping, motif hias, kartu geser, atau deretan kartu ikon.
+- **Don't** memakai panel samping, motif hias, atau deretan kartu ikon.
+- **Don't** menambah kartu geser di luar slider beranda dan popup yang diminta klien.
 - **Don't** memakai teks bergradasi, kaca buram, atau garis aksen di satu sisi kotak.
 - **Don't** menampilkan gambar buatan AI sebagai foto daerah atau kegiatan.

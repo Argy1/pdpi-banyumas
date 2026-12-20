@@ -8,8 +8,10 @@ use App\Models\Gallery;
 use App\Models\ManagementPeriod;
 use App\Models\News;
 use App\Models\Partner;
+use App\Models\Popup;
 use App\Models\Program;
 use App\Models\SiteSetting;
+use App\Models\Slide;
 use App\Models\Stat;
 use App\Models\YoungMember;
 use Illuminate\Support\Facades\Storage;
@@ -59,11 +61,9 @@ class PublicData
             ],
             'membershipUrl' => $s->membership_url,
             'directoryUrl' => $s->directory_url,
-            // Kosong berarti web memakai foto dan judul bawaannya.
+            // Foto kepala halaman, juga layar pertama beranda selama slider kosong.
             'hero' => [
                 'imageUrl' => self::fileUrl($s->hero_image_path),
-                'title' => $s->hero_title,
-                'subtitle' => $s->hero_subtitle,
                 'credit' => $s->hero_credit,
             ],
             'logoUrl' => self::fileUrl($s->logo_path),
@@ -223,6 +223,32 @@ class PublicData
             'abbreviation' => $partner->abbreviation,
             'logoUrl' => self::fileUrl($partner->logo_path),
             'url' => $partner->url,
+        ];
+    }
+
+    /** @return array<string, mixed> */
+    public static function slide(Slide $slide): array
+    {
+        return [
+            'id' => $slide->id,
+            'title' => $slide->title,
+            'imageUrl' => self::fileUrl($slide->image_path),
+            'mobileImageUrl' => self::fileUrl($slide->mobile_image_path),
+            'linkUrl' => $slide->link_url,
+            'showWhole' => $slide->show_whole,
+        ];
+    }
+
+    /** @return array<string, mixed> */
+    public static function popup(Popup $popup): array
+    {
+        return [
+            'id' => $popup->id,
+            'title' => $popup->title,
+            'imageUrl' => self::fileUrl($popup->image_path),
+            'text' => $popup->text,
+            'buttonLabel' => $popup->button_url ? $popup->button_label : null,
+            'buttonUrl' => $popup->button_label ? $popup->button_url : null,
         ];
     }
 

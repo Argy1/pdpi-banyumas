@@ -30,6 +30,7 @@ Dokumen ini ikut repositori publik, jadi jangan menulis data asli di sini.
 |---|---|---|
 | Agenda mendatang | Judul, tanggal, jam, tempat, dan tautan pendaftaran; ini isi utama beranda | Event |
 | Berita pertama dengan foto sampul | Foto kegiatan mendatar | Berita |
+| Gambar slider beranda | Mendatar 1920 × 800; bila ada, versi tegak 1080 × 1350 untuk ponsel | Slider Beranda |
 | Foto ketua | Tegak, wajah di bagian atas | Pengaturan Cabang, Ketua |
 | Sambutan ketua dan satu kutipan | Teks dari ketua sendiri | Pengaturan Cabang, Ketua |
 

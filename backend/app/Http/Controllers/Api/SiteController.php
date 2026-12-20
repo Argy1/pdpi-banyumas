@@ -11,9 +11,11 @@ use App\Models\ManagementPeriod;
 use App\Models\Milestone;
 use App\Models\News;
 use App\Models\Partner;
+use App\Models\Popup;
 use App\Models\Program;
 use App\Models\RoadmapItem;
 use App\Models\SiteSetting;
+use App\Models\Slide;
 use App\Models\YoungMember;
 use App\Support\PublicData;
 use Illuminate\Http\JsonResponse;
@@ -26,12 +28,19 @@ class SiteController extends Controller
 {
     public function settings(): JsonResponse
     {
-        return response()->json(PublicData::settings(SiteSetting::current()));
+        return response()->json([
+            ...PublicData::settings(SiteSetting::current()),
+            // Popup muncul di halaman mana pun, jadi ikut bersama pengaturan.
+            'popups' => Popup::query()->published()->current()->orderBy('sort_order')->orderBy('id')->get()
+                ->map(fn (Popup $popup) => PublicData::popup($popup)),
+        ]);
     }
 
     public function home(): JsonResponse
     {
         return response()->json([
+            'slides' => Slide::query()->published()->orderBy('sort_order')->orderBy('id')->get()
+                ->map(fn (Slide $slide) => PublicData::slide($slide)),
             'stats' => PublicData::stats('beranda'),
             'events' => Event::query()->published()->upcoming()->orderBy('starts_at')->limit(4)->get()
                 ->map(fn (Event $event) => PublicData::event($event, withDescription: true)),

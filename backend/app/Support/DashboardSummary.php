@@ -11,6 +11,7 @@ use App\Filament\Resources\Galleries\GalleryResource;
 use App\Filament\Resources\ManagementPeriods\ManagementPeriodResource;
 use App\Filament\Resources\News\NewsResource;
 use App\Filament\Resources\Programs\ProgramResource;
+use App\Filament\Resources\Slides\SlideResource;
 use App\Filament\Resources\YoungMembers\YoungMemberResource;
 use App\Models\ContactMessage;
 use App\Models\Document;
@@ -20,6 +21,7 @@ use App\Models\ManagementPeriod;
 use App\Models\News;
 use App\Models\Program;
 use App\Models\SiteSetting;
+use App\Models\Slide;
 use App\Models\YoungMember;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
@@ -103,6 +105,7 @@ class DashboardSummary
         $item = fn (string $label, bool $done, string $url): array => compact('label', 'done', 'url');
 
         return [
+            $item('Gambar slider beranda', Slide::query()->published()->exists(), SlideResource::getUrl()),
             $item('Susunan pengurus aktif', (bool) $this->period?->members->isNotEmpty(), ManagementPeriodResource::getUrl()),
             $item('Alamat sekretariat', filled($s->address), $setting('kontak')),
             $item('Email sekretariat', filled($s->email), $setting('kontak')),

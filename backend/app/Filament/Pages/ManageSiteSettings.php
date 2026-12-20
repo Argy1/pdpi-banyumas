@@ -56,14 +56,12 @@ class ManageSiteSettings extends Page
                 ]),
                 Tab::make('Beranda')->id('beranda')->schema([
                     Uploads::image('hero_image_path', 'hero', 2400)
-                        ->label('Foto beranda')
-                        ->helperText('Foto mendatar, minimal selebar 1600 piksel. Bila kosong, dipakai foto Gunung Slamet bawaan.'),
+                        ->label('Foto kepala halaman')
+                        ->helperText('Tampil di bagian atas tiap halaman, juga di beranda selama menu Slider Beranda masih kosong. Foto mendatar, minimal selebar 1600 piksel. Bila kosong, dipakai foto Gunung Slamet bawaan.'),
                     TextInput::make('hero_credit')
                         ->label('Kredit foto')
                         ->helperText('Nama pemotret dan lisensinya. Tampil di bagian bawah web.')
                         ->maxLength(255),
-                    TextInput::make('hero_title')->label('Judul beranda')->helperText('Bila kosong, dipakai nama resmi cabang.')->maxLength(80),
-                    Textarea::make('hero_subtitle')->label('Kalimat di bawah judul')->rows(2)->maxLength(200),
                 ]),
                 Tab::make('Kontak')->id('kontak')->columns(2)->schema([
                     Textarea::make('address')->label('Alamat sekretariat')->rows(2)->maxLength(1000)->columnSpanFull(),

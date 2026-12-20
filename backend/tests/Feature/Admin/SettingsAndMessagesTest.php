@@ -72,7 +72,6 @@ class SettingsAndMessagesTest extends TestCase
             ->fillForm([
                 'hero_image_path' => [UploadedFile::fake()->image('beranda.jpg', 1600, 900)],
                 'hero_credit' => 'Foto uji',
-                'hero_title' => 'Judul uji',
                 'directory_url' => '',
             ])
             ->call('save')
@@ -81,7 +80,6 @@ class SettingsAndMessagesTest extends TestCase
         $settings = SiteSetting::current();
         Storage::disk('public')->assertExists($settings->hero_image_path);
         $this->getJson('/api/v1/settings')
-            ->assertJsonPath('hero.title', 'Judul uji')
             ->assertJsonPath('hero.credit', 'Foto uji')
             ->assertJsonPath('hero.imageUrl', '/storage/'.$settings->hero_image_path)
             ->assertJsonPath('directoryUrl', null);

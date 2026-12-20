@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, screen } from "@testing-library/react";
+import { cleanup, fireEvent, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import Index from "@/pages/Index";
 import { alamatCari } from "@/lib/direktori";
@@ -33,7 +33,6 @@ describe("direktori di beranda", () => {
 
     expect(open).toHaveBeenCalledWith(`${DIREKTORI}&q=wati`, "_blank", "noopener,noreferrer");
     expect(screen.getByRole("link", { name: "Direktori Anggota" })).toHaveAttribute("href", DIREKTORI);
-    expect(screen.getByRole("link", { name: "Cari Dokter Paru" })).toHaveAttribute("href", DIREKTORI);
     expect(screen.getByRole("link", { name: "Lihat semua anggota cabang" })).toHaveAttribute("href", DIREKTORI);
   });
 
@@ -43,7 +42,7 @@ describe("direktori di beranda", () => {
 
     expect((await screen.findAllByText("Cabang Uji")).length).toBeGreaterThan(0);
     expect(screen.queryByRole("textbox", { name: "Nama dokter" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: /Direktori|Cari Dokter/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /Direktori/ })).not.toBeInTheDocument();
   });
 });
 
@@ -57,13 +56,12 @@ describe("foto beranda", () => {
 
   it("foto unggahan admin menggantikan foto dan kredit bawaan", async () => {
     mockApi({
-      "/settings": { ...settings, hero: { imageUrl: "/storage/hero/baru.jpg", title: "Judul dari admin", subtitle: null, credit: "Pemotret Uji" } },
+      "/settings": { ...settings, hero: { imageUrl: "/storage/hero/baru.jpg", credit: "Pemotret Uji" } },
     });
     const { container } = renderWithApp(<Index />);
 
-    expect(await screen.findByRole("heading", { level: 1, name: "Judul dari admin" })).toBeInTheDocument();
-    expect(container.querySelector('img[src="/storage/hero/baru.jpg"]')).not.toBeNull();
-    expect(screen.getByText("Foto: Pemotret Uji")).toBeInTheDocument();
+    expect(await screen.findByText("Foto: Pemotret Uji")).toBeInTheDocument();
+    await waitFor(() => expect(container.querySelector('img[src="/storage/hero/baru.jpg"]')).not.toBeNull());
     expect(screen.queryByText(/Tyo Satriany/)).not.toBeInTheDocument();
   });
 });

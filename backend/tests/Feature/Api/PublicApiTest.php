@@ -78,7 +78,7 @@ class PublicApiTest extends TestCase
         $this->getJson('/api/v1/settings')
             ->assertOk()
             ->assertJsonPath('hero.imageUrl', null)
-            ->assertJsonPath('hero.title', null)
+            ->assertJsonPath('popups', [])
             ->assertJsonPath('directoryUrl', 'https://www.direktoripdpi.com/anggota?pd=Cabang+Banyumas');
     }
 

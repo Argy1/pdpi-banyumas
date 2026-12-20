@@ -78,7 +78,7 @@ function Butir({ item, keanggotaan }: { item: MenuItem; keanggotaan?: string | n
   );
 }
 
-/** Menu di atas foto; menjadi bidang malam begitu halaman digulir. */
+/** Menu di atas foto; menjadi bidang malam begitu halaman digulir. Di beranda selalu bidang malam. */
 export function Navbar() {
   const { pathname } = useLocation();
   const settings = useSettings().data;
@@ -86,6 +86,8 @@ export function Navbar() {
   const [digulir, setDigulir] = useState(false);
   const direktori = settings?.directoryUrl;
   const keanggotaan = settings?.membershipUrl;
+  // Beranda dibuka dengan gambar slider di bawah menu, bukan di belakangnya, supaya poster tidak tertutup.
+  const beranda = pathname === "/" || pathname === "/beranda";
 
   useEffect(() => {
     const cek = () => setDigulir(window.scrollY > 24);
@@ -101,7 +103,7 @@ export function Navbar() {
   }, [pathname]);
 
   return (
-    <header className={`di-gelap fixed inset-x-0 top-0 z-40 text-white transition-[background-color,box-shadow] duration-300 ${digulir ? "bg-malam shadow-lg" : ""}`}>
+    <header className={`di-gelap fixed inset-x-0 top-0 z-40 text-white transition-[background-color,box-shadow] duration-300 ${digulir ? "bg-malam shadow-lg" : beranda ? "bg-malam" : ""}`}>
       <div className={`wadah flex items-center justify-between gap-4 xl:!max-w-[88rem] transition-[height] duration-300 ${digulir ? "h-[4.75rem]" : "h-[5.25rem] lg:h-[6.25rem]"}`}>
         <Merek />
 
