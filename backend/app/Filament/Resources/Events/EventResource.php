@@ -72,7 +72,6 @@ class EventResource extends ContentResource
             ]),
             Section::make('Tampilan')->columnSpanFull()->columns(2)->schema([
                 Uploads::image('poster_path', 'events', 1600)->label('Poster')->columnSpanFull(),
-                Toggle::make('is_featured')->label('Jadikan acara utama'),
                 Toggle::make('is_published')->label('Tampilkan di web'),
             ]),
         ]);
