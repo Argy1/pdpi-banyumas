@@ -1,6 +1,6 @@
 # Catatan Revisi dan Progres
 
-Diperbarui: **20 Desember 2026**
+Diperbarui: **21 Desember 2026**
 
 Dokumen ini mencatat apa yang diminta, apa yang berubah, dan apa yang masih tersisa. Rencana awal ada di [rencana-konversi-pdpi-banyumas.md](rencana-konversi-pdpi-banyumas.md), daftar data yang diperlukan di [data-pdpi-banyumas.md](data-pdpi-banyumas.md). Repositori ini publik, jadi data pribadi dan sandi tidak ditulis di sini.
 
@@ -13,10 +13,18 @@ Dokumen ini mencatat apa yang diminta, apa yang berubah, dan apa yang masih ters
 | Login admin | `/login` di domain web publik; sudah dicoba pemilik dan berhasil |
 | Mesin pencari | Masih **ditolak** (`noindex`), karena masa uji |
 | Domain sendiri | Belum ada |
-| Test otomatis | Backend 118 lolos, frontend 73 lolos; lint, cek tipe, dan build lolos (20 Desember) |
+| Test otomatis | Backend 119 lolos, frontend 77 lolos; lint, cek tipe, dan build lolos (21 Desember) |
 | Pustaka | Backend bersih (`composer audit`, diperbarui 20 Desember). Frontend: paket yang dipakai pengunjung bersih, alat pengembangan masih punya 2 peringatan |
 
 ## Riwayat revisi
+
+### 21 Desember 2026
+
+| Permintaan | Yang dikerjakan | Commit |
+|---|---|---|
+| Slider bergerak dan ganti otomatis | Pergantian memudar tiap 6 detik, gambar membesar sangat pelan, garis kecil di penanda yang terisi sampai slide berikutnya. Tidak lagi berhenti saat kursor lewat atau tombol difokus (hanya tombol jeda). Tetap jalan bagi pengunjung yang mematikan animasi di perangkatnya, tanpa gerak zoom | `feat: slider bergerak…` |
+| Judul slide ikut tampil | Judul, teks pendamping, dan tombol bertautan ditulis di kiri bawah gambar di atas bayangan biru malam, muncul bergantian dari bawah. Isian baru di **Slider Beranda**: teks pendamping, tulisan tombol, saklar "Tulis judul di atas gambar" (matikan untuk poster bertulisan). Panah dan jeda dipindah ke satu kapsul di kanan bawah supaya tidak menimpa tulisan | sama |
+| Popup sambutan disatukan dengan popup lain | Satu menu **Popup** dengan dua jenis: "Sambutan ketua" (teks kiri, foto kanan; foto dan nama dari tab Ketua) dan "Pengumuman" (gambar di atas). Urutan bebas diseret, sambutan juga punya tanggal akhir. Kolom "Tampilkan popup sambutan" dan "Teks popup" dihapus dari tab Ketua; teks yang sudah ada dipindah otomatis oleh migrasi menjadi popup pertama | sama |
 
 ### 20 Desember 2026
 
@@ -59,7 +67,7 @@ Tiap menu diisi lewat form admin yang sebenarnya di lingkungan uji, lalu diperik
 | Menu admin | Tampil di web |
 |---|---|
 | Slider Beranda | Layar pertama beranda |
-| Popup | Saat web dibuka |
+| Popup (sambutan ketua dan pengumuman) | Saat web dibuka |
 | Berita | Beranda, Berita, isi berita |
 | Event | Beranda (acara terdekat paling besar), Agenda, rincian |
 | Dokumen | Beranda, Dokumen, AD/ART |
@@ -72,7 +80,7 @@ Tiap menu diisi lewat form admin yang sebenarnya di lingkungan uji, lalu diperik
 | Statistik | Beranda dan bagian atas halaman sesuai penempatan |
 | FAQ | Kontak |
 | Pesan Masuk | Menerima kiriman formulir Kontak |
-| Pengaturan Cabang | Header, footer, profil, popup sambutan, Mars |
+| Pengaturan Cabang | Header, footer, profil, foto dan nama ketua (dipakai popup sambutan), Mars |
 
 Hal yang perlu diketahui admin:
 
@@ -86,7 +94,7 @@ Batas audit: diuji otomatis di lingkungan lokal, bukan dengan mengklik panel pro
 
 ## Isi web yang masih kosong (per 20 Desember 2026)
 
-Sudah terisi: pengurus, identitas dan alamat, email, visi dan misi, foto ketua, teks popup sambutan, satu berita, satu album galeri.
+Sudah terisi: pengurus, identitas dan alamat, email, visi dan misi, foto ketua, popup sambutan, satu berita, satu album galeri.
 
 Belum terisi:
 

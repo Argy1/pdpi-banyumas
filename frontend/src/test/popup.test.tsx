@@ -4,14 +4,29 @@ import { PopupSambutan } from "@/components/pdpi/PopupSambutan";
 import type { Settings } from "@/lib/api";
 import { location, mockApi, renderWithApp, settings } from "./fake-api";
 
-const ketua = (extra: Partial<Settings["chairman"]>): Settings => ({
+type Halaman = Settings["popups"][number];
+
+const sambutan = (extra: Partial<Halaman> = {}): Halaman => ({
+  id: 100,
+  layout: "sambutan",
+  title: null,
+  imageUrl: null,
+  text: "Salam sehat.\nSelamat datang.",
+  buttonLabel: null,
+  buttonUrl: null,
+  ...extra,
+});
+
+/** Pengaturan dengan daftar popup; sambutan memakai nama ketua dari chairman. */
+const ketua = (popups: Halaman[] = [sambutan()], extra: Partial<Settings["chairman"]> = {}): Settings => ({
   ...settings,
-  chairman: { ...settings.chairman, name: "dr. Ketua Uji", popupText: "Salam sehat.\nSelamat datang.", ...extra },
+  chairman: { ...settings.chairman, name: "dr. Ketua Uji", ...extra },
+  popups,
 });
 
 describe("popup sambutan", () => {
   it("menampilkan teks dari admin beserta nama ketua, lalu bisa ditutup", async () => {
-    mockApi({ "/settings": ketua({}) });
+    mockApi({ "/settings": ketua() });
     renderWithApp(<PopupSambutan />);
 
     expect(await screen.findByRole("dialog", { name: "Selamat datang di Cabang Uji" })).toBeInTheDocument();
@@ -24,8 +39,8 @@ describe("popup sambutan", () => {
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
   });
 
-  it("tidak muncul bila teks popup kosong", async () => {
-    const api = mockApi({ "/settings": ketua({ popupText: null }) });
+  it("tidak muncul bila admin tidak punya popup", async () => {
+    const api = mockApi({ "/settings": ketua([]) });
     const { client } = renderWithApp(<PopupSambutan />);
 
     await waitFor(() => expect(api.fetchMock).toHaveBeenCalled());
@@ -34,7 +49,7 @@ describe("popup sambutan", () => {
   });
 
   it("memakai judul dari admin dan menautkan sambutan lengkap", async () => {
-    mockApi({ "/settings": ketua({ greetingTitle: "Salam dari ketua", greeting: "Sambutan panjang." }) });
+    mockApi({ "/settings": ketua([sambutan({ title: "Salam dari ketua" })], { greeting: "Sambutan panjang." }) });
     renderWithApp(<PopupSambutan />, "/event");
 
     expect(await screen.findByRole("dialog", { name: "Salam dari ketua" })).toBeInTheDocument();
@@ -45,8 +60,9 @@ describe("popup sambutan", () => {
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
   });
 
-  const poster = (id: number, extra: Partial<Settings["popups"][number]> = {}) => ({
+  const poster = (id: number, extra: Partial<Halaman> = {}): Halaman => ({
     id,
+    layout: "gambar",
     title: `Poster ${id}`,
     imageUrl: `/storage/popups/${id}.jpg`,
     text: null,
@@ -55,9 +71,9 @@ describe("popup sambutan", () => {
     ...extra,
   });
 
-  it("sambutan selalu pertama, lalu popup tambahan bisa digeser", async () => {
+  it("semua popup satu daftar dan bisa digeser sesuai urutan admin", async () => {
     mockApi({
-      "/settings": { ...ketua({}), popups: [poster(1, { text: "Ayo ikut.", buttonLabel: "Daftar", buttonUrl: "/event" }), poster(2)] },
+      "/settings": ketua([sambutan(), poster(1, { text: "Ayo ikut.", buttonLabel: "Daftar", buttonUrl: "/event" }), poster(2)]),
     });
     renderWithApp(<PopupSambutan />);
 
@@ -81,7 +97,7 @@ describe("popup sambutan", () => {
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
   });
 
-  it("popup tambahan tetap muncul walau sambutan dimatikan", async () => {
+  it("pengumuman bisa di urutan pertama dan sambutan menyusul", async () => {
     // jsdom tidak memuat gambar; tanpa tiruan ini popup menunggu gambar pertama selamanya.
     vi.stubGlobal(
       "Image",
@@ -93,7 +109,27 @@ describe("popup sambutan", () => {
         }
       },
     );
-    mockApi({ "/settings": { ...ketua({ popupText: null }), popups: [poster(1, { title: null })] } });
+    mockApi({ "/settings": ketua([poster(1, { title: null }), sambutan()]) });
+    renderWithApp(<PopupSambutan />);
+
+    expect(await screen.findByRole("dialog", { name: "Pengumuman" })).toBeInTheDocument();
+    expect(screen.getByText("Halaman 1 dari 2")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Popup berikutnya" }));
+    expect(screen.getByRole("dialog", { name: "Selamat datang di Cabang Uji" })).toBeInTheDocument();
+  });
+
+  it("hanya pengumuman: tidak ada nama ketua dan tidak ada tombol geser", async () => {
+    vi.stubGlobal(
+      "Image",
+      class {
+        onload: (() => void) | null = null;
+        onerror: (() => void) | null = null;
+        set src(_: string) {
+          queueMicrotask(() => this.onload?.());
+        }
+      },
+    );
+    mockApi({ "/settings": ketua([poster(1, { title: null })]) });
     renderWithApp(<PopupSambutan />);
 
     expect(await screen.findByRole("dialog", { name: "Pengumuman" })).toBeInTheDocument();

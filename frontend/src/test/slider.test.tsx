@@ -18,6 +18,7 @@ const slide = (id: number, extra: Partial<Slide> = {}): Slide => ({
   mobileImageUrl: null,
   linkUrl: null,
   showWhole: false,
+  showTitle: true,
   ...extra,
 });
 
@@ -28,7 +29,7 @@ const tampil = () => screen.getByRole("group").getAttribute("aria-label");
 
 describe("slider beranda", () => {
   it("menampilkan gambar dari admin tanpa tulisan nama cabang di atasnya", async () => {
-    beranda([slide(1, { mobileImageUrl: "/storage/slides/1-hp.jpg", linkUrl: "/event" })]);
+    beranda([slide(1, { mobileImageUrl: "/storage/slides/1-hp.jpg", linkUrl: "/event", showTitle: false })]);
     const { container } = renderWithApp(<SliderBeranda />);
 
     expect(await screen.findByRole("img", { name: "Slide 1" })).toHaveAttribute("src", "/storage/slides/1.jpg");
@@ -38,6 +39,40 @@ describe("slider beranda", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveClass("sr-only");
     expect(screen.queryByRole("link", { name: /Lihat Agenda|Cari Dokter/ })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Slide berikutnya" })).not.toBeInTheDocument();
+  });
+
+  it("menulis judul, teks pendamping, dan tombol di atas gambar", async () => {
+    beranda([slide(1, { subtitle: "Daftar sekarang.", linkUrl: "/event", buttonLabel: "Lihat acara" })]);
+    const { container } = renderWithApp(<SliderBeranda />);
+
+    expect(await screen.findByText("Slide 1")).toBeInTheDocument();
+    expect(screen.getByText("Daftar sekarang.")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Lihat acara" })).toHaveAttribute("href", "/event");
+    // Gambarnya sendiri tidak dibacakan ulang, dan tautan gambar bukan tujuan papan ketik.
+    expect(container.querySelector("img")).toHaveAttribute("alt", "");
+    expect(screen.getByRole("link", { name: "Slide 1" })).toHaveAttribute("tabindex", "-1");
+  });
+
+  it("tanpa tulisan di atas gambar bila saklarnya dimatikan, dan tombol butuh tautan", async () => {
+    beranda([slide(1, { showTitle: false, subtitle: "Tersembunyi", buttonLabel: "Tombol" })]);
+    renderWithApp(<SliderBeranda />);
+
+    expect(await screen.findByRole("img", { name: "Slide 1" })).toBeInTheDocument();
+    expect(screen.queryByText("Tersembunyi")).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Tombol" })).not.toBeInTheDocument();
+  });
+
+  it("tetap berpindah sendiri bagi pengunjung yang mematikan animasi", async () => {
+    vi.stubGlobal("matchMedia", (query: string) => ({ matches: query.includes("reduce"), media: query, addEventListener() {}, removeEventListener() {} }));
+    beranda([slide(1), slide(2)]);
+    renderWithApp(<SliderBeranda />);
+    await screen.findByRole("button", { name: "Jeda slide" });
+    vi.useFakeTimers();
+    // Penghitung waktu dipasang ulang dengan jam tiruan.
+    fireEvent.click(screen.getByRole("button", { name: "Lihat slide 2" }));
+
+    act(() => vi.advanceTimersByTime(6000));
+    expect(tampil()).toBe("1 dari 2");
   });
 
   it("digeser dengan tombol, titik, dan jari", async () => {

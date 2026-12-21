@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 
 /** Satu gambar di slider beranda. */
-#[Fillable(['title', 'image_path', 'mobile_image_path', 'link_url', 'show_whole', 'is_published', 'sort_order'])]
+#[Fillable(['title', 'subtitle', 'image_path', 'mobile_image_path', 'link_url', 'button_label', 'show_whole', 'show_title', 'is_published', 'sort_order'])]
 class Slide extends Model
 {
     use DeletesUploadedFiles, Publishable;
@@ -28,6 +28,7 @@ class Slide extends Model
     {
         return [
             'show_whole' => 'boolean',
+            'show_title' => 'boolean',
             'is_published' => 'boolean',
             'sort_order' => 'integer',
         ];

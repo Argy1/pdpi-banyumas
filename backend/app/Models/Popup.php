@@ -8,11 +8,18 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
-/** Satu halaman popup tambahan, tampil sesudah sambutan ketua. */
-#[Fillable(['image_path', 'title', 'text', 'button_label', 'button_url', 'ends_on', 'is_published', 'sort_order'])]
+/**
+ * Satu halaman popup. Jenis "gambar" adalah pengumuman bergambar; jenis "sambutan" menampilkan
+ * foto dan nama ketua dari pengaturan situs, jadi tidak punya gambar sendiri.
+ */
+#[Fillable(['layout', 'image_path', 'title', 'text', 'button_label', 'button_url', 'ends_on', 'is_published', 'sort_order'])]
 class Popup extends Model
 {
     use DeletesUploadedFiles, Publishable;
+
+    public const LAYOUT_GAMBAR = 'gambar';
+
+    public const LAYOUT_SAMBUTAN = 'sambutan';
 
     /** Yang belum lewat tanggal akhirnya; tanpa tanggal berarti selalu berlaku. */
     public function scopeCurrent(Builder $query): void

@@ -85,30 +85,6 @@ class SettingsAndMessagesTest extends TestCase
             ->assertJsonPath('directoryUrl', null);
     }
 
-    public function test_teks_popup_hanya_terkirim_bila_dinyalakan_dan_diisi(): void
-    {
-        $this->seed(DatabaseSeeder::class);
-        $this->getJson('/api/v1/settings')->assertJsonPath('chairman.popupText', null);
-
-        Livewire::test(ManageSiteSettings::class)
-            ->assertSchemaStateSet(['popup_enabled' => true])
-            ->fillForm(['popup_text' => 'Selamat datang.'])
-            ->call('save')
-            ->assertHasNoFormErrors();
-        $this->getJson('/api/v1/settings')->assertJsonPath('chairman.popupText', 'Selamat datang.');
-
-        Livewire::test(ManageSiteSettings::class)
-            ->fillForm(['popup_enabled' => false])
-            ->call('save')
-            ->assertHasNoFormErrors();
-        $this->getJson('/api/v1/settings')->assertJsonPath('chairman.popupText', null);
-
-        Livewire::test(ManageSiteSettings::class)
-            ->fillForm(['popup_text' => str_repeat('a', 401)])
-            ->call('save')
-            ->assertHasFormErrors(['popup_text']);
-    }
-
     public function test_menyimpan_tanpa_perubahan_tidak_merusak_data(): void
     {
         // Tanpa Repeater::fake(): bentuk data di formulir sama seperti di browser.

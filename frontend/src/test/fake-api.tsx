@@ -28,7 +28,7 @@ export const settings: Settings = {
   hero: { imageUrl: null, credit: null },
   popups: [],
   logoUrl: null,
-  chairman: { name: null, photoUrl: null, greetingTitle: null, greeting: null, quote: null, popupText: null },
+  chairman: { name: null, photoUrl: null, greetingTitle: null, greeting: null, quote: null },
   history: null,
   vision: null,
   mission: [],

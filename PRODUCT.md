@@ -35,7 +35,7 @@ Frontend React (folder `frontend/`) membaca API Laravel (folder `backend/`). Hal
 - Logo resmi PDPI dipakai apa adanya. Hanya logo ini yang wajib dipertahankan.
 - Ciri khas Banyumas boleh dan sebaiknya diangkat sebagai pembeda.
 - Permintaan klien (8 Desember 2026): beranda berupa landing page dengan foto Banyumas di latar; motif batik jahe tidak dipakai lagi.
-- Permintaan klien (20 Desember 2026): layar pertama beranda menjadi slider gambar yang diatur admin, seperti papdipurwokerto.or.id, tanpa judul besar; popup saat web dibuka bisa beberapa halaman, sambutan ketua selalu pertama.
+- Permintaan klien (20 Desember 2026): layar pertama beranda menjadi slider gambar yang diatur admin, seperti papdipurwokerto.or.id, tanpa judul besar; popup saat web dibuka bisa beberapa halaman. Revisi 21 Desember 2026: slider bergerak otomatis dengan judul di atas gambar; sambutan ketua digabung ke menu Popup (jenis Sambutan) supaya admin tidak berpindah menu.
 - Anggota cabang dapat dicari lewat Direktori PDPI (direktoripdpi.com) dari web ini; datanya tidak disalin.
 - Anti-acuan yang diminta pengguna: tampilan klikpdpi.com (blok logo di tengah, kartu geser melengkung, hijau tua dengan jingga, judul serif, menu berbentuk pil mengambang).
 

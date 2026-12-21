@@ -73,8 +73,6 @@ class PublicData
                 'greetingTitle' => $s->chairman_greeting_title,
                 'greeting' => $s->chairman_greeting,
                 'quote' => $s->chairman_quote,
-                // Kosong berarti popup sambutan tidak ditampilkan.
-                'popupText' => $s->popup_enabled && filled($s->popup_text) ? $s->popup_text : null,
             ],
             'history' => $s->history,
             'vision' => $s->vision,
@@ -232,10 +230,14 @@ class PublicData
         return [
             'id' => $slide->id,
             'title' => $slide->title,
+            'subtitle' => $slide->subtitle,
             'imageUrl' => self::fileUrl($slide->image_path),
             'mobileImageUrl' => self::fileUrl($slide->mobile_image_path),
             'linkUrl' => $slide->link_url,
+            // Tombol hanya ada bila ada tautannya.
+            'buttonLabel' => $slide->link_url ? $slide->button_label : null,
             'showWhole' => $slide->show_whole,
+            'showTitle' => $slide->show_title,
         ];
     }
 
@@ -244,6 +246,7 @@ class PublicData
     {
         return [
             'id' => $popup->id,
+            'layout' => $popup->layout,
             'title' => $popup->title,
             'imageUrl' => self::fileUrl($popup->image_path),
             'text' => $popup->text,

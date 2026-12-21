@@ -53,6 +53,29 @@ class LandingContentTest extends TestCase
         Storage::disk('public')->assertMissing($slide->mobile_image_path);
     }
 
+    public function test_tulisan_di_atas_slide_terkirim_dan_tombol_butuh_tautan(): void
+    {
+        Livewire::test(ManageSlides::class)
+            ->callAction(CreateAction::class, data: [
+                'title' => 'Seminar',
+                'subtitle' => 'Daftar sekarang.',
+                'image_path' => UploadedFile::fake()->image('a.jpg'),
+                'link_url' => '/event',
+                'button_label' => 'Lihat acara',
+            ])
+            ->assertHasNoActionErrors();
+        Slide::query()->update(['is_published' => true]);
+
+        Slide::query()->create(['title' => 'Poster', 'image_path' => 'slides/p.jpg', 'button_label' => 'Tanpa tautan', 'show_title' => false, 'is_published' => true, 'sort_order' => 5]);
+
+        $this->getJson('/api/v1/home')
+            ->assertJsonPath('slides.0.subtitle', 'Daftar sekarang.')
+            ->assertJsonPath('slides.0.buttonLabel', 'Lihat acara')
+            ->assertJsonPath('slides.0.showTitle', true)
+            ->assertJsonPath('slides.1.buttonLabel', null)
+            ->assertJsonPath('slides.1.showTitle', false);
+    }
+
     public function test_tautan_slide_menolak_skema_berbahaya(): void
     {
         foreach (['javascript:alert(1)', '//situs-lain.test', 'bukan alamat'] as $link) {
@@ -96,10 +119,34 @@ class LandingContentTest extends TestCase
 
         $popup = Popup::query()->sole();
         $this->getJson('/api/v1/settings')
+            ->assertJsonPath('popups.0.layout', 'gambar')
             ->assertJsonPath('popups.0.title', 'Seminar')
             ->assertJsonPath('popups.0.imageUrl', '/storage/'.$popup->image_path)
             ->assertJsonPath('popups.0.buttonLabel', 'Daftar')
             ->assertJsonPath('popups.0.buttonUrl', 'https://daftar.example.test');
+    }
+
+    public function test_sambutan_ketua_dibuat_di_menu_popup_tanpa_gambar_dan_bisa_diurutkan(): void
+    {
+        // Sambutan wajib berteks; gambar tidak diminta karena fotonya dari tab Ketua.
+        Livewire::test(ManagePopups::class)
+            ->callAction(CreateAction::class, data: ['layout' => 'sambutan'])
+            ->assertHasActionErrors(['text']);
+
+        Livewire::test(ManagePopups::class)
+            ->callAction(CreateAction::class, data: ['layout' => 'sambutan', 'text' => 'Salam sehat.', 'title' => 'Salam ketua'])
+            ->assertHasNoActionErrors();
+        Popup::query()->create(['title' => 'Poster', 'image_path' => 'popups/a.jpg', 'is_published' => true, 'sort_order' => 3]);
+        Popup::query()->where('layout', 'sambutan')->update(['sort_order' => 1]);
+
+        $this->getJson('/api/v1/settings')
+            ->assertJsonCount(2, 'popups')
+            ->assertJsonPath('popups.0.layout', 'sambutan')
+            ->assertJsonPath('popups.0.title', 'Salam ketua')
+            ->assertJsonPath('popups.0.text', 'Salam sehat.')
+            ->assertJsonPath('popups.0.imageUrl', null)
+            ->assertJsonPath('popups.1.layout', 'gambar')
+            ->assertJsonMissingPath('chairman.popupText');
     }
 
     public function test_popup_berhenti_tampil_sesudah_tanggal_akhirnya(): void

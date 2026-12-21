@@ -15,7 +15,7 @@ Dokumen ini ikut repositori publik, jadi jangan menulis data asli di sini.
 - [x] File SK (tersimpan tertutup, tidak bisa diunduh sampai diizinkan)
 - [x] Daftar pengurus: nama, jabatan, bidang
 - [x] Foto ketua, sekretaris, dan bendahara
-- [x] Teks popup sambutan
+- [x] Teks popup sambutan (menu Popup, jenis Sambutan ketua)
 - [x] Berita dan album galeri pertama
 
 Daftar isi web yang masih kosong ada di [catatan-revisi.md](catatan-revisi.md).

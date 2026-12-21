@@ -37,13 +37,19 @@ class SlideResource extends ContentResource
     public static function form(Schema $schema): Schema
     {
         return $schema->columns(2)->components([
-            TextInput::make('title')->label('Judul singkat')->required()->maxLength(150)
-                ->helperText('Tidak ditulis di atas gambar; dibacakan pembaca layar.')->columnSpanFull(),
+            TextInput::make('title')->label('Judul')->required()->maxLength(150)
+                ->helperText('Tampil besar di atas gambar (bila saklar "Tulis judul di atas gambar" menyala) dan dibacakan pembaca layar.')->columnSpanFull(),
+            TextInput::make('subtitle')->label('Teks pendamping (boleh kosong)')->maxLength(200)
+                ->helperText('Satu kalimat pendek di bawah judul.')->columnSpanFull(),
             Uploads::image('image_path', 'slides', 1920)->label('Gambar')->required()
                 ->helperText('Mendatar, paling pas 1920 × 800 piksel. JPG, PNG, atau WebP, paling besar 10 MB.')->columnSpanFull(),
             Uploads::image('mobile_image_path', 'slides', 1080)->label('Gambar untuk ponsel (boleh kosong)')
                 ->helperText('Tegak, paling pas 1080 × 1350 piksel. Bila kosong, ponsel memakai gambar di atas.')->columnSpanFull(),
-            Links::input('link_url', 'Tautan saat gambar diklik (boleh kosong)')->columnSpanFull(),
+            Links::input('link_url', 'Tautan saat slide diklik (boleh kosong)'),
+            TextInput::make('button_label')->label('Tulisan tombol (boleh kosong)')->maxLength(40)
+                ->helperText('Tombol tampil bila tautan juga diisi.'),
+            Toggle::make('show_title')->label('Tulis judul di atas gambar')->default(true)
+                ->helperText('Matikan untuk poster yang sudah bertulisan.'),
             Toggle::make('show_whole')->label('Tampilkan gambar utuh')
                 ->helperText('Nyalakan untuk poster bertulisan supaya tidak terpotong.'),
             Toggle::make('is_published')->label('Tampilkan di web')->default(true),

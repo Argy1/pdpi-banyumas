@@ -23,7 +23,7 @@ export type Settings = {
   directoryUrl: string | null;
   /** Foto kepala halaman; kosong memakai bawaan web. */
   hero: { imageUrl: string | null; credit: string | null };
-  /** Halaman popup tambahan, tampil sesudah sambutan ketua. */
+  /** Halaman popup menurut urutan di admin: sambutan ketua dan pengumuman. */
   popups: Popup[];
   logoUrl: string | null;
   chairman: {
@@ -32,8 +32,6 @@ export type Settings = {
     greetingTitle: string | null;
     greeting: string | null;
     quote: string | null;
-    /** Isi popup sambutan; null berarti popup tidak ditampilkan. */
-    popupText: string | null;
   };
   history: string | null;
   vision: string | null;
@@ -43,8 +41,10 @@ export type Settings = {
 
 export type Popup = {
   id: number;
+  /** "sambutan": teks kiri, foto kanan (foto dan nama dari chairman). "gambar": pengumuman bergambar. */
+  layout?: "gambar" | "sambutan";
   title: string | null;
-  imageUrl: string;
+  imageUrl: string | null;
   text: string | null;
   buttonLabel: string | null;
   buttonUrl: string | null;
@@ -52,11 +52,15 @@ export type Popup = {
 
 export type Slide = {
   id: number;
-  /** Tidak ditulis di atas gambar; dipakai pembaca layar. */
   title: string;
+  subtitle?: string | null;
   imageUrl: string;
   mobileImageUrl: string | null;
   linkUrl: string | null;
+  /** Hanya ada bila linkUrl diisi. */
+  buttonLabel?: string | null;
+  /** Judul dan teks pendamping ditulis di atas gambar; mati untuk poster yang sudah bertulisan. */
+  showTitle?: boolean;
   /** Poster bertulisan: ditampilkan utuh, tidak dipotong mengikuti bingkai. */
   showWhole: boolean;
 };

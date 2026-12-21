@@ -99,10 +99,19 @@
   /* Foto mengendap sekali saat web pertama dibuka. */
   .foto-endap { animation: endap 1.8s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
   @keyframes endap { from { transform: scale(1.09); } }
+
+  /* Tulisan di atas slide muncul bergantian dari bawah setiap kali slidenya tampil. */
+  [data-aktif="true"] .teks-naik { animation: naik 0.85s cubic-bezier(0.16, 1, 0.3, 1) backwards; animation-delay: calc(var(--urut, 0) * 110ms + 250ms); }
+  @keyframes naik { from { opacity: 0; transform: translateY(1.1rem); } }
+
+  /* Garis kecil di bawah slide yang terisi sampai slide berikutnya tiba. */
+  .garis-isi { transform-origin: left; animation: isi var(--jeda, 6000ms) linear forwards; }
+  @keyframes isi { from { transform: scaleX(0); } }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .foto-endap { animation: none; }
+  [data-aktif="true"] .teks-naik { animation: none; }
 }
 
 /* Isi berita dari editor di panel admin */

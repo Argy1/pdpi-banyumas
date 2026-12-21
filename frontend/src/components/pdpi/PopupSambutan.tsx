@@ -31,8 +31,8 @@ function useGambarSiap(src: string | null) {
 }
 
 /**
- * Popup yang muncul sekali setiap web dibuka atau dimuat ulang: sambutan ketua lebih dulu (bila
- * teksnya diisi dan dinyalakan di admin), lalu popup tambahan dari menu Popup. Bisa digeser.
+ * Popup yang muncul sekali setiap web dibuka atau dimuat ulang. Semuanya diatur di satu menu Popup:
+ * sambutan ketua (teks kiri, foto kanan) dan pengumuman bergambar, sesuai urutan di admin. Bisa digeser.
  */
 export function PopupSambutan() {
   const [ditutup, setDitutup] = useState(false);
@@ -44,12 +44,13 @@ export function PopupSambutan() {
   const gulir = useRef<HTMLDivElement>(null);
 
   const chairman = settings?.chairman;
-  const isi = paragraphs(chairman?.popupText);
-  const adaSambutan = isi.length > 0;
-  const tambahan = settings?.popups ?? [];
-  const jumlah = (adaSambutan ? 1 : 0) + tambahan.length;
+  const daftar = settings?.popups ?? [];
+  const jumlah = daftar.length;
+  const adaSambutan = daftar.some((popup) => popup.layout === "sambutan");
+  // Foto ketua dipakai halaman sambutan; kotak melebar bila ada.
   const foto = adaSambutan ? (chairman?.photoUrl ?? null) : null;
-  const siap = useGambarSiap(adaSambutan ? foto : (tambahan[0]?.imageUrl ?? null));
+  const awal = daftar[0];
+  const siap = useGambarSiap(!awal ? null : awal.layout === "sambutan" ? foto : awal.imageUrl);
 
   const indeks = jumlah ? halaman % jumlah : 0;
   const pindah = (arah: 1 | -1) => {
@@ -65,9 +66,9 @@ export function PopupSambutan() {
 
   const tutup = () => setDitutup(true);
   const banyak = jumlah > 1;
-  const popupAktif = tambahan[indeks - (adaSambutan ? 1 : 0)];
+  const popupAktif = daftar[indeks];
   // Tanpa teks di halaman yang tampil, tidak ada keterangan yang bisa dirujuk kotak dialog.
-  const adaKeterangan = popupAktif ? Boolean(popupAktif.text) : true;
+  const adaKeterangan = popupAktif ? popupAktif.layout === "sambutan" || Boolean(popupAktif.text) : true;
 
   /** Semua halaman ditumpuk di satu sel supaya tinggi kotak tidak berubah-ubah saat digeser. */
   const letak = (nomor: number) => ({
@@ -98,25 +99,21 @@ export function PopupSambutan() {
           className={cn(
             "fixed inset-0 z-50 m-auto flex h-fit max-h-[calc(100dvh-1.5rem)] w-[calc(100%-2rem)] flex-col overflow-hidden rounded-3xl bg-dasar text-malam shadow-2xl focus-visible:outline-none",
             "duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-bottom-4 motion-reduce:animate-none",
-            foto ? "max-w-[20.5rem] md:max-w-[46rem]" : tambahan.length ? "max-w-[20.5rem] md:max-w-[34rem]" : "max-w-[26rem]",
+            foto ? "max-w-[20.5rem] md:max-w-[46rem]" : adaSambutan && jumlah === 1 ? "max-w-[26rem]" : "max-w-[20.5rem] md:max-w-[34rem]",
           )}
         >
           {/* Hanya isinya yang digulir, supaya tombol tutup dan geser tetap di tempat di layar pendek. */}
           <div ref={gulir} className="min-h-0 overflow-y-auto" {...(banyak ? geser : {})}>
             <div className="grid grid-cols-[minmax(0,1fr)] overflow-x-clip">
-              {adaSambutan ? (
-                <div {...letak(0)}>
-                  <Sambutan chairman={chairman} isi={isi} foto={foto} siteName={siteName} aktif={indeks === 0} pathname={pathname} tutup={tutup} />
+              {daftar.map((popup, nomor) => (
+                <div key={popup.id} {...letak(nomor)}>
+                  {popup.layout === "sambutan" ? (
+                    <Sambutan popup={popup} chairman={chairman} foto={foto} siteName={siteName} aktif={indeks === nomor} pathname={pathname} tutup={tutup} />
+                  ) : (
+                    <Pengumuman popup={popup} aktif={indeks === nomor} tutup={tutup} />
+                  )}
                 </div>
-              ) : null}
-              {tambahan.map((popup, nomor) => {
-                const urutan = nomor + (adaSambutan ? 1 : 0);
-                return (
-                  <div key={popup.id} {...letak(urutan)}>
-                    <Pengumuman popup={popup} aktif={indeks === urutan} tutup={tutup} />
-                  </div>
-                );
-              })}
+              ))}
             </div>
           </div>
 
@@ -160,8 +157,8 @@ export function PopupSambutan() {
 }
 
 type SambutanProps = {
+  popup: Popup;
   chairman: Settings["chairman"];
-  isi: string[];
   foto: string | null;
   siteName: string;
   aktif: boolean;
@@ -170,7 +167,8 @@ type SambutanProps = {
 };
 
 /** Teks di kiri, potret di kanan. Di ponsel potret mengecil di samping judul. */
-function Sambutan({ chairman, isi, foto, siteName, aktif, pathname, tutup }: SambutanProps) {
+function Sambutan({ popup, chairman, foto, siteName, aktif, pathname, tutup }: SambutanProps) {
+  const isi = paragraphs(popup.text);
   const diBeranda = pathname === "/" || pathname === "/beranda";
   const Judul = aktif ? DialogTitle : "p";
 
@@ -202,7 +200,7 @@ function Sambutan({ chairman, isi, foto, siteName, aktif, pathname, tutup }: Sam
             foto ? "col-start-1 row-start-1 self-end text-[1.05rem] md:self-auto md:text-[1.6rem]" : "pr-9 text-xl md:text-[1.6rem]",
           )}
         >
-          {chairman.greetingTitle || `Selamat datang di ${siteName}`}
+          {popup.title || `Selamat datang di ${siteName}`}
         </Judul>
         {/* Hanya halaman yang tampil yang menjadi keterangan dialog. */}
         {aktif ? (
@@ -229,7 +227,7 @@ function Sambutan({ chairman, isi, foto, siteName, aktif, pathname, tutup }: Sam
   );
 }
 
-/** Popup tambahan: gambar utuh di atas, lalu judul, teks, dan tombol bila diisi. */
+/** Pengumuman: gambar utuh di atas, lalu judul, teks, dan tombol bila diisi. */
 function Pengumuman({ popup, aktif, tutup }: { popup: Popup; aktif: boolean; tutup: () => void }) {
   const Judul = aktif ? DialogTitle : "p";
   const adaTulisan = Boolean(popup.title || popup.text || popup.buttonUrl);
@@ -239,7 +237,7 @@ function Pengumuman({ popup, aktif, tutup }: { popup: Popup; aktif: boolean; tut
     <div className="flex h-full flex-col">
       {popup.title ? null : <Judul className="sr-only">Pengumuman</Judul>}
       <div className="flex flex-1 items-center justify-center bg-kabut">
-        <img src={popup.imageUrl} alt={popup.title ?? "Gambar pengumuman"} className="max-h-[44dvh] w-full object-contain md:max-h-[60dvh]" />
+        {popup.imageUrl ? <img src={popup.imageUrl} alt={popup.title ?? "Gambar pengumuman"} className="max-h-[44dvh] w-full object-contain md:max-h-[60dvh]" /> : null}
       </div>
       {adaTulisan ? (
         <div className="p-5 md:p-7">

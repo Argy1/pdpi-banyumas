@@ -129,8 +129,8 @@ pdpi banyumas/
 | `galleries` | Album: judul, kategori, tanggal, daftar foto (kolom JSON `photos`, foto pertama jadi sampul) |
 | `partners`, `faqs`, `stats` | Mitra, tanya jawab, angka statistik |
 | `contact_messages` | Pesan masuk dan status tindak lanjut |
-| `slides` | Gambar slider beranda (lebar dan ponsel), tautan, urutan |
-| `popups` | Halaman popup tambahan: gambar, judul, teks, tombol, tanggal akhir |
+| `slides` | Gambar slider beranda (lebar dan ponsel), judul, teks pendamping, tombol, tautan, urutan |
+| `popups` | Semua halaman popup: jenis (sambutan ketua atau pengumuman bergambar), gambar, judul, teks, tombol, tanggal akhir, urutan |
 
 ## 6. API publik
 
@@ -138,7 +138,7 @@ Semua hanya-baca kecuali kontak.
 
 | Alamat `/api/v1` | Kegunaan |
 |---|---|
-| `GET /settings`, `/home` | Identitas dan isi beranda; popup tambahan ikut di `/settings`, gambar slider di `/home` |
+| `GET /settings`, `/home` | Identitas dan isi beranda; semua popup ikut di `/settings`, gambar slider di `/home` |
 | `GET /management`, `/young-members`, `/milestones` | Organisasi |
 | `GET /programs`, `/faqs`, `/galleries` | Konten pendukung; mitra ikut dalam `/home` |
 | `GET /stats/{penempatan}` | Angka per halaman |
