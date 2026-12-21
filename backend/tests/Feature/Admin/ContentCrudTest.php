@@ -5,7 +5,6 @@ namespace Tests\Feature\Admin;
 use App\Filament\Resources\Documents\Pages\ManageDocuments;
 use App\Filament\Resources\Events\Pages\CreateEvent;
 use App\Filament\Resources\Events\Pages\EditEvent;
-use App\Filament\Resources\Faqs\Pages\ManageFaqs;
 use App\Filament\Resources\Galleries\Pages\ManageGalleries;
 use App\Filament\Resources\ManagementPeriods\Pages\CreateManagementPeriod;
 use App\Filament\Resources\ManagementPeriods\Pages\EditManagementPeriod;
@@ -13,22 +12,15 @@ use App\Filament\Resources\Milestones\Pages\ManageMilestones;
 use App\Filament\Resources\News\Pages\CreateNews;
 use App\Filament\Resources\News\Pages\EditNews;
 use App\Filament\Resources\News\Pages\ListNews;
-use App\Filament\Resources\Partners\Pages\ManagePartners;
 use App\Filament\Resources\Programs\Pages\ManagePrograms;
-use App\Filament\Resources\RoadmapItems\Pages\ManageRoadmapItems;
-use App\Filament\Resources\Stats\Pages\ManageStats;
 use App\Filament\Resources\YoungMembers\Pages\ManageYoungMembers;
 use App\Models\Document;
 use App\Models\Event;
-use App\Models\Faq;
 use App\Models\Gallery;
 use App\Models\ManagementPeriod;
 use App\Models\Milestone;
 use App\Models\News;
-use App\Models\Partner;
 use App\Models\Program;
-use App\Models\RoadmapItem;
-use App\Models\Stat;
 use App\Models\User;
 use App\Models\YoungMember;
 use Filament\Actions\CreateAction;
@@ -65,11 +57,7 @@ class ContentCrudTest extends TestCase
     {
         return [
             'program' => [ManagePrograms::class, Program::class, ['title' => 'Program A', 'pillar' => 'Ilmiah', 'status' => 'berjalan'], ['title' => 'Program B']],
-            'peta jalan' => [ManageRoadmapItems::class, RoadmapItem::class, ['year' => 2027, 'quarter' => 1, 'status' => 'rencana', 'task' => 'Tugas A'], ['task' => 'Tugas B']],
             'sejarah' => [ManageMilestones::class, Milestone::class, ['year' => 1973, 'description' => 'Peristiwa A'], ['description' => 'Peristiwa B']],
-            'mitra' => [ManagePartners::class, Partner::class, ['name' => 'Mitra A', 'url' => 'https://example.test'], ['name' => 'Mitra B']],
-            'faq' => [ManageFaqs::class, Faq::class, ['question' => 'Tanya A?', 'answer' => 'Jawab'], ['question' => 'Tanya B?']],
-            'statistik' => [ManageStats::class, Stat::class, ['label' => 'Anggota', 'value' => 10, 'placement' => 'beranda'], ['value' => 20]],
             'anggota muda' => [ManageYoungMembers::class, YoungMember::class, ['name' => 'dr. Uji A'], ['name' => 'dr. Uji B']],
         ];
     }
@@ -135,7 +123,7 @@ class ContentCrudTest extends TestCase
     public function test_event_tambah_ubah_hapus(): void
     {
         Livewire::test(CreateEvent::class)
-            ->fillForm(['title' => 'Simposium', 'category' => 'ilmiah', 'format' => 'offline', 'starts_at' => '2027-01-10 08:00', 'quota' => 50])
+            ->fillForm(['title' => 'Simposium', 'category' => 'ilmiah', 'format' => 'offline', 'starts_at' => '2027-01-10 08:00', 'quota' => 50, 'show_in_slider' => false])
             ->call('create')
             ->assertHasNoFormErrors();
 

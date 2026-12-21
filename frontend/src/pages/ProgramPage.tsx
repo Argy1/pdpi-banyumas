@@ -6,13 +6,13 @@ import { FilterBar } from "@/components/pdpi/FilterBar";
 import { ResultMeta } from "@/components/pdpi/ResultMeta";
 import { EmptyState } from "@/components/pdpi/EmptyState";
 import { QueryView } from "@/components/pdpi/DataState";
-import { usePrograms, useSiteName, useStats } from "@/hooks/use-api";
-import type { Program, RoadmapItem } from "@/lib/api";
+import { usePrograms, useSiteName } from "@/hooks/use-api";
+import type { Program } from "@/lib/api";
 import { matchesQuery } from "@/lib/pdpi-data-utils";
 
 const pilar = ["Pendidikan", "Ilmiah", "Pengabdian", "Kemitraan"];
 
-type Tab = "katalog" | "roadmap" | "impact";
+type Tab = "katalog" | "impact";
 
 const detailFields = [
   ["output", "Output"],
@@ -107,31 +107,6 @@ function Catalogue({ programs }: { programs: Program[] }) {
   );
 }
 
-function Roadmap({ items }: { items: RoadmapItem[] }) {
-  const years = Array.from(new Set(items.map((item) => item.year)));
-
-  return (
-    <div className="space-y-9">
-      {years.map((year) => (
-        <div key={year}>
-          <h2 className="text-3xl text-slamet">{year}</h2>
-          <ul className="mt-3 border-t border-garis">
-            {items
-              .filter((item) => item.year === year)
-              .map((item) => (
-                <li key={item.id} className="grid gap-2 border-b border-garis py-4 sm:grid-cols-[9rem_1fr_auto] sm:items-baseline sm:gap-6">
-                  <p className="font-judul text-lg font-extrabold">Triwulan {item.quarter}</p>
-                  <p>{item.task}</p>
-                  <span className={`cap justify-self-start ${tonaStatus[item.status] ?? "bg-kabut text-redup"}`}>{item.statusLabel}</span>
-                </li>
-              ))}
-          </ul>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 function ImpactTable({ programs }: { programs: Program[] }) {
   return (
     <div className="overflow-hidden rounded-2xl border border-garis bg-white">
@@ -166,25 +141,12 @@ function ImpactTable({ programs }: { programs: Program[] }) {
 export default function ProgramPage() {
   const name = useSiteName();
   const query = usePrograms();
-  const extraStats = useStats("program").data ?? [];
   const [activeTab, setActiveTab] = useState<Tab>("katalog");
 
   const programs = query.data?.programs ?? [];
-  const roadmap = query.data?.roadmap ?? [];
-
-  const stats = [
-    ...(programs.length
-      ? [
-          { label: "Program", value: programs.length },
-          { label: "Sedang Berjalan", value: programs.filter((item) => item.status === "berjalan").length },
-        ]
-      : []),
-    ...extraStats,
-  ];
 
   const tabs = [
     { id: "katalog" as const, label: "Katalog Program" },
-    ...(roadmap.length ? [{ id: "roadmap" as const, label: "Peta Jalan" }] : []),
     ...(programs.length ? [{ id: "impact" as const, label: "Matriks Dampak" }] : []),
   ];
   const tab = tabs.some((item) => item.id === activeTab) ? activeTab : "katalog";
@@ -196,7 +158,6 @@ export default function ProgramPage() {
           title: "Program kerja",
           description: "Program disusun berdasarkan empat pilar: Pendidikan, Ilmiah, Pengabdian, dan Kemitraan.",
           breadcrumbs: [{ label: "Beranda", href: "/" }, { label: "Profil", href: "/tentang" }, { label: "Program Kerja" }],
-          stats,
           secondaryCta: { label: "Kolaborasi program", href: "/kontak?topic=kolaborasi" },
         }}
       />
@@ -220,9 +181,7 @@ export default function ProgramPage() {
 
         <div id="katalog">
           <QueryView query={query}>
-            {() =>
-              tab === "roadmap" ? <Roadmap items={roadmap} /> : tab === "impact" ? <ImpactTable programs={programs} /> : <Catalogue programs={programs} />
-            }
+            {() => (tab === "impact" ? <ImpactTable programs={programs} /> : <Catalogue programs={programs} />)}
           </QueryView>
         </div>
       </SectionShell>

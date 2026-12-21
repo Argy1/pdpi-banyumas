@@ -133,8 +133,8 @@
 
             <section class="pdpi-panel" aria-labelledby="pdpi-events">
                 <header class="pdpi-panel-head">
-                    <h2 id="pdpi-events">Event mendatang</h2>
-                    <a href="{{ \App\Filament\Resources\Events\EventResource::getUrl() }}" class="pdpi-more">Semua event</a>
+                    <h2 id="pdpi-events">Agenda mendatang</h2>
+                    <a href="{{ \App\Filament\Resources\Events\EventResource::getUrl() }}" class="pdpi-more">Semua agenda</a>
                 </header>
 
                 @forelse ($summary->upcomingEvents() as $event)
@@ -162,8 +162,8 @@
                 @empty
                     <div class="pdpi-empty">
                         <x-filament::icon icon="heroicon-o-calendar" class="pdpi-empty-icon" />
-                        <p>Belum ada event mendatang.</p>
-                        <a href="{{ \App\Filament\Resources\Events\EventResource::getUrl('create') }}" class="pdpi-more">Tambah event</a>
+                        <p>Belum ada agenda mendatang.</p>
+                        <a href="{{ \App\Filament\Resources\Events\EventResource::getUrl('create') }}" class="pdpi-more">Tambah agenda</a>
                     </div>
                 @endforelse
             </section>

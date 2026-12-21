@@ -77,7 +77,6 @@ export default function EventPage() {
           title: "Agenda kegiatan",
           description: `Kegiatan ilmiah dan organisasi ${name}, beserta pendaftarannya.`,
           breadcrumbs: [{ label: "Beranda", href: "/" }, { label: "Agenda" }],
-          stats: query.data?.stats,
           secondaryCta: { label: "Hubungi panitia", href: "/kontak?topic=event" },
         }}
       />

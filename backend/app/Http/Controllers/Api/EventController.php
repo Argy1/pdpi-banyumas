@@ -28,7 +28,6 @@ class EventController extends ListController
                 'cities' => Event::query()->published()->whereNotNull('city')->where('city', '!=', '')
                     ->distinct()->orderBy('city')->pluck('city'),
             ],
-            'stats' => PublicData::stats('event'),
         ]);
     }
 

@@ -11,23 +11,9 @@ import { SmartLink } from "@/components/pdpi/SmartLink";
 import { AnggotaCabang } from "@/components/pdpi/AnggotaCabang";
 import { Potret } from "@/components/pdpi/Gambar";
 import { useManagement, useSiteName } from "@/hooks/use-api";
-import type { ManagementPeriod, Stat } from "@/lib/api";
+import type { ManagementPeriod } from "@/lib/api";
 import { formatDate } from "@/lib/format";
 import { groupByDivision, matchesQuery } from "@/lib/pdpi-data-utils";
-
-/** Angka dihitung dari susunan pengurus; angka tambahan dari panel admin menyusul di belakangnya. */
-function heroStats(period: ManagementPeriod | null | undefined, extra: Stat[]) {
-  if (!period?.members.length) return extra;
-
-  const divisions = groupByDivision(period.members).filter((group) => !/^(pengurus inti|penasihat)$/i.test(group.division));
-
-  return [
-    { label: "Pengurus", value: period.uniqueMembers },
-    ...(divisions.length ? [{ label: "Bidang Kerja", value: divisions.length }] : []),
-    { label: "Awal Masa Bakti", value: period.startYear, isYear: true },
-    ...extra,
-  ];
-}
 
 function Keputusan({ period }: { period: ManagementPeriod }) {
   if (!period.decreeNumber) return null;
@@ -145,7 +131,6 @@ export default function PengurusPage() {
           title: period ? `Pengurus ${period.label}` : "Pengurus cabang",
           description: `Susunan pengurus ${name}.`,
           breadcrumbs: [{ label: "Beranda", href: "/" }, { label: "Profil", href: "/tentang" }, { label: "Pengurus" }],
-          stats: heroStats(period, query.data?.stats ?? []),
         }}
       />
 

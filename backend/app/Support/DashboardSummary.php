@@ -11,7 +11,6 @@ use App\Filament\Resources\Galleries\GalleryResource;
 use App\Filament\Resources\ManagementPeriods\ManagementPeriodResource;
 use App\Filament\Resources\News\NewsResource;
 use App\Filament\Resources\Programs\ProgramResource;
-use App\Filament\Resources\Slides\SlideResource;
 use App\Filament\Resources\YoungMembers\YoungMemberResource;
 use App\Models\ContactMessage;
 use App\Models\Document;
@@ -21,7 +20,6 @@ use App\Models\ManagementPeriod;
 use App\Models\News;
 use App\Models\Program;
 use App\Models\SiteSetting;
-use App\Models\Slide;
 use App\Models\YoungMember;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
@@ -64,7 +62,7 @@ class DashboardSummary
         }
 
         if ($soon = Event::query()->published()->upcoming()->where('starts_at', '<=', now()->addWeeks(2))->count()) {
-            $parts[] = "{$soon} event dalam dua minggu";
+            $parts[] = "{$soon} agenda dalam dua minggu";
         }
 
         if ($drafts = News::query()->whereNull('published_at')->count()) {
@@ -88,7 +86,7 @@ class DashboardSummary
         return [
             ['label' => 'Pesan belum dibaca', 'value' => $this->unreadCount(), 'url' => ContactMessageResource::getUrl()],
             ['label' => 'Berita terbit', 'value' => News::query()->published()->count(), 'url' => NewsResource::getUrl()],
-            ['label' => 'Event mendatang', 'value' => Event::query()->published()->upcoming()->count(), 'url' => EventResource::getUrl()],
+            ['label' => 'Agenda mendatang', 'value' => Event::query()->published()->upcoming()->count(), 'url' => EventResource::getUrl()],
             ['label' => 'Pengurus aktif', 'value' => $this->period?->uniqueMemberCount() ?? 0, 'url' => ManagementPeriodResource::getUrl()],
         ];
     }
@@ -105,7 +103,7 @@ class DashboardSummary
         $item = fn (string $label, bool $done, string $url): array => compact('label', 'done', 'url');
 
         return [
-            $item('Gambar slider beranda', Slide::query()->published()->exists(), SlideResource::getUrl()),
+            $item('Isi slider beranda', $this->hasSlide(), EventResource::getUrl()),
             $item('Susunan pengurus aktif', (bool) $this->period?->members->isNotEmpty(), ManagementPeriodResource::getUrl()),
             $item('Alamat sekretariat', filled($s->address), $setting('kontak')),
             $item('Email sekretariat', filled($s->email), $setting('kontak')),
@@ -177,12 +175,19 @@ class DashboardSummary
 
         return [
             $row('Berita', 'heroicon-o-newspaper', News::query()->published()->count(), News::query()->count(), 'draf atau terjadwal', NewsResource::getUrl(), NewsResource::getUrl('create')),
-            $row('Event', 'heroicon-o-calendar-days', Event::query()->published()->count(), Event::query()->count(), 'disembunyikan', EventResource::getUrl(), EventResource::getUrl('create')),
+            $row('Agenda', 'heroicon-o-calendar-days', Event::query()->published()->count(), Event::query()->count(), 'disembunyikan', EventResource::getUrl(), EventResource::getUrl('create')),
             $row('Dokumen', 'heroicon-o-document-text', Document::query()->published()->count(), Document::query()->count(), 'privat', DocumentResource::getUrl(), $modal(DocumentResource::class)),
             $row('Galeri', 'heroicon-o-photo', Gallery::query()->published()->count(), Gallery::query()->count(), 'disembunyikan', GalleryResource::getUrl(), $modal(GalleryResource::class)),
             $row('Anggota Muda', 'heroicon-o-academic-cap', YoungMember::query()->published()->count(), YoungMember::query()->count(), 'disembunyikan', YoungMemberResource::getUrl(), $modal(YoungMemberResource::class)),
             $row('Program', 'heroicon-o-clipboard-document-list', Program::query()->published()->count(), Program::query()->count(), 'disembunyikan', ProgramResource::getUrl(), $modal(ProgramResource::class)),
         ];
+    }
+
+    /** Ada agenda mendatang atau berita yang sedang tampil di slider. */
+    private function hasSlide(): bool
+    {
+        return Event::query()->published()->upcoming()->where('show_in_slider', true)->whereNotNull('poster_path')->exists()
+            || News::query()->published()->where('show_in_slider', true)->whereNotNull('cover_path')->exists();
     }
 
     private function unreadCount(): int

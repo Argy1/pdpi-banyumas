@@ -7,6 +7,7 @@ use App\Filament\Resources\ContentResource;
 use App\Filament\Resources\News\Pages\CreateNews;
 use App\Filament\Resources\News\Pages\EditNews;
 use App\Filament\Resources\News\Pages\ListNews;
+use App\Filament\Support\SliderFields;
 use App\Filament\Support\Uploads;
 use App\Models\News;
 use BackedEnum;
@@ -34,7 +35,7 @@ class NewsResource extends ContentResource
 
     protected static string|UnitEnum|null $navigationGroup = 'Konten';
 
-    protected static ?int $navigationSort = 1;
+    protected static ?int $navigationSort = 2;
 
     protected static ?string $modelLabel = 'berita';
 
@@ -66,7 +67,10 @@ class NewsResource extends ContentResource
                     ->seconds(false)
                     ->helperText('Kosongkan untuk menyimpan sebagai draf. Tanggal mendatang berarti terjadwal.'),
                 Toggle::make('is_featured')->label('Jadikan berita utama')->inline(false),
-                Uploads::image('cover_path', 'news', 1600)->label('Foto sampul')->columnSpanFull(),
+                SliderFields::image(Uploads::image('cover_path', 'news', 1600)->label('Foto sampul'), 'foto sampul')->columnSpanFull(),
+            ]),
+            Section::make('Slider beranda')->columnSpanFull()->columns(2)->schema([
+                ...SliderFields::make('news', on: false, whole: false, note: 'Ditekan pengunjung, slide membuka berita ini. Tampil sesudah berita terbit, sampai saklar ini dimatikan. Paling banyak 8 slide di beranda.'),
             ]),
         ]);
     }
@@ -88,6 +92,7 @@ class NewsResource extends ContentResource
                     }),
                 TextColumn::make('published_at')->label('Tanggal terbit')->dateTime('d M Y H:i')->sortable()->placeholder('-'),
                 IconColumn::make('is_featured')->label('Utama')->boolean(),
+                IconColumn::make('show_in_slider')->label('Slider')->boolean(),
             ])
             ->defaultSort('created_at', 'desc')
             ->filters([

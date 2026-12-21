@@ -10,7 +10,6 @@ import { formatMonthYear } from "@/lib/format";
 export default function AnggotaMudaPage() {
   const name = useSiteName();
   const query = useYoungMembers();
-  const count = query.data?.length ?? 0;
 
   return (
     <PageShell title="Anggota Muda" description={`Anggota muda ${name}.`}>
@@ -19,7 +18,6 @@ export default function AnggotaMudaPage() {
           title: "Anggota muda",
           description: "Ruang apresiasi untuk dokter muda yang sedang menempuh pendidikan pulmonologi dan kedokteran respirasi.",
           breadcrumbs: [{ label: "Beranda", href: "/" }, { label: "Profil", href: "/tentang" }, { label: "Anggota Muda" }],
-          stats: count ? [{ label: "Profil Ditampilkan", value: count }] : undefined,
           secondaryCta: { label: "Hubungi sekretariat", href: "/kontak" },
         }}
       />

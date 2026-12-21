@@ -13,7 +13,7 @@ Dokumen ini mencatat apa yang diminta, apa yang berubah, dan apa yang masih ters
 | Login admin | `/login` di domain web publik; sudah dicoba pemilik dan berhasil |
 | Mesin pencari | Masih **ditolak** (`noindex`), karena masa uji |
 | Domain sendiri | Belum ada |
-| Test otomatis | Backend 119 lolos, frontend 77 lolos; lint, cek tipe, dan build lolos (21 Desember) |
+| Test otomatis | Backend 115 lolos, frontend 79 lolos; lint, cek tipe, dan build lolos (21 Desember) |
 | Pustaka | Backend bersih (`composer audit`, diperbarui 20 Desember). Frontend: paket yang dipakai pengunjung bersih, alat pengembangan masih punya 2 peringatan |
 
 ## Riwayat revisi
@@ -25,6 +25,7 @@ Dokumen ini mencatat apa yang diminta, apa yang berubah, dan apa yang masih ters
 | Slider bergerak dan ganti otomatis | Pergantian memudar tiap 6 detik, gambar membesar sangat pelan, garis kecil di penanda yang terisi sampai slide berikutnya. Tidak lagi berhenti saat kursor lewat atau tombol difokus (hanya tombol jeda). Tetap jalan bagi pengunjung yang mematikan animasi di perangkatnya, tanpa gerak zoom | `feat: slider bergerak…` |
 | Judul slide ikut tampil | Judul, teks pendamping, dan tombol bertautan ditulis di kiri bawah gambar di atas bayangan biru malam, muncul bergantian dari bawah. Isian baru di **Slider Beranda**: teks pendamping, tulisan tombol, saklar "Tulis judul di atas gambar" (matikan untuk poster bertulisan). Panah dan jeda dipindah ke satu kapsul di kanan bawah supaya tidak menimpa tulisan | sama |
 | Popup sambutan disatukan dengan popup lain | Satu menu **Popup** dengan dua jenis: "Sambutan ketua" (teks kiri, foto kanan; foto dan nama dari tab Ketua) dan "Pengumuman" (gambar di atas). Urutan bebas diseret, sambutan juga punya tanggal akhir. Kolom "Tampilkan popup sambutan" dan "Teks popup" dihapus dari tab Ketua; teks yang sudah ada dipindah otomatis oleh migrasi menjadi popup pertama | sama |
+| Slider disatukan dengan Agenda, menu yang tidak terpakai dihapus | Menu **Slider Beranda** dihapus; Agenda (dulu "Event") dan Berita punya saklar "Tampilkan di slider beranda". Gambar slide dari poster atau sampul, menekannya membuka halamannya, agenda lewat turun sendiri. Poster tampil utuh di samping tulisan (di ponsel di atasnya). Kartu besar "Acara terdekat" dihapus. Menu **Peta Jalan, Statistik, Mitra, FAQ** dihapus berikut tampilannya di web, termasuk deretan angka otomatis di kepala halaman. Menu admin dari 16 jadi 11. Tabel lama tetap ada di database | `feat: slider dari agenda…` |
 
 ### 20 Desember 2026
 
@@ -62,23 +63,21 @@ Awal proyek: web React, backend Laravel dengan panel admin dan API, mode demo un
 
 ## Audit panel admin dan web (20 Desember 2026)
 
+Tabel di bawah sudah disesuaikan dengan revisi 21 Desember.
+
 Tiap menu diisi lewat form admin yang sebenarnya di lingkungan uji, lalu diperiksa tampil di halaman web. Semua halaman admin terbuka, semua isian keluar di API, dan unduhan dokumen serta SK berfungsi.
 
 | Menu admin | Tampil di web |
 |---|---|
-| Slider Beranda | Layar pertama beranda |
 | Popup (sambutan ketua dan pengumuman) | Saat web dibuka |
-| Berita | Beranda, Berita, isi berita |
-| Event | Beranda (acara terdekat paling besar), Agenda, rincian |
+| Berita | Slider (bila dipilih), beranda, Berita, isi berita |
+| Agenda | Slider (bila dipilih), beranda, Agenda, rincian |
 | Dokumen | Beranda, Dokumen, AD/ART |
 | Galeri | Beranda, Galeri |
 | Pengurus | Beranda, Pengurus |
 | Anggota Muda | Anggota Muda |
-| Program, Peta Jalan | Program Kerja (Peta Jalan di tab tersendiri) |
+| Program | Program Kerja |
 | Sejarah | Sejarah |
-| Mitra | Beranda |
-| Statistik | Beranda dan bagian atas halaman sesuai penempatan |
-| FAQ | Kontak |
 | Pesan Masuk | Menerima kiriman formulir Kontak |
 | Pengaturan Cabang | Header, footer, profil, foto dan nama ketua (dipakai popup sambutan), Mars |
 
@@ -86,7 +85,7 @@ Hal yang perlu diketahui admin:
 
 - Bagian yang datanya kosong **disembunyikan** di web, bukan rusak.
 - Halaman AD/ART hanya menampilkan dokumen berkategori Tata Kelola yang judulnya memuat "AD", "ART", atau "Anggaran".
-- Singkatan mitra hanya tampil bila mitra tidak punya logo; label FAQ hanya dipakai untuk pencarian.
+- Slider memuat paling banyak 8 slide; agenda mendatang didahulukan.
 
 Teks yang **tidak bisa diubah lewat admin** (tertulis di kode): sejarah PDPI nasional, nilai-nilai PDPI, ringkasan isi AD/ART, lirik Mars, dan kalimat pengantar tiap halaman.
 
@@ -98,10 +97,10 @@ Sudah terisi: pengurus, identitas dan alamat, email, visi dan misi, foto ketua, 
 
 Belum terisi:
 
-- Slider Beranda dan popup tambahan
-- Event dan dokumen (termasuk AD/ART)
-- Program, peta jalan, sejarah cabang dan tonggaknya
-- Anggota muda, mitra, FAQ, statistik
+- Popup tambahan
+- Agenda dan dokumen (termasuk AD/ART)
+- Program, sejarah cabang dan tonggaknya
+- Anggota muda
 - Telepon, WhatsApp, jam layanan, kode pos, tautan peta, tahun berdiri, wilayah cakupan
 - Media sosial dan tautan keanggotaan
 - Sambutan lengkap dan kutipan ketua

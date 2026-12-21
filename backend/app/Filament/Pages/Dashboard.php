@@ -31,7 +31,7 @@ class Dashboard extends BaseDashboard
             'today' => $now->translatedFormat('l, j F Y'),
             'actions' => [
                 ['label' => 'Tulis berita', 'icon' => 'heroicon-o-pencil-square', 'url' => NewsResource::getUrl('create')],
-                ['label' => 'Tambah event', 'icon' => 'heroicon-o-calendar-days', 'url' => EventResource::getUrl('create')],
+                ['label' => 'Tambah agenda', 'icon' => 'heroicon-o-calendar-days', 'url' => EventResource::getUrl('create')],
                 ['label' => 'Unggah dokumen', 'icon' => 'heroicon-o-arrow-up-tray', 'url' => DocumentResource::getUrl('index', ['action' => 'create'])],
                 ['label' => 'Pengaturan cabang', 'icon' => 'heroicon-o-cog-6-tooth', 'url' => ManageSiteSettings::getUrl()],
             ],

@@ -44,7 +44,6 @@ export default function DokumenPage() {
           title: "Dokumen cabang",
           description: "Dokumen organisasi, pedoman klinis, dan formulir administratif yang dibagikan oleh sekretariat.",
           breadcrumbs: [{ label: "Beranda", href: "/" }, { label: "Dokumen" }],
-          stats: query.data?.stats,
         }}
       />
 

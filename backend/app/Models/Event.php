@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Model;
 #[Fillable([
     'title', 'slug', 'description', 'category', 'format', 'city', 'venue', 'starts_at', 'ends_at',
     'quota', 'skp', 'poster_path', 'registration_url', 'registration_status', 'is_published',
+    'show_in_slider', 'show_title', 'show_whole', 'mobile_image_path',
 ])]
 class Event extends Model
 {
@@ -48,6 +49,7 @@ class Event extends Model
     {
         return [
             'poster_path' => 'public',
+            'mobile_image_path' => 'public',
         ];
     }
 
@@ -65,6 +67,9 @@ class Event extends Model
             'quota' => 'integer',
             'skp' => 'decimal:2',
             'is_published' => 'boolean',
+            'show_in_slider' => 'boolean',
+            'show_title' => 'boolean',
+            'show_whole' => 'boolean',
         ];
     }
 }

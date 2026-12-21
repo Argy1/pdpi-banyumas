@@ -87,8 +87,8 @@ describe("beranda", () => {
     for (const id of ["galeri", "event", "berita", "pengurus", "tentang"]) {
       expect(container.querySelector(`section#${id}`)).toBeNull();
     }
-    expect(screen.queryByText("Mitra dan Afiliasi")).not.toBeInTheDocument();
-    expect(screen.queryByText("Cabang Uji dalam angka")).not.toBeInTheDocument();
+    // Tidak ada kotak kosong pengganti bagi agenda.
+    expect(screen.queryByText(/Belum ada agenda/)).not.toBeInTheDocument();
   });
 
   it("menampilkan isi dari server dengan tautan ke halaman detail", async () => {
@@ -97,15 +97,13 @@ describe("beranda", () => {
         ...emptyHome,
         events: [event("seminar", { registrationUrl: "https://daftar.example.test" })],
         news: [news("kabar")],
-        stats: [{ label: "Pengurus Cabang", value: 22, suffix: null }],
       },
     });
     renderWithApp(<Index />);
 
     expect(await screen.findByText("Acara seminar")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Daftar Sekarang" })).toHaveAttribute("href", "https://daftar.example.test");
+    expect(screen.getByRole("link", { name: /Acara seminar/ })).toHaveAttribute("href", "/event/seminar");
     expect(screen.getByRole("link", { name: "Berita kabar" })).toHaveAttribute("href", "/berita/kabar");
-    expect(screen.getByText("Pengurus Cabang")).toBeInTheDocument();
   });
 });
 
@@ -154,7 +152,7 @@ describe("formulir kontak", () => {
 
 describe("unduhan hanya bila filenya ada", () => {
   it("AD/ART: memberi tahu bila belum diunggah", async () => {
-    mockApi({ "/documents": { ...paged([documentItem(1, "Pedoman Surat Menyurat")]), facets: { types: [], years: [] }, stats: [] } });
+    mockApi({ "/documents": { ...paged([documentItem(1, "Pedoman Surat Menyurat")]), facets: { types: [], years: [] } } });
     renderWithApp(<AdArtPage />);
 
     expect(await screen.findByText(/Berkas AD\/ART belum diunggah/)).toBeInTheDocument();
@@ -162,7 +160,7 @@ describe("unduhan hanya bila filenya ada", () => {
   });
 
   it("AD/ART: menautkan berkas yang diunggah admin", async () => {
-    mockApi({ "/documents": { ...paged([documentItem(7, "AD ART PDPI")]), facets: { types: [], years: [] }, stats: [] } });
+    mockApi({ "/documents": { ...paged([documentItem(7, "AD ART PDPI")]), facets: { types: [], years: [] } } });
     renderWithApp(<AdArtPage />);
 
     expect(await screen.findByRole("link", { name: /Unduh AD ART PDPI/ })).toHaveAttribute("href", "/api/v1/documents/7/download");
@@ -173,7 +171,7 @@ describe("unduhan hanya bila filenya ada", () => {
       label: "2026-2029", startYear: 2026, endYear: 2029, decreeNumber: "01/UJI", decreeIssuer: null, decreeDate: null, decreeUrl: null, uniqueMembers: 1,
       members: [{ id: 1, name: "dr. Uji", position: "Ketua", division: "Pengurus Inti", photoUrl: null }],
     };
-    mockApi({ "/management": { period, stats: [] } });
+    mockApi({ "/management": { period } });
     renderWithApp(<PengurusPage />);
 
     expect(await screen.findByText("Nomor 01/UJI")).toBeInTheDocument();

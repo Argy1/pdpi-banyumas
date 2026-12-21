@@ -9,7 +9,8 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
-#[Fillable(['title', 'slug', 'category', 'excerpt', 'body', 'cover_path', 'author', 'published_at', 'is_featured'])]
+#[Fillable(['title', 'slug', 'category', 'excerpt', 'body', 'cover_path', 'author', 'published_at', 'is_featured',
+    'show_in_slider', 'show_title', 'show_whole', 'mobile_image_path'])]
 class News extends Model
 {
     use DeletesUploadedFiles, HasUniqueSlug;
@@ -24,6 +25,7 @@ class News extends Model
     {
         return [
             'cover_path' => 'public',
+            'mobile_image_path' => 'public',
         ];
     }
 
@@ -36,6 +38,9 @@ class News extends Model
             'category' => NewsCategory::class,
             'published_at' => 'datetime',
             'is_featured' => 'boolean',
+            'show_in_slider' => 'boolean',
+            'show_title' => 'boolean',
+            'show_whole' => 'boolean',
             'views' => 'integer',
         ];
     }

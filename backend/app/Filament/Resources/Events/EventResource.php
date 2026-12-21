@@ -9,6 +9,7 @@ use App\Filament\Resources\ContentResource;
 use App\Filament\Resources\Events\Pages\CreateEvent;
 use App\Filament\Resources\Events\Pages\EditEvent;
 use App\Filament\Resources\Events\Pages\ListEvents;
+use App\Filament\Support\SliderFields;
 use App\Filament\Support\Uploads;
 use App\Models\Event;
 use BackedEnum;
@@ -34,11 +35,11 @@ class EventResource extends ContentResource
 
     protected static string|UnitEnum|null $navigationGroup = 'Konten';
 
-    protected static ?int $navigationSort = 2;
+    protected static ?int $navigationSort = 1;
 
-    protected static ?string $modelLabel = 'event';
+    protected static ?string $modelLabel = 'agenda';
 
-    protected static ?string $pluralModelLabel = 'Event';
+    protected static ?string $pluralModelLabel = 'Agenda';
 
     protected static ?string $recordTitleAttribute = 'title';
 
@@ -71,8 +72,9 @@ class EventResource extends ContentResource
                 TextInput::make('skp')->label('SKP')->numeric()->minValue(0)->maxValue(999),
             ]),
             Section::make('Tampilan')->columnSpanFull()->columns(2)->schema([
-                Uploads::image('poster_path', 'events', 1600)->label('Poster')->columnSpanFull(),
-                Toggle::make('is_published')->label('Tampilkan di web'),
+                SliderFields::image(Uploads::image('poster_path', 'events', 1600)->label('Poster'), 'poster')->columnSpanFull(),
+                Toggle::make('is_published')->label('Tampilkan di web')->default(true)->columnSpanFull(),
+                ...SliderFields::make('events', on: true, whole: true, note: 'Ditekan pengunjung, slide membuka halaman agenda ini. Turun sendiri sesudah acaranya lewat. Paling banyak 8 slide di beranda.'),
             ]),
         ]);
     }
@@ -90,6 +92,7 @@ class EventResource extends ContentResource
                     ->state(fn (Event $record): RegistrationStatus => $record->effectiveRegistrationStatus())
                     ->badge(),
                 IconColumn::make('is_published')->label('Tampil')->boolean(),
+                IconColumn::make('show_in_slider')->label('Slider')->boolean(),
             ])
             ->defaultSort('starts_at', 'desc')
             ->filters([

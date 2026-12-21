@@ -35,14 +35,14 @@ Frontend React (folder `frontend/`) membaca API Laravel (folder `backend/`). Hal
 - Logo resmi PDPI dipakai apa adanya. Hanya logo ini yang wajib dipertahankan.
 - Ciri khas Banyumas boleh dan sebaiknya diangkat sebagai pembeda.
 - Permintaan klien (8 Desember 2026): beranda berupa landing page dengan foto Banyumas di latar; motif batik jahe tidak dipakai lagi.
-- Permintaan klien (20 Desember 2026): layar pertama beranda menjadi slider gambar yang diatur admin, seperti papdipurwokerto.or.id, tanpa judul besar; popup saat web dibuka bisa beberapa halaman. Revisi 21 Desember 2026: slider bergerak otomatis dengan judul di atas gambar; sambutan ketua digabung ke menu Popup (jenis Sambutan) supaya admin tidak berpindah menu.
+- Permintaan klien (20 Desember 2026): layar pertama beranda menjadi slider gambar yang diatur admin, seperti papdipurwokerto.or.id, tanpa judul besar; popup saat web dibuka bisa beberapa halaman. Revisi 21 Desember 2026: slider bergerak otomatis dengan judul di atas gambar; sambutan ketua digabung ke menu Popup (jenis Sambutan) supaya admin tidak berpindah menu. Revisi berikutnya (21 Desember 2026): slider disatukan dengan Agenda dan Berita, dan menu yang tidak terpakai (Peta Jalan, Statistik, Mitra, FAQ) dihapus berikut tampilannya di web.
 - Anggota cabang dapat dicari lewat Direktori PDPI (direktoripdpi.com) dari web ini; datanya tidak disalin.
 - Anti-acuan yang diminta pengguna: tampilan klikpdpi.com (blok logo di tengah, kartu geser melengkung, hijau tua dengan jingga, judul serif, menu berbentuk pil mengambang).
 
 ## Evidence on Hand
 
 - Nyata: identitas dan alamat cabang, visi dan misi, 22 pengurus masa bakti berjalan (data lokal, tidak disimpan di repositori), logo PDPI, foto ketua, sekretaris, dan bendahara, teks popup sambutan, satu berita, satu album galeri.
-- Belum ada: gambar slider, agenda, dokumen, sejarah cabang, sambutan lengkap. Selama slider kosong dipakai foto bawaan berlisensi CC BY-SA 4.0 dari Wikimedia Commons.
+- Belum ada: agenda, dokumen, sejarah cabang, sambutan lengkap. Selama belum ada agenda atau berita di slider dipakai foto bawaan berlisensi CC BY-SA 4.0 dari Wikimedia Commons.
 - Jangan mengarang angka, mitra, kutipan, atau peristiwa sebagai informasi resmi.
 
 ## Product Principles

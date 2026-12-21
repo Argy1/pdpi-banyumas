@@ -7,12 +7,9 @@ use App\Models\Event;
 use App\Models\Gallery;
 use App\Models\ManagementPeriod;
 use App\Models\News;
-use App\Models\Partner;
 use App\Models\Popup;
 use App\Models\Program;
 use App\Models\SiteSetting;
-use App\Models\Slide;
-use App\Models\Stat;
 use App\Models\YoungMember;
 use Illuminate\Support\Facades\Storage;
 
@@ -213,31 +210,35 @@ class PublicData
     }
 
     /** @return array<string, mixed> */
-    public static function partner(Partner $partner): array
+    public static function eventSlide(Event $event): array
     {
         return [
-            'id' => $partner->id,
-            'name' => $partner->name,
-            'abbreviation' => $partner->abbreviation,
-            'logoUrl' => self::fileUrl($partner->logo_path),
-            'url' => $partner->url,
+            ...self::slide('agenda', $event, $event->poster_path, "/event/{$event->slug}"),
+            'event' => self::event($event),
         ];
     }
 
     /** @return array<string, mixed> */
-    public static function slide(Slide $slide): array
+    public static function newsSlide(News $news): array
     {
         return [
-            'id' => $slide->id,
-            'title' => $slide->title,
-            'subtitle' => $slide->subtitle,
-            'imageUrl' => self::fileUrl($slide->image_path),
-            'mobileImageUrl' => self::fileUrl($slide->mobile_image_path),
-            'linkUrl' => $slide->link_url,
-            // Tombol hanya ada bila ada tautannya.
-            'buttonLabel' => $slide->link_url ? $slide->button_label : null,
-            'showWhole' => $slide->show_whole,
-            'showTitle' => $slide->show_title,
+            ...self::slide('berita', $news, $news->cover_path, "/berita/{$news->slug}"),
+            'news' => self::news($news),
+        ];
+    }
+
+    /** @return array<string, mixed> */
+    private static function slide(string $kind, Event|News $item, string $image, string $url): array
+    {
+        return [
+            'id' => "{$kind}-{$item->id}",
+            'kind' => $kind,
+            'title' => $item->title,
+            'imageUrl' => self::fileUrl($image),
+            'mobileImageUrl' => self::fileUrl($item->mobile_image_path),
+            'url' => $url,
+            'showWhole' => $item->show_whole,
+            'showTitle' => $item->show_title,
         ];
     }
 
@@ -253,14 +254,6 @@ class PublicData
             'buttonLabel' => $popup->button_url ? $popup->button_label : null,
             'buttonUrl' => $popup->button_label ? $popup->button_url : null,
         ];
-    }
-
-    /** @return list<array<string, mixed>> */
-    public static function stats(string $placement): array
-    {
-        return Stat::query()->where('placement', $placement)->orderBy('sort_order')->orderBy('id')->get()
-            ->map(fn (Stat $stat): array => ['label' => $stat->label, 'value' => $stat->value, 'suffix' => $stat->suffix])
-            ->all();
     }
 
     private static function chairmanFromPeriod(): ?string

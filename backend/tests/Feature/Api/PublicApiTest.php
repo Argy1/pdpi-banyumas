@@ -9,7 +9,6 @@ use App\Models\ManagementPeriod;
 use App\Models\News;
 use App\Models\Program;
 use App\Models\SiteSetting;
-use App\Models\Stat;
 use App\Models\YoungMember;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
@@ -211,15 +210,15 @@ class PublicApiTest extends TestCase
         $this->getJson('/api/v1/home')->assertJsonCount(2, 'galleries');
     }
 
-    public function test_statistik_per_halaman_dan_alamat_lain(): void
+    public function test_alamat_yang_dihapus_tidak_ada_lagi(): void
     {
-        Stat::query()->create(['label' => 'Anggota', 'value' => 22, 'placement' => 'beranda']);
+        $this->getJson('/api/v1/milestones')->assertOk()->assertExactJson([]);
 
-        $this->getJson('/api/v1/stats/beranda')->assertJsonPath('0.value', 22);
-        $this->getJson('/api/v1/home')->assertJsonPath('stats.0.label', 'Anggota');
-        foreach (['milestones', 'faqs'] as $path) {
-            $this->getJson("/api/v1/{$path}")->assertOk()->assertExactJson([]);
+        foreach (['stats/beranda', 'faqs', 'tidak-ada'] as $path) {
+            $this->getJson("/api/v1/{$path}")->assertNotFound();
         }
-        $this->getJson('/api/v1/tidak-ada')->assertNotFound();
+
+        $this->getJson('/api/v1/home')->assertJsonMissingPath('stats')->assertJsonMissingPath('partners');
+        $this->getJson('/api/v1/programs')->assertJsonMissingPath('roadmap');
     }
 }

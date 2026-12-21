@@ -3,7 +3,7 @@ import { PageShell } from "@/components/pdpi/PageShell";
 import { PageHero } from "@/components/pdpi/PageHero";
 import { SectionShell } from "@/components/pdpi/SectionShell";
 import { SmartLink } from "@/components/pdpi/SmartLink";
-import { useSettings, useSiteName, useStats } from "@/hooks/use-api";
+import { useSettings, useSiteName } from "@/hooks/use-api";
 
 const subPages = [
   { title: "Sejarah", desc: "Perjalanan organisasi dari masa ke masa", href: "/tentang/sejarah" },
@@ -18,7 +18,6 @@ const subPages = [
 export default function TentangPage() {
   const name = useSiteName();
   const settings = useSettings().data;
-  const stats = useStats("profil").data;
 
   const address = [settings?.address, settings?.postalCode].filter(Boolean).join(" ");
   const founded = [
@@ -44,7 +43,6 @@ export default function TentangPage() {
           description:
             "Perhimpunan Dokter Paru Indonesia berdedikasi untuk kesehatan respirasi bangsa sejak 1973, dan hadir di daerah sebagai simpul kolaborasi profesi, pendidikan, serta pengabdian.",
           breadcrumbs: [{ label: "Beranda", href: "/" }, { label: "Profil" }],
-          stats,
           secondaryCta: { label: "Hubungi sekretariat", href: "/kontak" },
         }}
       />

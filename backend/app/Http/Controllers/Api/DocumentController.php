@@ -49,7 +49,6 @@ class DocumentController extends ListController
                 'years' => $published->map(fn (Document $d) => ($d->document_date ?? $d->created_at)->format('Y'))
                     ->unique()->sortDesc()->values(),
             ],
-            'stats' => PublicData::stats('dokumen'),
         ]);
     }
 

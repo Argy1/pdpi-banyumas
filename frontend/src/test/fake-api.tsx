@@ -35,9 +35,9 @@ export const settings: Settings = {
   mars: { audioUrl: null, scoreUrl: null },
 };
 
-export const emptyHome: HomeData = { slides: [], stats: [], events: [], news: [], documents: [], galleries: [], partners: [] };
+export const emptyHome: HomeData = { slides: [], events: [], news: [], documents: [], galleries: [] };
 
-export const noManagement: ManagementData = { period: null, stats: [] };
+export const noManagement: ManagementData = { period: null };
 
 export const news = (slug: string): NewsItem => ({
   slug,
@@ -92,14 +92,13 @@ const defaults: Routes = {
   "/settings": settings,
   "/home": emptyHome,
   "/management": noManagement,
-  "/programs": { programs: [], roadmap: [] },
+  "/programs": { programs: [] },
   "/young-members": [],
   "/milestones": [],
-  "/faqs": [],
   "/galleries": [],
-  "/events": { ...paged([]), facets: { cities: [] }, stats: [] },
-  "/news": { ...paged([]), featured: null, stats: [] },
-  "/documents": { ...paged([]), facets: { types: [], years: [] }, stats: [] },
+  "/events": { ...paged([]), facets: { cities: [] } },
+  "/news": { ...paged([]), featured: null },
+  "/documents": { ...paged([]), facets: { types: [], years: [] } },
 };
 
 export const json = (body: unknown, status = 200) =>
@@ -109,7 +108,6 @@ export function mockApi(routes: Routes = {}) {
   const table = { ...defaults, ...routes };
   const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
     const path = new URL(String(input), "http://uji.test").pathname.replace("/api/v1", "");
-    if (path.startsWith("/stats/") && !(path in table)) return json([]);
     const answer = table[path];
     if (answer === undefined) return json({ message: "Tidak ada" }, 404);
     return typeof answer === "function" ? (answer as (init?: RequestInit) => Response)(init) : json(answer);

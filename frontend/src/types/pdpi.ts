@@ -14,7 +14,6 @@ export type PageHeroConfig = {
   title: string;
   description: string;
   breadcrumbs: Array<{ label: string; href?: string }>;
-  stats?: Array<{ label: string; value: number; suffix?: string | null; isYear?: boolean }>;
   cta?: { label: string; href: PdpiHref };
   secondaryCta?: { label: string; href: PdpiHref };
 };

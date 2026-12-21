@@ -4,7 +4,7 @@ import { SmartLink } from "@/components/pdpi/SmartLink";
 import { TabHalaman } from "@/components/pdpi/TabHalaman";
 import type { PageHeroConfig } from "@/types/pdpi";
 
-/** Kepala halaman dalam: foto pendek berisi jejak, judul, keterangan, dan tombol; angka di bawahnya. */
+/** Kepala halaman dalam: foto pendek berisi jejak, judul, keterangan, dan tombol; tab halaman di bawahnya. */
 export function PageHero({ config }: { config: PageHeroConfig }) {
   return (
     <>
@@ -48,22 +48,6 @@ export function PageHero({ config }: { config: PageHeroConfig }) {
       </header>
 
       <TabHalaman />
-
-      {config.stats?.length ? (
-        <div className="wadah">
-          <dl className="flex flex-wrap gap-x-10 gap-y-2 border-b border-garis py-5">
-            {config.stats.map((stat) => (
-              <div key={stat.label} className="flex items-baseline gap-2">
-                <dt className="order-2 text-redup">{stat.label}</dt>
-                <dd className="font-judul text-2xl font-extrabold tabular-nums">
-                  {stat.isYear ? stat.value : stat.value.toLocaleString("id-ID")}
-                  {stat.suffix}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      ) : null}
     </>
   );
 }

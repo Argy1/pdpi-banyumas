@@ -52,13 +52,12 @@ Tidak ada pendaftaran atau reset password lewat web. Lupa password: jalankan lag
 | Kelompok | Menu |
 |---|---|
 | Utama | Dasbor, Pesan Masuk, Pengaturan Cabang |
-| Konten | Berita, Event, Dokumen, Galeri (album) |
-| Organisasi | Pengurus, Anggota Muda, Program, Peta Jalan, Sejarah |
-| Beranda | Slider Beranda, Popup, Mitra, FAQ, Statistik |
+| Konten | Agenda, Berita, Dokumen, Galeri (album), Popup |
+| Organisasi | Pengurus, Anggota Muda, Program, Sejarah |
 
 Dokumen dan file SK disimpan privat. Foto disimpan di penyimpanan publik. File lama otomatis dihapus saat datanya diganti atau dihapus.
 
-Dasbor menampilkan salam, tindakan cepat, isian web yang masih kurang, pesan dan event terbaru, serta jumlah pengurus per bidang. Tampilan panel diatur di `backend/public/css/pdpi-panel.css` (CSS biasa, tanpa proses build), dasbornya di `backend/app/Support/DashboardSummary.php` dan `backend/resources/views/filament/pages/dashboard.blade.php`. Huruf dimuat dari fonts.bunny.net.
+Dasbor menampilkan salam, tindakan cepat, isian web yang masih kurang, pesan dan agenda terbaru, serta jumlah pengurus per bidang. Tampilan panel diatur di `backend/public/css/pdpi-panel.css` (CSS biasa, tanpa proses build), dasbornya di `backend/app/Support/DashboardSummary.php` dan `backend/resources/views/filament/pages/dashboard.blade.php`. Huruf dimuat dari fonts.bunny.net.
 
 Warna panel disalin dari `frontend/src/index.css` ke `backend/app/Support/BrandColors.php` dan blok token di file CSS panel. Bila warna web diubah, ubah juga keduanya; `php artisan test` akan gagal selama ketiganya belum sama.
 
@@ -112,18 +111,16 @@ Bagian yang datanya belum diisi tidak ditampilkan.
 | Tampil di web | Diisi lewat |
 |---|---|
 | Nama, kontak, media sosial, tautan keanggotaan | Pengaturan Cabang |
-| Gambar slider di layar pertama beranda | Slider Beranda: gambar mendatar (paling pas 1920 × 800), gambar tegak khusus ponsel (boleh kosong, paling pas 1080 × 1350), judul, teks pendamping, tulisan tombol, tautan saat diklik (boleh kosong), saklar "Tulis judul di atas gambar", "Tampilkan gambar utuh" untuk poster bertulisan, urutan diseret. Berganti sendiri tiap 6 detik dengan pudar dan bisa dijeda |
-| Foto kepala halaman dan kredit foto | Pengaturan Cabang, tab Beranda; juga dipakai di beranda selama slider kosong. Bila kosong dipakai foto bawaan (lihat `frontend/src/assets/SUMBER-FOTO.md`) |
+| Slider di layar pertama beranda | Saklar "Tampilkan di slider beranda" di **Agenda** dan **Berita**. Gambarnya poster agenda atau foto sampul berita; menekan slide membuka halamannya. Judul, waktu, tempat, dan tombol ditulis otomatis. Pilihan: "Tulis judul di slide", "Tampilkan gambar utuh" (untuk poster), gambar tegak khusus ponsel (1080 × 1350). Urutan: agenda mendatang (terdekat dulu), lalu berita (terbaru dulu), paling banyak 8. Agenda yang sudah lewat turun sendiri; berita tampil sampai saklarnya dimatikan. Berganti tiap 6 detik dan bisa dijeda |
+| Foto kepala halaman dan kredit foto | Pengaturan Cabang, tab Beranda; juga dipakai di beranda selama belum ada agenda atau berita di slider. Bila kosong dipakai foto bawaan (lihat `frontend/src/assets/SUMBER-FOTO.md`) |
 | Tombol dan kotak cari Direktori Anggota | Pengaturan Cabang, tab Tautan; bawaannya direktoripdpi.com tersaring Cabang Banyumas |
 | Sambutan ketua, sejarah cabang, visi, misi, Mars | Pengaturan Cabang |
 | Popup saat web dibuka (bisa digeser): sambutan ketua dan pengumuman | Popup. Jenis "Sambutan ketua": teks di kiri, potret di kanan (foto dan nama dari Pengaturan Cabang, tab Ketua; teks wajib). Jenis "Pengumuman": gambar (wajib), judul, teks, tombol bertautan. Urutan diseret; tanggal akhir tayang dan saklar tampil berlaku untuk keduanya |
 | Galeri | Galeri: satu entri adalah satu album. Pilih banyak foto sekaligus (paling banyak 40, paling besar 10 MB per foto), seret untuk mengatur urutan; foto pertama menjadi sampul. Di web, album berisi lebih dari satu foto ditandai "N foto" dan dibuka dengan tombol sebelumnya/berikutnya |
 | Audio, partitur, dan lirik Mars | Audio dan partitur lewat Pengaturan Cabang, tab Mars. Bila audio kosong dipakai rekaman bawaan `frontend/public/assets/mars-pdpi.mp3` (bersumber dari video YouTube "MARS PDPI (Aransemen by Tenno Ukaga & Erwin Hadinata)" unggahan Aris Darsono; kredit aransemen tampil di halaman Mars) |
-| Acara utama di beranda | Event; acara terdekat tampil paling besar |
+| Daftar "Agenda mendatang" di beranda | Agenda; disembunyikan bila belum ada |
 | Pengurus dan tombol unduh SK | Pengurus (SK hanya bila diizinkan) |
 | Berkas AD/ART | Dokumen, kategori Tata Kelola, judul memuat "AD", "ART", atau "Anggaran Dasar" |
-| Angka di beranda dan bagian atas halaman | Statistik, sesuai penempatannya |
-| Tanya jawab di halaman Kontak | FAQ |
 
 Pesan dari formulir kontak masuk ke menu Pesan Masuk (dibatasi lima kiriman per menit per pengunjung).
 

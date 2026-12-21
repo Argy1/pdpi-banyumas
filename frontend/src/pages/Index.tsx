@@ -7,8 +7,6 @@ import { ManagementSection } from "@/components/pdpi/ManagementSection";
 import { ChairmanSection } from "@/components/pdpi/ChairmanSection";
 import { NewsSection } from "@/components/pdpi/NewsSection";
 import { GallerySection } from "@/components/pdpi/GallerySection";
-import { StatsSection } from "@/components/pdpi/StatsSection";
-import { PartnersSection } from "@/components/pdpi/PartnersSection";
 
 const Index = () => (
   <PageShell>
@@ -20,8 +18,6 @@ const Index = () => (
     <ChairmanSection />
     <NewsSection />
     <GallerySection />
-    <StatsSection />
-    <PartnersSection />
   </PageShell>
 );
 

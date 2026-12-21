@@ -54,7 +54,7 @@ class DashboardTest extends TestCase
             ->assertSee('Senin, 4 Januari 2027')
             ->assertSee('15 isian web masih perlu dilengkapi')
             ->assertSee('Belum ada pesan')
-            ->assertSee('Belum ada event mendatang')
+            ->assertSee('Belum ada agenda mendatang')
             ->assertSee('Belum ada masa bakti aktif')
             ->assertSee('Kesiapan web publik');
     }

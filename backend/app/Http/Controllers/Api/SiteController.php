@@ -5,17 +5,13 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Document;
 use App\Models\Event;
-use App\Models\Faq;
 use App\Models\Gallery;
 use App\Models\ManagementPeriod;
 use App\Models\Milestone;
 use App\Models\News;
-use App\Models\Partner;
 use App\Models\Popup;
 use App\Models\Program;
-use App\Models\RoadmapItem;
 use App\Models\SiteSetting;
-use App\Models\Slide;
 use App\Models\YoungMember;
 use App\Support\PublicData;
 use Illuminate\Http\JsonResponse;
@@ -26,6 +22,9 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 /** Isi web publik yang tidak butuh pencarian atau halaman. */
 class SiteController extends Controller
 {
+    /** Lebih dari ini, titik-titik pindah slide tidak lagi muat di ponsel. */
+    private const MAX_SLIDES = 8;
+
     public function settings(): JsonResponse
     {
         return response()->json([
@@ -39,9 +38,7 @@ class SiteController extends Controller
     public function home(): JsonResponse
     {
         return response()->json([
-            'slides' => Slide::query()->published()->orderBy('sort_order')->orderBy('id')->get()
-                ->map(fn (Slide $slide) => PublicData::slide($slide)),
-            'stats' => PublicData::stats('beranda'),
+            'slides' => $this->slides(),
             'events' => Event::query()->published()->upcoming()->orderBy('starts_at')->limit(4)->get()
                 ->map(fn (Event $event) => PublicData::event($event, withDescription: true)),
             'news' => News::query()->published()->orderByDesc('is_featured')->latest('published_at')->limit(4)->get()
@@ -49,7 +46,6 @@ class SiteController extends Controller
             'documents' => Document::query()->published()->latest('document_date')->latest('id')->limit(3)->get()
                 ->map(fn (Document $document) => PublicData::document($document)),
             'galleries' => $this->albums(6),
-            'partners' => $this->partnerList(),
         ]);
     }
 
@@ -57,7 +53,6 @@ class SiteController extends Controller
     {
         return response()->json([
             'period' => PublicData::management(ManagementPeriod::query()->active()->with('members')->first()),
-            'stats' => PublicData::stats('pengurus'),
         ]);
     }
 
@@ -78,15 +73,6 @@ class SiteController extends Controller
         return response()->json([
             'programs' => Program::query()->published()->orderBy('sort_order')->orderBy('id')->get()
                 ->map(fn (Program $program) => PublicData::program($program)),
-            'roadmap' => RoadmapItem::query()->orderByDesc('year')->orderBy('quarter')->get()
-                ->map(fn (RoadmapItem $item): array => [
-                    'id' => $item->id,
-                    'year' => $item->year,
-                    'quarter' => $item->quarter,
-                    'status' => $item->status->value,
-                    'statusLabel' => $item->status->getLabel(),
-                    'task' => $item->task,
-                ]),
         ]);
     }
 
@@ -101,19 +87,9 @@ class SiteController extends Controller
         return response()->json(Milestone::query()->orderBy('year')->orderBy('sort_order')->get(['id', 'year', 'description']));
     }
 
-    public function faqs(): JsonResponse
-    {
-        return response()->json(Faq::query()->orderBy('sort_order')->orderBy('id')->get(['id', 'question', 'answer', 'tag']));
-    }
-
     public function galleries(): JsonResponse
     {
         return response()->json($this->albums());
-    }
-
-    public function stats(string $placement): JsonResponse
-    {
-        return response()->json(PublicData::stats($placement));
     }
 
     /** Album yang boleh tampil dan punya foto, terbaru atau terurut lebih dulu. */
@@ -126,9 +102,19 @@ class SiteController extends Controller
             ->values();
     }
 
-    private function partnerList(): mixed
+    /**
+     * Slide beranda: agenda yang belum lewat (terdekat dulu), lalu berita (terbaru dulu).
+     * Hanya yang saklar slidernya menyala dan punya gambar.
+     */
+    private function slides(): mixed
     {
-        return Partner::query()->orderBy('sort_order')->orderBy('id')->get()
-            ->map(fn (Partner $partner) => PublicData::partner($partner));
+        $events = Event::query()->published()->upcoming()->where('show_in_slider', true)->whereNotNull('poster_path')
+            ->orderBy('starts_at')->orderBy('id')->limit(self::MAX_SLIDES)->get()
+            ->map(fn (Event $event) => PublicData::eventSlide($event));
+        $news = News::query()->published()->where('show_in_slider', true)->whereNotNull('cover_path')
+            ->latest('published_at')->latest('id')->limit(self::MAX_SLIDES)->get()
+            ->map(fn (News $item) => PublicData::newsSlide($item));
+
+        return $events->toBase()->concat($news)->take(self::MAX_SLIDES)->values();
     }
 }

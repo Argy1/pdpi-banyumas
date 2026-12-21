@@ -1,7 +1,5 @@
 // Bentuk data dan pemanggilan API publik Laravel (/api/v1).
 
-export type Stat = { label: string; value: number; suffix: string | null };
-
 export type Settings = {
   name: string;
   shortName: string | null;
@@ -50,20 +48,19 @@ export type Popup = {
   buttonUrl: string | null;
 };
 
+/** Satu slide beranda: agenda atau berita yang saklar slidernya dinyalakan di admin. */
 export type Slide = {
-  id: number;
+  id: string;
   title: string;
-  subtitle?: string | null;
   imageUrl: string;
   mobileImageUrl: string | null;
-  linkUrl: string | null;
-  /** Hanya ada bila linkUrl diisi. */
-  buttonLabel?: string | null;
-  /** Judul dan teks pendamping ditulis di atas gambar; mati untuk poster yang sudah bertulisan. */
-  showTitle?: boolean;
-  /** Poster bertulisan: ditampilkan utuh, tidak dipotong mengikuti bingkai. */
+  /** Halaman agenda atau berita itu di web. */
+  url: string;
+  /** Judul, keterangan, dan tombol rincian ditulis di slide; mati untuk gambar yang sudah bertulisan. */
+  showTitle: boolean;
+  /** Poster: ditampilkan utuh, tidak dipotong mengikuti bingkai. */
   showWhole: boolean;
-};
+} & ({ kind: "agenda"; event: EventItem } | { kind: "berita"; news: NewsItem });
 
 export type ProgramStatus = "berjalan" | "rencana" | "selesai";
 
@@ -76,15 +73,6 @@ export type Program = {
   output: string | null;
   outcome: string | null;
   beneficiary: string | null;
-};
-
-export type RoadmapItem = {
-  id: number;
-  year: number;
-  quarter: number;
-  status: ProgramStatus;
-  statusLabel: string;
-  task: string;
 };
 
 export type EventItem = {
@@ -144,14 +132,6 @@ export type GalleryItem = {
   takenOn: string | null;
 };
 
-export type Partner = {
-  id: number;
-  name: string;
-  abbreviation: string | null;
-  logoUrl: string | null;
-  url: string | null;
-};
-
 export type ManagementMember = {
   id: number;
   name: string;
@@ -182,25 +162,21 @@ export type YoungMember = {
 
 export type Milestone = { id: number; year: number; description: string };
 
-export type Faq = { id: number; question: string; answer: string; tag: string | null };
-
 export type HomeData = {
   slides: Slide[];
-  stats: Stat[];
   events: EventItem[];
   news: NewsItem[];
   documents: DocumentItem[];
   galleries: GalleryItem[];
-  partners: Partner[];
 };
 
 export type Paged<T> = { data: T[]; meta: { total: number; page: number; lastPage: number } };
 
-export type EventList = Paged<EventItem> & { facets: { cities: string[] }; stats: Stat[] };
-export type NewsList = Paged<NewsItem> & { featured: NewsItem | null; stats: Stat[] };
-export type DocumentList = Paged<DocumentItem> & { facets: { types: string[]; years: string[] }; stats: Stat[] };
-export type ManagementData = { period: ManagementPeriod | null; stats: Stat[] };
-export type ProgramData = { programs: Program[]; roadmap: RoadmapItem[] };
+export type EventList = Paged<EventItem> & { facets: { cities: string[] } };
+export type NewsList = Paged<NewsItem> & { featured: NewsItem | null };
+export type DocumentList = Paged<DocumentItem> & { facets: { types: string[]; years: string[] } };
+export type ManagementData = { period: ManagementPeriod | null };
+export type ProgramData = { programs: Program[] };
 
 export type ContactPayload = {
   topic: string;

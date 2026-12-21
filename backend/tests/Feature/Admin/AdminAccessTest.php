@@ -40,7 +40,7 @@ class AdminAccessTest extends TestCase
     public function test_tamu_ditolak_di_semua_halaman_panel(): void
     {
         $urls = $this->adminUrls();
-        $this->assertGreaterThanOrEqual(20, count($urls));
+        $this->assertGreaterThanOrEqual(18, count($urls));
 
         foreach ($urls as $url) {
             $this->get($url)->assertRedirect('/admin/login');

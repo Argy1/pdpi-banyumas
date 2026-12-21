@@ -2,20 +2,21 @@
 
 namespace Tests\Feature\Admin;
 
+use App\Filament\Resources\Events\Pages\CreateEvent;
+use App\Filament\Resources\News\Pages\CreateNews;
 use App\Filament\Resources\Popups\Pages\ManagePopups;
-use App\Filament\Resources\Slides\Pages\ManageSlides;
+use App\Models\Event;
+use App\Models\News;
 use App\Models\Popup;
-use App\Models\Slide;
 use App\Models\User;
 use Filament\Actions\CreateAction;
-use Filament\Actions\Testing\TestAction;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 use Tests\TestCase;
 
-/** Slider beranda dan popup: diisi di admin, tampil lewat API. */
+/** Slider beranda (dari Agenda dan Berita) dan popup: diisi di admin, tampil lewat API. */
 class LandingContentTest extends TestCase
 {
     use RefreshDatabase;
@@ -28,77 +29,96 @@ class LandingContentTest extends TestCase
         $this->actingAs(User::factory()->create());
     }
 
-    public function test_slide_ditambah_lewat_admin_tampil_di_beranda_dan_filenya_ikut_terhapus(): void
+    private function event(array $attributes = []): Event
     {
-        Livewire::test(ManageSlides::class)
-            ->callAction(CreateAction::class, data: [
-                'title' => 'Pelantikan',
-                'image_path' => UploadedFile::fake()->image('lebar.jpg', 1920, 800),
+        return Event::query()->create([
+            'title' => 'Acara', 'category' => 'ilmiah', 'format' => 'offline', 'starts_at' => now()->addWeek(),
+            'poster_path' => 'events/a.jpg', 'is_published' => true, 'show_in_slider' => true, ...$attributes,
+        ]);
+    }
+
+    private function news(array $attributes = []): News
+    {
+        return News::query()->create([
+            'title' => 'Berita', 'category' => 'kegiatan', 'body' => '<p>Isi</p>', 'published_at' => now()->subHour(),
+            'cover_path' => 'news/a.jpg', 'show_in_slider' => true, ...$attributes,
+        ]);
+    }
+
+    public function test_agenda_dari_admin_tampil_di_slider_dan_filenya_ikut_terhapus(): void
+    {
+        Livewire::test(CreateEvent::class)
+            ->fillForm([
+                'title' => 'Workshop', 'category' => 'pelatihan', 'format' => 'offline', 'starts_at' => now()->addWeek()->toDateTimeString(),
+                'poster_path' => UploadedFile::fake()->image('poster.jpg', 1080, 1350),
                 'mobile_image_path' => UploadedFile::fake()->image('tegak.jpg', 1080, 1350),
-                'link_url' => '/event',
-                'show_whole' => true,
             ])
-            ->assertHasNoActionErrors();
+            ->call('create')
+            ->assertHasNoFormErrors();
 
-        $slide = Slide::query()->sole();
+        $event = Event::query()->sole();
         $this->getJson('/api/v1/home')
-            ->assertJsonPath('slides.0.title', 'Pelantikan')
-            ->assertJsonPath('slides.0.imageUrl', '/storage/'.$slide->image_path)
-            ->assertJsonPath('slides.0.mobileImageUrl', '/storage/'.$slide->mobile_image_path)
-            ->assertJsonPath('slides.0.linkUrl', '/event')
-            ->assertJsonPath('slides.0.showWhole', true);
-
-        Livewire::test(ManageSlides::class)->callAction(TestAction::make('delete')->table($slide));
-        Storage::disk('public')->assertMissing($slide->image_path);
-        Storage::disk('public')->assertMissing($slide->mobile_image_path);
-    }
-
-    public function test_tulisan_di_atas_slide_terkirim_dan_tombol_butuh_tautan(): void
-    {
-        Livewire::test(ManageSlides::class)
-            ->callAction(CreateAction::class, data: [
-                'title' => 'Seminar',
-                'subtitle' => 'Daftar sekarang.',
-                'image_path' => UploadedFile::fake()->image('a.jpg'),
-                'link_url' => '/event',
-                'button_label' => 'Lihat acara',
-            ])
-            ->assertHasNoActionErrors();
-        Slide::query()->update(['is_published' => true]);
-
-        Slide::query()->create(['title' => 'Poster', 'image_path' => 'slides/p.jpg', 'button_label' => 'Tanpa tautan', 'show_title' => false, 'is_published' => true, 'sort_order' => 5]);
-
-        $this->getJson('/api/v1/home')
-            ->assertJsonPath('slides.0.subtitle', 'Daftar sekarang.')
-            ->assertJsonPath('slides.0.buttonLabel', 'Lihat acara')
+            ->assertJsonPath('slides.0.kind', 'agenda')
+            ->assertJsonPath('slides.0.title', 'Workshop')
+            ->assertJsonPath('slides.0.url', '/event/workshop')
+            ->assertJsonPath('slides.0.imageUrl', '/storage/'.$event->poster_path)
+            ->assertJsonPath('slides.0.mobileImageUrl', '/storage/'.$event->mobile_image_path)
+            ->assertJsonPath('slides.0.showWhole', true)
             ->assertJsonPath('slides.0.showTitle', true)
-            ->assertJsonPath('slides.1.buttonLabel', null)
-            ->assertJsonPath('slides.1.showTitle', false);
+            ->assertJsonPath('slides.0.event.slug', 'workshop');
+
+        $event->delete();
+        Storage::disk('public')->assertMissing($event->poster_path);
+        Storage::disk('public')->assertMissing($event->mobile_image_path);
     }
 
-    public function test_tautan_slide_menolak_skema_berbahaya(): void
+    public function test_gambar_wajib_hanya_selama_saklar_slider_menyala(): void
     {
-        foreach (['javascript:alert(1)', '//situs-lain.test', 'bukan alamat'] as $link) {
-            Livewire::test(ManageSlides::class)
-                ->callAction(CreateAction::class, data: [
-                    'title' => 'X', 'image_path' => UploadedFile::fake()->image('a.jpg'), 'link_url' => $link,
-                ])
-                ->assertHasActionErrors(['link_url']);
+        $data = ['title' => 'Rapat', 'category' => 'ilmiah', 'format' => 'offline', 'starts_at' => '2027-01-10 08:00'];
+
+        Livewire::test(CreateEvent::class)->fillForm($data)->call('create')->assertHasFormErrors(['poster_path' => 'required']);
+        Livewire::test(CreateEvent::class)->fillForm([...$data, 'show_in_slider' => false])->call('create')->assertHasNoFormErrors();
+
+        $berita = ['title' => 'Kabar', 'category' => 'kegiatan', 'body' => '<p>Isi</p>'];
+        Livewire::test(CreateNews::class)->fillForm([...$berita, 'show_in_slider' => true])->call('create')->assertHasFormErrors(['cover_path' => 'required']);
+        // Bawaannya mati untuk berita.
+        Livewire::test(CreateNews::class)->fillForm($berita)->call('create')->assertHasNoFormErrors();
+        $this->assertFalse(News::query()->sole()->show_in_slider);
+    }
+
+    public function test_slider_berisi_agenda_mendatang_lalu_berita(): void
+    {
+        $this->event(['title' => 'Jauh', 'starts_at' => now()->addMonth()]);
+        $this->event(['title' => 'Dekat', 'starts_at' => now()->addDay()]);
+        $this->event(['title' => 'Lewat', 'starts_at' => now()->subWeek()]);
+        $this->event(['title' => 'Disembunyikan', 'is_published' => false]);
+        $this->event(['title' => 'Saklar mati', 'show_in_slider' => false]);
+        $this->event(['title' => 'Tanpa poster', 'poster_path' => null]);
+        $this->news(['title' => 'Lama', 'published_at' => now()->subMonth()]);
+        $this->news(['title' => 'Baru', 'show_title' => false]);
+        $this->news(['title' => 'Draf', 'published_at' => null]);
+        $this->news(['title' => 'Tidak dipilih', 'show_in_slider' => false]);
+
+        $response = $this->getJson('/api/v1/home')
+            ->assertJsonPath('slides.2.kind', 'berita')
+            ->assertJsonPath('slides.2.url', '/berita/baru')
+            ->assertJsonPath('slides.2.showWhole', false)
+            ->assertJsonPath('slides.2.showTitle', false)
+            ->assertJsonPath('slides.2.news.slug', 'baru');
+
+        $this->assertSame(['Dekat', 'Jauh', 'Baru', 'Lama'], array_column($response->json('slides'), 'title'));
+    }
+
+    public function test_slider_paling_banyak_delapan_slide(): void
+    {
+        foreach (range(1, 7) as $i) {
+            $this->event(['title' => "Acara {$i}"]);
+        }
+        foreach (range(1, 3) as $i) {
+            $this->news(['title' => "Berita {$i}"]);
         }
 
-        $this->assertDatabaseCount('slides', 0);
-    }
-
-    public function test_slide_yang_disembunyikan_tidak_terkirim_dan_urutannya_diikuti(): void
-    {
-        Slide::query()->create(['title' => 'Kedua', 'image_path' => 'slides/b.jpg', 'is_published' => true, 'sort_order' => 2]);
-        Slide::query()->create(['title' => 'Pertama', 'image_path' => 'slides/a.jpg', 'is_published' => true, 'sort_order' => 1]);
-        Slide::query()->create(['title' => 'Draf', 'image_path' => 'slides/c.jpg']);
-
-        $this->getJson('/api/v1/home')
-            ->assertJsonCount(2, 'slides')
-            ->assertJsonPath('slides.0.title', 'Pertama')
-            ->assertJsonPath('slides.1.title', 'Kedua');
+        $this->getJson('/api/v1/home')->assertJsonCount(8, 'slides')->assertJsonPath('slides.7.kind', 'berita');
     }
 
     public function test_popup_ditambah_lewat_admin_dan_tombol_harus_lengkap(): void
@@ -164,9 +184,13 @@ class LandingContentTest extends TestCase
             ->assertJsonPath('popups.1.title', 'Tanpa batas');
     }
 
-    public function test_halaman_menu_slider_dan_popup_bisa_dibuka(): void
+    public function test_menu_yang_dihapus_tidak_bisa_dibuka_lagi(): void
     {
-        $this->get('/admin/slides')->assertOk()->assertSee('Slider Beranda');
-        $this->get('/admin/popups')->assertOk()->assertSee('Popup');
+        $this->get('/admin/events')->assertOk()->assertSee('Agenda');
+        $this->get('/admin/popups')->assertOk()->assertDontSee('Slider Beranda')->assertDontSee('Statistik')->assertDontSee('Peta Jalan');
+
+        foreach (['slides', 'stats', 'partners', 'faqs', 'roadmap-items'] as $menu) {
+            $this->get("/admin/{$menu}")->assertNotFound();
+        }
     }
 }

@@ -21,14 +21,12 @@ function unlabelled(container: HTMLElement) {
 
 const withData = {
   "/management": {
-    stats: [],
     period: {
       label: "2026-2029", startYear: 2026, endYear: 2029, decreeNumber: null, decreeIssuer: null, decreeDate: null, decreeUrl: null, uniqueMembers: 1,
       members: [{ id: 1, name: "dr. Uji", position: "Ketua", division: "Pengurus Inti", photoUrl: null }],
     },
   },
   "/programs": {
-    roadmap: [],
     programs: [{ id: 1, title: "Program Uji", pillar: "Ilmiah", status: "berjalan", statusLabel: "Berjalan", output: null, outcome: null, beneficiary: null }],
   },
 };

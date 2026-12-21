@@ -33,9 +33,8 @@ Daftar isi web yang masih kosong ada di [catatan-revisi.md](catatan-revisi.md).
 
 | Data | Rincian | Menu admin |
 |---|---|---|
-| Agenda mendatang | Judul, tanggal, jam, tempat, dan tautan pendaftaran; ini isi utama beranda | Event |
+| Agenda mendatang | Judul, tanggal, jam, tempat, poster, dan tautan pendaftaran; ini isi utama beranda dan slider | Agenda |
 | Berita pertama dengan foto sampul | Foto kegiatan mendatar | Berita |
-| Gambar slider beranda | Mendatar 1920 × 800; bila ada, versi tegak 1080 × 1350 untuk ponsel | Slider Beranda |
 | Foto ketua | Tegak, wajah di bagian atas | Pengaturan Cabang, Ketua |
 | Sambutan ketua dan satu kutipan | Teks dari ketua sendiri | Pengaturan Cabang, Ketua |
 
@@ -58,13 +57,10 @@ Foto paling besar 10 MB (JPG, PNG, atau WebP). Foto besar otomatis diperkecil sa
 
 | Data | Rincian | Menu admin |
 |---|---|---|
-| Event | Judul, tanggal dan jam, tempat, kota, format, kategori, kuota, SKP, deskripsi, poster, tautan pendaftaran | Event |
+| Agenda | Judul, tanggal dan jam, tempat, kota, format, kategori, kuota, SKP, deskripsi, poster, tautan pendaftaran | Agenda |
 | Berita | Judul, tanggal, penulis, kategori, isi, foto sampul | Berita |
 | Dokumen | Judul, kategori, tanggal, versi, file | Dokumen |
 | Galeri | Album kegiatan: judul, kategori, tanggal, dan banyak foto sekaligus (foto pertama jadi sampul) | Galeri |
-| Program | Judul, pilar, status, keluaran, hasil, penerima manfaat; peta jalan per triwulan | Program, Peta Jalan |
+| Program | Judul, pilar, status, keluaran, hasil, penerima manfaat | Program |
 | Anggota muda | Nama, asal S1, bulan masuk PPDS, foto; hanya yang setuju ditampilkan | Anggota Muda |
-| Mitra | Nama, singkatan, logo, situs | Mitra |
-| Tanya jawab | Pertanyaan yang sering muncul | FAQ |
-| Angka resmi | Misalnya jumlah anggota, hanya bila ada sumbernya | Statistik |
 | Foto pengurus lain | Bila ada | Pengurus |

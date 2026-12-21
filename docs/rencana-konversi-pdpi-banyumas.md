@@ -13,7 +13,7 @@ Dokumen pendamping: [data-pdpi-banyumas.md](data-pdpi-banyumas.md) (data yang su
 | Tampilan publik | React yang sekarang dipertahankan, datanya diambil lewat API |
 | Desain | Berubah atas permintaan klien: landing page berfoto (8 Desember), lalu slider gambar di beranda (20 Desember). Rinciannya di `DESIGN.md` |
 | Akun login | Satu admin |
-| Dikelola dari admin | Berita, Event, Pengurus, Anggota Muda, Dokumen, Galeri, Profil, Program, Beranda; pesan kontak masuk ke panel |
+| Dikelola dari admin | Berita, Agenda (keduanya juga mengisi slider beranda), Pengurus, Anggota Muda, Dokumen, Galeri, Popup, Profil, Program, Sejarah; pesan kontak masuk ke panel |
 | Data resmi | SK kepengurusan dan kontak sekretariat sudah diterima; sisanya menyusul |
 | Hosting | Vercel (web publik) dan Railway (backend, MySQL, unggahan), sejak 15 Desember 2026 |
 | Repositori | `pdpi-banyumas`, publik, riwayat baru |
@@ -122,14 +122,12 @@ pdpi banyumas/
 | `management_periods` | Masa bakti, nomor dan tanggal SK, file SK, penanda aktif |
 | `management_members` | Nama, jabatan, bidang, foto, urutan |
 | `young_members` | Nama, asal S1, mulai PPDS, foto, tampil atau tidak |
-| `programs`, `roadmap_items` | Program per pilar dan peta jalan |
-| `events` | Judul, jadwal, tempat, format, kategori, kuota, SKP, poster, tautan daftar |
-| `news` | Judul, isi, sampul, penulis, kategori, draf atau terbit |
+| `programs` | Program per pilar |
+| `events` | Judul, jadwal, tempat, format, kategori, kuota, SKP, poster, tautan daftar, pengaturan slider |
+| `news` | Judul, isi, sampul, penulis, kategori, draf atau terbit, pengaturan slider |
 | `documents` | Judul, kategori, file, versi, tanggal |
 | `galleries` | Album: judul, kategori, tanggal, daftar foto (kolom JSON `photos`, foto pertama jadi sampul) |
-| `partners`, `faqs`, `stats` | Mitra, tanya jawab, angka statistik |
 | `contact_messages` | Pesan masuk dan status tindak lanjut |
-| `slides` | Gambar slider beranda (lebar dan ponsel), judul, teks pendamping, tombol, tautan, urutan |
 | `popups` | Semua halaman popup: jenis (sambutan ketua atau pengumuman bergambar), gambar, judul, teks, tombol, tanggal akhir, urutan |
 
 ## 6. API publik
@@ -138,10 +136,9 @@ Semua hanya-baca kecuali kontak.
 
 | Alamat `/api/v1` | Kegunaan |
 |---|---|
-| `GET /settings`, `/home` | Identitas dan isi beranda; semua popup ikut di `/settings`, gambar slider di `/home` |
+| `GET /settings`, `/home` | Identitas dan isi beranda; semua popup ikut di `/settings`, slide (agenda dan berita) di `/home` |
 | `GET /management`, `/young-members`, `/milestones` | Organisasi |
-| `GET /programs`, `/faqs`, `/galleries` | Konten pendukung; mitra ikut dalam `/home` |
-| `GET /stats/{penempatan}` | Angka per halaman |
+| `GET /programs`, `/galleries` | Konten pendukung |
 | `GET /management/decree` | File SK, hanya bila diizinkan |
 | `GET /events`, `/events/{slug}` | Agenda, dengan cari, filter, halaman |
 | `GET /news`, `/news/{slug}` | Berita |
@@ -152,20 +149,20 @@ Semua hanya-baca kecuali kontak.
 
 | Halaman | Perubahan | Sumber data |
 |---|---|---|
-| Beranda | Identitas, hero, carousel, sambutan ketua, ringkasan pengurus, program, statistik, event, berita, galeri, mitra, kontak | Admin |
+| Beranda | Slider agenda dan berita, daftar agenda, sambutan ketua, ringkasan pengurus, berita, galeri | Admin |
 | Profil | Data organisasi, daftar subhalaman | Pengaturan |
 | Sejarah | Sejarah cabang Banyumas; sejarah nasional dipertahankan setelah dicek | Admin |
 | Visi dan Misi | Teks nasional dipertahankan, sebutan cabang diganti | Kode |
 | AD/ART | Unduhan asli | Dokumen |
 | Mars | Audio, lirik, partitur asli; ditambah navbar | Pengaturan |
 | Pengurus | Susunan baru, unduh SK | Admin |
-| Program | Program dan peta jalan | Admin |
+| Program | Program kerja | Admin |
 | Event dan **detail (baru)** | Cari, filter, pendaftaran | Admin |
 | Berita dan **detail (baru)** | Artikel lengkap | Admin |
 | Dokumen | Unduhan asli | Admin |
 | **Galeri (baru)** | Daftar foto | Admin |
 | Anggota Muda | Profil asli | Admin |
-| Kontak | Kontak Banyumas, formulir berfungsi, FAQ | Admin |
+| Kontak | Kontak Banyumas, formulir berfungsi | Admin |
 | Login | Dihapus dari menu publik, diganti `/admin` | - |
 | 404 | Bahasa Indonesia | Kode |
 
@@ -218,7 +215,7 @@ Catatan untuk fase berikutnya:
 
 ### Fase 3. Panel admin (besar)
 
-Menu: Dasbor · Berita · Event · Pengurus · Anggota Muda · Dokumen · Galeri · Program · Peta Jalan · Mitra · FAQ · Sejarah · Statistik · Pengaturan Cabang · Pesan Masuk.
+Menu (sesudah revisi 21 Desember 2026): Dasbor · Agenda · Berita · Dokumen · Galeri · Popup · Pengurus · Anggota Muda · Program · Sejarah · Pengaturan Cabang · Pesan Masuk.
 
 - [x] Form dengan validasi, unggah file dengan batas jenis dan ukuran
 - [x] Draf dan terbit untuk berita

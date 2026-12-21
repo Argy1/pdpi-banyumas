@@ -75,7 +75,7 @@ components:
 
 **Creative North Star: "Senja di bawah Slamet"**
 
-Layar pertama beranda adalah slider gambar dari admin di bawah bilah menu biru malam, tanpa tulisan tambahan di atasnya; selama slider kosong tampil foto daerah (bawaan: Gunung Slamet dari Stasiun Purwokerto). Di bawahnya isi disusun lugas di atas putih: daftar bergaris tipis, bidang kabut, dan satu bidang malam untuk pencarian anggota. Slider beranda dan popup yang bisa digeser diminta klien pada 20 Desember 2026 (acuan: papdipurwokerto.or.id), menggantikan layar pertama berjudul besar yang disetujui 8 Desember 2026.
+Layar pertama beranda adalah slider agenda dan berita pilihan admin di bawah bilah menu biru malam; selama belum ada isinya tampil foto daerah (bawaan: Gunung Slamet dari Stasiun Purwokerto). Di bawahnya isi disusun lugas di atas putih: daftar bergaris tipis, bidang kabut, dan satu bidang malam untuk pencarian anggota. Slider beranda dan popup yang bisa digeser diminta klien pada 20 Desember 2026 (acuan: papdipurwokerto.or.id), menggantikan layar pertama berjudul besar yang disetujui 8 Desember 2026.
 
 Tetap ditolak: kemiripan dengan klikpdpi.com (blok logo di tengah, kartu geser melengkung, hijau tua dengan jingga, judul serif, menu pil mengambang).
 
@@ -106,11 +106,11 @@ Schibsted Grotesk untuk judul dan isi. Judul 800 dengan jarak huruf rapat; angka
 
 ## Layout
 
-Wadah 73,75rem dengan tepi 1,25rem (ponsel) sampai 2,5rem. Jarak antarbagian beranda 5rem di layar lebar, 3,5rem di ponsel. Kartu acara terdekat berada tepat di bawah slider. Menu menumpang di atas isi, jadi tiap halaman dibuka dengan foto atau bidang gelap (`RuangMenu`).
+Wadah 73,75rem dengan tepi 1,25rem (ponsel) sampai 2,5rem. Jarak antarbagian beranda 5rem di layar lebar, 3,5rem di ponsel. Daftar agenda mendatang berada tepat di bawah slider dan hilang bila kosong. Menu menumpang di atas isi, jadi tiap halaman dibuka dengan foto atau bidang gelap (`RuangMenu`).
 
 ## Elevation & Depth
 
-Datar, dengan pengecualian: kartu acara terdekat, menu turun, dan tombol di atas slider memakai bayangan lembut.
+Datar, dengan pengecualian: menu turun, poster di slider, dan kendali slider memakai bayangan lembut.
 
 ## Shapes
 
@@ -120,7 +120,7 @@ Tombol dan cap berbentuk pil. Isian 0,75rem, kartu 1rem, bidang besar 1,5rem. Ga
 
 - **Tombol:** senja (utama), malam (kedua di latar terang), bergaris, dan bergaris putih di atas foto.
 - **Menu:** lima butir saja (Agenda, Dokumen, Berita, Profil, Kontak); Beranda dicapai lewat logo, Pengurus ada di dalam Profil. Garis senja di bawah butir aktif; Berita dan Profil punya menu turun lewat sentuhan penunjuk atau fokus papan tik (Profil dua kolom). Di beranda bilahnya selalu biru malam supaya gambar slider tidak tertutup; di halaman lain transparan di atas foto sampai digulir.
-- **Slider beranda:** bingkai 12:5 (di ponsel 4:5 bila ada gambar khusus ponsel), slide bergantian memudar (0,7 detik) dan gambarnya membesar sangat pelan (7%, 9 detik; tidak untuk poster yang ditampilkan utuh atau bila pengunjung mengurangi gerak). Judul (font judul tebal, putih), teks pendamping, dan tombol senja di kiri bawah di atas bayangan biru malam, muncul bergantian dari bawah. Panah, penanda (slide aktif berupa garis yang terisi selama 6 detik), dan jeda dalam satu pil putih di kanan bawah. Geser jari, panah papan tik, pindah sendiri tiap 6 detik sampai dijeda.
+- **Slider beranda:** bingkai 12:5 di layar lebar, tinggi (sampai 35rem) di ponsel; slide bergantian memudar (0,7 detik). Dua susunan. Foto kegiatan memenuhi bingkai, membesar sangat pelan (7%, 9 detik; tidak bila pengunjung mengurangi gerak), dengan tulisan di kiri bawah di atas bayangan biru malam. Poster tampil utuh: di layar lebar di kanan dengan tulisan di kiri, di ponsel di atas tulisan, berlatar salinan poster yang diburamkan supaya tidak ada bidang kosong. Judul (font judul tebal, putih), waktu dan tempat, lalu tombol (senja untuk tindakan utama, bergaris putih untuk rincian) muncul bergantian dari bawah. Panah, penanda (slide aktif berupa garis yang terisi selama 6 detik), dan jeda dalam satu pil putih di kanan bawah. Geser jari, panah papan tik, pindah sendiri tiap 6 detik sampai dijeda.
 - **Tombol Masuk (admin):** pil bergaris putih dengan ikon gembok, di sebelah kiri tombol senja "Direktori Anggota"; sengaja bergaris dan kecil karena senja hanya untuk aksi utama pengunjung. Tulisan "Masuk" selalu tampil di layar desktop (mulai 1280px); kotak header selebar isi halaman (73,75rem) supaya logo sejajar dengan isi; di tablet berupa lingkaran bergembok di samping tombol menu; di ponsel ada di dasar laci menu sebagai "Masuk admin" dengan keterangan "Khusus pengurus". Menuju `/login`, di luar aplikasi React, jadi memakai tautan biasa.
 - **Tab halaman sebidang:** deretan judul bergaris senja di bawah kepala halaman, menempel di bawah menu saat digulir; di ponsel digeser menyamping dengan halaman yang dibuka di tengah. Dipakai delapan halaman Profil serta pasangan Berita dan Galeri.
 - **Lanjut membaca:** penutup tiap halaman sebelum footer. Langit malam yang menjadi senja di kaki siluet Slamet (`.langit-lanjut`), judul halaman berikutnya besar dengan satu kalimat isinya dan bulatan panah senja, halaman sebelumnya sebagai pil bergaris. Urutannya ada di `frontend/src/lib/alur.ts`. Halaman satu berita atau satu agenda memakai daftar "lainnya" sebagai gantinya.

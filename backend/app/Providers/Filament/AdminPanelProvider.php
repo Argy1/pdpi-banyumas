@@ -44,7 +44,7 @@ class AdminPanelProvider extends PanelProvider
                 '<link rel="preconnect" href="https://fonts.bunny.net"><link rel="stylesheet" href="https://fonts.bunny.net/css?family=bricolage-grotesque:800&display=swap"><link rel="stylesheet" href="%s">',
                 e(asset('css/pdpi-panel.css').'?v='.filemtime(public_path('css/pdpi-panel.css'))),
             )))
-            ->navigationGroups(['Konten', 'Organisasi', 'Beranda'])
+            ->navigationGroups(['Konten', 'Organisasi'])
             ->databaseTransactions()
             ->unsavedChangesAlerts()
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')

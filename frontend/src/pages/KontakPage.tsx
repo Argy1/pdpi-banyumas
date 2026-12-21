@@ -4,15 +4,11 @@ import { useSearchParams } from "react-router-dom";
 import { CheckCircle2, Loader2, MessageSquare } from "lucide-react";
 import { PageShell } from "@/components/pdpi/PageShell";
 import { PageHero } from "@/components/pdpi/PageHero";
-import { SectionShell } from "@/components/pdpi/SectionShell";
-import { FilterBar } from "@/components/pdpi/FilterBar";
-import { EmptyState } from "@/components/pdpi/EmptyState";
 import { SmartLink } from "@/components/pdpi/SmartLink";
-import { useFaqs, useSettings, useSiteName, useStats } from "@/hooks/use-api";
-import { ApiError, sendContact, type Faq } from "@/lib/api";
+import { useSettings, useSiteName } from "@/hooks/use-api";
+import { ApiError, sendContact } from "@/lib/api";
 import { contactChannels } from "@/lib/contact";
 import { contactTopics } from "@/lib/options";
-import { matchesQuery } from "@/lib/pdpi-data-utils";
 
 const empty = { name: "", email: "", message: "", website: "" };
 
@@ -153,35 +149,9 @@ function ContactForm() {
   );
 }
 
-function FaqList({ items }: { items: Faq[] }) {
-  const [query, setQuery] = useState("");
-  const filtered = items.filter((item) => matchesQuery(`${item.question} ${item.answer} ${item.tag ?? ""}`, query));
-
-  return (
-    <div id="faq" className="space-y-4">
-      <h2 className="text-[2rem]">Pertanyaan yang sering diajukan</h2>
-      <FilterBar query={query} onQueryChange={setQuery} queryPlaceholder="Cari pertanyaan..." />
-      {filtered.length === 0 ? (
-        <EmptyState title="Pertanyaan tidak ditemukan" description="Coba gunakan kata kunci lain." />
-      ) : (
-        <div>
-          {filtered.map((item) => (
-            <article key={item.id} className="border-b border-garis py-5">
-              <h3 className="font-isi text-[1.1rem] font-bold">{item.question}</h3>
-              <p className="mt-1.5 max-w-[68ch] whitespace-pre-line text-redup">{item.answer}</p>
-            </article>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
-
 export default function KontakPage() {
   const name = useSiteName();
   const channels = contactChannels(useSettings().data);
-  const stats = useStats("kontak").data;
-  const faqs = useFaqs().data ?? [];
 
   return (
     <PageShell title="Kontak" description={`Alamat dan kontak sekretariat ${name}.`}>
@@ -190,8 +160,6 @@ export default function KontakPage() {
           title: "Hubungi sekretariat",
           description: `Keanggotaan, kerja sama, dokumen, dan kegiatan ${name}.`,
           breadcrumbs: [{ label: "Beranda", href: "/" }, { label: "Kontak" }],
-          stats,
-          secondaryCta: faqs.length ? { label: "Lihat tanya jawab", href: "#faq" } : undefined,
         }}
       />
 
@@ -222,12 +190,6 @@ export default function KontakPage() {
           </ul>
         ) : null}
       </div>
-
-      {faqs.length ? (
-        <SectionShell>
-          <FaqList items={faqs} />
-        </SectionShell>
-      ) : null}
     </PageShell>
   );
 }

@@ -36,7 +36,6 @@ export default function BeritaPage() {
           title: "Kabar cabang",
           description: `Berita kegiatan, ringkasan ilmiah, dan informasi organisasi ${name}.`,
           breadcrumbs: [{ label: "Beranda", href: "/" }, { label: "Berita" }],
-          stats: query.data?.stats,
           secondaryCta: { label: "Lihat galeri", href: "/galeri" },
         }}
       />

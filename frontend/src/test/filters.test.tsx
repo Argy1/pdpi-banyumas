@@ -16,21 +16,21 @@ const cases = [
     Page: BeritaPage,
     path: "/news",
     category: "ilmiah",
-    routes: { "/news": { ...paged([news("satu")], 3), featured: null, stats: [] } },
+    routes: { "/news": { ...paged([news("satu")], 3), featured: null } },
   },
   {
     name: "Event",
     Page: EventPage,
     path: "/events",
     category: "pelatihan",
-    routes: { "/events": { ...paged([event("satu")], 3), facets: { cities: ["Purwokerto"] }, stats: [] } },
+    routes: { "/events": { ...paged([event("satu")], 3), facets: { cities: ["Purwokerto"] } } },
   },
   {
     name: "Dokumen",
     Page: DokumenPage,
     path: "/documents",
     category: "klinis",
-    routes: { "/documents": { ...paged([documentItem(1, "Pedoman")], 3), facets: { types: ["pdf"], years: ["2026"] }, stats: [] } },
+    routes: { "/documents": { ...paged([documentItem(1, "Pedoman")], 3), facets: { types: ["pdf"], years: ["2026"] } } },
   },
 ];
 

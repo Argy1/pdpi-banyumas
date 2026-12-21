@@ -113,7 +113,7 @@ describe("halaman satu berita", () => {
   it("menawarkan berita lain, tanpa berita yang sedang dibaca", async () => {
     mockApi({
       "/news/kabar": { ...news("kabar"), bodyHtml: "<p>Isi.</p>" },
-      "/news": { ...paged([news("kabar"), news("dua"), news("tiga"), news("empat"), news("lima")]), featured: null, stats: [] },
+      "/news": { ...paged([news("kabar"), news("dua"), news("tiga"), news("empat"), news("lima")]), featured: null },
     });
     renderWithApp(
       <Routes>

@@ -16,9 +16,7 @@ Route::middleware('throttle:publik')->group(function (): void {
     Route::get('programs', [SiteController::class, 'programs']);
     Route::get('young-members', [SiteController::class, 'youngMembers']);
     Route::get('milestones', [SiteController::class, 'milestones']);
-    Route::get('faqs', [SiteController::class, 'faqs']);
     Route::get('galleries', [SiteController::class, 'galleries']);
-    Route::get('stats/{placement}', [SiteController::class, 'stats'])->whereAlpha('placement');
 
     Route::get('events', [EventController::class, 'index']);
     Route::get('events/{slug}', [EventController::class, 'show']);

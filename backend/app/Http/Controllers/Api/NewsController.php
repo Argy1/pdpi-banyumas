@@ -30,7 +30,6 @@ class NewsController extends ListController
         return response()->json([
             ...$this->page($query, $request, 6, fn (News $news) => PublicData::news($news)),
             'featured' => $featured ? PublicData::news($featured) : null,
-            'stats' => PublicData::stats('berita'),
         ]);
     }
 

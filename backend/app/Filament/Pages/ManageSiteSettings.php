@@ -57,7 +57,7 @@ class ManageSiteSettings extends Page
                 Tab::make('Beranda')->id('beranda')->schema([
                     Uploads::image('hero_image_path', 'hero', 2400)
                         ->label('Foto kepala halaman')
-                        ->helperText('Tampil di bagian atas tiap halaman, juga di beranda selama menu Slider Beranda masih kosong. Foto mendatar, minimal selebar 1600 piksel. Bila kosong, dipakai foto Gunung Slamet bawaan.'),
+                        ->helperText('Tampil di bagian atas tiap halaman, juga di beranda selama belum ada agenda atau berita di slider. Foto mendatar, minimal selebar 1600 piksel. Bila kosong, dipakai foto Gunung Slamet bawaan.'),
                     TextInput::make('hero_credit')
                         ->label('Kredit foto')
                         ->helperText('Nama pemotret dan lisensinya. Tampil di bagian bawah web.')
