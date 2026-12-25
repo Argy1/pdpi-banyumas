@@ -9,12 +9,12 @@ Dokumen ini mencatat apa yang diminta, apa yang berubah, dan apa yang masih ters
 | Hal | Keadaan |
 |---|---|
 | Web publik, panel admin, database, unggahan | Tayang di https://pdpibanyumas.com (Hostinger, sejak 25 Desember) |
-| Login admin | `/login`; akun admin baru dibuat 25 Desember, form panel belum dicoba di server baru |
+| Login admin | `/login`; akun admin baru dibuat 25 Desember, panel sudah dicoba di server baru (lihat di bawah) |
 | Mesin pencari | **Diizinkan** (tidak ada lagi `noindex`) |
 | Domain sendiri | `pdpibanyumas.com`, berlaku sampai 25 Desember 2027, perpanjangan otomatis mati |
 | Hosting lama | Railway dan Vercel sudah dimatikan pemilik |
 | Test otomatis | Backend 116 lolos (25 Desember), frontend 79 lolos (21 Desember) |
-| Pustaka | Backend bersih (`composer audit`, diperbarui 20 Desember). Frontend: paket yang dipakai pengunjung bersih, alat pengembangan masih punya 2 peringatan |
+| Pustaka | Backend bersih (`composer audit`, diperbarui 25 Desember). Frontend: paket yang dipakai pengunjung bersih, alat pengembangan masih punya 2 peringatan |
 
 ## Riwayat revisi
 
@@ -24,6 +24,7 @@ Dokumen ini mencatat apa yang diminta, apa yang berubah, dan apa yang masih ters
 |---|---|---|
 | Pindah produksi ke Hostinger, mulai dari database baru | Domain `pdpibanyumas.com`, aplikasi satu domain di hosting PHP, database MySQL baru, data cabang (identitas, kontak, 22 pengurus, foto, SK) dimasukkan ulang, skrip `scripts/terbitkan.sh` untuk menerbitkan perubahan. Alamat `www` diteruskan ke domain utama | `feat: pindah produksi ke Hostinger` |
 | (temuan saat pindah) Batas percobaan bisa diakali | Alamat pengunjung tidak lagi diambil dari header yang bisa dikarang (`X-Forwarded-For`, `x-vercel-forwarded-for`), sehingga batas login admin dan formulir kontak berlaku lagi | `feat: pindah produksi ke Hostinger` |
+| (temuan saat uji) Peringatan keamanan baru di pustaka backend | `eloquent-power-joins` 4.4.1, `league/commonmark` 2.11.4, `openspout` 4.33.1; 116 test lolos di salinan percobaan, lalu dipasang ke produksi dan `composer audit` di server bersih | pembaruan `composer.lock` |
 
 Isi yang dulu dimasukkan lewat panel di hosting lama (berita, popup, galeri, visi dan misi) tidak dibawa; perlu diisi ulang.
 
@@ -100,6 +101,20 @@ Teks yang **tidak bisa diubah lewat admin** (tertulis di kode): sejarah PDPI nas
 
 Batas audit: diuji otomatis di lingkungan lokal, bukan dengan mengklik panel produksi.
 
+## Percobaan di produksi (25 Desember 2026)
+
+Dicoba langsung di https://pdpibanyumas.com dengan isi berjudul `[UJI]`, lalu semuanya dihapus lagi.
+
+| Yang dicoba | Hasil |
+|---|---|
+| Berita, agenda, popup, album dua foto, dokumen PDF dibuat lewat panel | Tersimpan dan tampil di web; berita dan agenda masuk slider; dokumen bisa diunduh |
+| Formulir Kontak | Pesan masuk ke menu Pesan Masuk |
+| Halaman panel admin (daftar, form tambah, tab Pengaturan) | Terbuka tanpa galat |
+| Hapus isi uji | Hilang dari web, berkas unggahannya ikut terhapus |
+| Tampilan ponsel (375 px) | Tidak ada halaman yang meluber atau gambar rusak |
+
+Tidak dicoba: mengubah isi yang sudah tersimpan, serta menyimpan di menu Pengurus, Anggota Muda, Program, Sejarah, dan Pengaturan.
+
 ## Isi web yang masih kosong (per 25 Desember 2026, sesudah pindah hosting)
 
 Sudah terisi: pengurus beserta foto ketua, sekretaris, dan bendahara, SK (tertutup), identitas, alamat, dan email.
@@ -120,7 +135,7 @@ Belum terisi:
 
 | Prioritas | Pekerjaan | Siapa |
 |---|---|---|
-| Tinggi | Pastikan cadangan database dan unggahan di hPanel aktif, dan coba pulihkan sekali | Pengembang, pemilik akun |
+| Tinggi | Coba pulihkan cadangan sekali. Cadangan otomatis hPanel mingguan (disimpan 7 minggu) baru tersedia mulai 26 Desember; cadangan manual tidak ada di paket ini | Pengembang, pemilik akun |
 | Sedang | Putuskan perpanjangan otomatis domain sebelum Desember 2027 | Pemilik akun |
 | Sedang | Mengisi isi web di atas lewat panel admin | Pengurus cabang |
 | Sedang | Memastikan rekaman Mars boleh dipakai, atau mengganti dengan rekaman resmi | Pengurus cabang |

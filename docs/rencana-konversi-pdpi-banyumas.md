@@ -1,6 +1,6 @@
 # Rencana Konversi Web PDPI Banyumas
 
-Tanggal: 30 November 2026 · Diperbarui: 25 Desember 2026 · Status: **Fase 0 sampai 4 dan Fase 6 selesai; Fase 5 menunggu data cabang; Fase 7 sebagian (tayang di produksi, cadangan belum diperiksa)**
+Tanggal: 30 November 2026 · Diperbarui: 25 Desember 2026 · Status: **Fase 0 sampai 4 dan Fase 6 selesai; Fase 5 menunggu data cabang; Fase 7 sebagian (tayang di produksi, pemulihan cadangan belum dicoba)**
 
 Dokumen pendamping: [data-pdpi-banyumas.md](data-pdpi-banyumas.md) (data yang sudah ada dan yang masih perlu) dan [catatan-revisi.md](catatan-revisi.md) (revisi sesudah rencana ini, keadaan terbaru, dan pekerjaan tersisa).
 
@@ -280,7 +280,7 @@ Naik versi: Vite 8, Vitest 5, React Router 7, jsdom 28; plugin React diganti ke 
 - [x] Proxy tepercaya diatur; batas kirim dihitung per pengunjung
 - [ ] Bila memakai Nginx: tiru aturan `public/.htaccess` (tolak skrip di `/storage`, simpan lama file `/web`, kompresi)
 - [x] Unggah, migrasi database (otomatis tiap penerbitan), tautkan penyimpanan
-- [ ] Cadangan database dan file otomatis
+- [ ] Cadangan database dan file otomatis (mingguan dari hPanel; pemulihannya belum dicoba)
 - [ ] Panduan singkat pemakaian admin dan cara memperbarui web
 
 | | cPanel | VPS |
