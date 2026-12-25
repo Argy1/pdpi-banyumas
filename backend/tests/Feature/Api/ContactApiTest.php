@@ -54,9 +54,9 @@ class ContactApiTest extends TestCase
         $this->assertDatabaseCount('contact_messages', 5);
     }
 
-    public function test_batas_dihitung_per_pengunjung_walau_lewat_vercel(): void
+    public function test_batas_dihitung_per_pengunjung(): void
     {
-        $from = fn (string $ip) => $this->withHeader('x-vercel-forwarded-for', $ip)->postJson('/api/v1/contact', []);
+        $from = fn (string $ip) => $this->withServerVariables(['REMOTE_ADDR' => $ip])->postJson('/api/v1/contact', []);
 
         foreach (range(1, 5) as $_) {
             $from('203.0.113.10')->assertStatus(422);
@@ -64,5 +64,18 @@ class ContactApiTest extends TestCase
 
         $from('203.0.113.10')->assertStatus(429);
         $from('203.0.113.20')->assertStatus(422);
+    }
+
+    public function test_header_kiriman_pengunjung_tidak_bisa_mengakali_batas(): void
+    {
+        $from = fn (string $ip) => $this->withServerVariables(['REMOTE_ADDR' => '203.0.113.10'])
+            ->withHeaders(['X-Forwarded-For' => $ip, 'x-vercel-forwarded-for' => $ip])
+            ->postJson('/api/v1/contact', []);
+
+        foreach (range(1, 5) as $i) {
+            $from("203.0.113.{$i}")->assertStatus(422);
+        }
+
+        $from('203.0.113.99')->assertStatus(429);
     }
 }

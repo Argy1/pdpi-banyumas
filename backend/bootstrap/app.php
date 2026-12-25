@@ -17,7 +17,15 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         // Di hosting, HTTPS berakhir di proxy; tanpa ini alamat yang dibuat aplikasi memakai http.
-        $middleware->trustProxies(at: '*');
+        // Alamat pengunjung (X-Forwarded-For) sengaja tidak dipercaya: server sudah mengisinya
+        // di REMOTE_ADDR, sedangkan header itu bisa dikarang pengunjung untuk mengakali batas
+        // percobaan login dan formulir kontak.
+        $middleware->trustProxies(
+            at: '*',
+            headers: Request::HEADER_X_FORWARDED_HOST
+                | Request::HEADER_X_FORWARDED_PORT
+                | Request::HEADER_X_FORWARDED_PROTO,
+        );
         // Paling awal: semua alamat yang dibuat sesudahnya memakai domain web publik.
         $middleware->prepend(UseCanonicalHost::class);
         $middleware->append(SecurityHeaders::class);

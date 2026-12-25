@@ -26,3 +26,6 @@ dist-ssr
 
 # Data cabang asli (tanda tangan, nomor anggota): hanya di komputer lokal
 data-banyumas/
+
+# Alamat server untuk scripts/terbitkan.sh
+.deploy.env

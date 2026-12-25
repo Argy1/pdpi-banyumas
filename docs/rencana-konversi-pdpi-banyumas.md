@@ -1,6 +1,6 @@
 # Rencana Konversi Web PDPI Banyumas
 
-Tanggal: 30 November 2026 · Diperbarui: 20 Desember 2026 · Status: **Fase 0 sampai 4 dan Fase 6 selesai; Fase 5 menunggu data cabang; Fase 7 sebagian (sudah tayang untuk uji)**
+Tanggal: 30 November 2026 · Diperbarui: 25 Desember 2026 · Status: **Fase 0 sampai 4 dan Fase 6 selesai; Fase 5 menunggu data cabang; Fase 7 sebagian (tayang di produksi, cadangan belum diperiksa)**
 
 Dokumen pendamping: [data-pdpi-banyumas.md](data-pdpi-banyumas.md) (data yang sudah ada dan yang masih perlu) dan [catatan-revisi.md](catatan-revisi.md) (revisi sesudah rencana ini, keadaan terbaru, dan pekerjaan tersisa).
 
@@ -15,7 +15,7 @@ Dokumen pendamping: [data-pdpi-banyumas.md](data-pdpi-banyumas.md) (data yang su
 | Akun login | Satu admin |
 | Dikelola dari admin | Berita, Agenda (keduanya juga mengisi slider beranda), Pengurus, Anggota Muda, Dokumen, Galeri, Popup, Profil, Program, Sejarah; pesan kontak masuk ke panel |
 | Data resmi | SK kepengurusan dan kontak sekretariat sudah diterima; sisanya menyusul |
-| Hosting | Vercel (web publik) dan Railway (backend, MySQL, unggahan), sejak 15 Desember 2026 |
+| Hosting | Hostinger, satu domain `pdpibanyumas.com`, sejak 25 Desember 2026 (sebelumnya Vercel dan Railway) |
 | Repositori | `pdpi-banyumas`, publik, riwayat baru |
 | Nama organisasi | PDPI Cabang Banyumas, disimpan di pengaturan agar bisa diubah |
 | File data asli | Folder `data-banyumas/` di komputer lokal, tidak masuk git |
@@ -274,9 +274,9 @@ Naik versi: Vite 8, Vitest 5, React Router 7, jsdom 28; plugin React diganti ke 
 
 ### Fase 7. Hosting dan serah terima (sedang)
 
-- [x] Pilih hosting dan HTTPS (Vercel dan Railway)
-- [ ] Pasang domain sendiri
-- [x] Pengaturan server diisi lewat variabel Railway
+- [x] Pilih hosting dan HTTPS (Hostinger)
+- [x] Pasang domain sendiri
+- [x] Pengaturan server diisi lewat `.env` di server
 - [x] Proxy tepercaya diatur; batas kirim dihitung per pengunjung
 - [ ] Bila memakai Nginx: tiru aturan `public/.htaccess` (tolak skrip di `/storage`, simpan lama file `/web`, kompresi)
 - [x] Unggah, migrasi database (otomatis tiap penerbitan), tautkan penyimpanan
@@ -311,4 +311,4 @@ Akun anggota, pendaftaran dan pembayaran event di dalam web, langganan newslette
 | Q2 | Nomor narahubung boleh tampil di web? | Tetap tersembunyi sampai yang bersangkutan setuju |
 | Q3 | File SK boleh diunduh pengunjung? | Tetap tertutup karena memuat tanda tangan dan nomor anggota |
 | Q5 | Pesan kontak juga diteruskan ke email? Perlu akun SMTP | Simpan di panel dulu, email menyusul saat hosting siap |
-| Q6 | Sudah punya domain? | Belum; web masih memakai alamat Vercel |
+| Q6 | Sudah punya domain? | Sudah: `pdpibanyumas.com` |

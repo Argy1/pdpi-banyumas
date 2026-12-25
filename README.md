@@ -128,24 +128,29 @@ Bila menambah halaman baru, daftarkan alamatnya di `frontend/src/App.tsx` dan di
 
 ## Hosting
 
-Web berjalan di dua tempat, dan keduanya terbit otomatis saat `main` di-push:
+Web tayang di **https://pdpibanyumas.com**, satu tempat: Hostinger (paket Premium Web Hosting). Web publik, API, panel admin, database MySQL, dan unggahan ada di sana. Admin masuk lewat **`/login`** (tombol "Masuk" di header web).
 
-| Bagian | Tempat | Berkas pengaturan |
-|---|---|---|
-| Web publik | Vercel (`pdpi-banyumas`, Root Directory `frontend`) | `frontend/vercel.json` |
-| Backend, database, unggahan, panel admin | Railway (proyek `pdpi-banyumas`: layanan `web` dan `MySQL`) | `Dockerfile`, `docker/` |
+**Push ke GitHub tidak menerbitkan apa pun.** Untuk menerbitkan perubahan kode, jalankan dari Git Bash di folder proyek:
 
-Vercel meneruskan (proxy, bukan pengalihan) `/api`, `/storage`, `/sitemap.xml`, serta semua yang dipakai panel admin ke Railway: `/login`, `/admin`, `/livewire-*`, dan aset panel (`/css/filament`, `/js/filament`, `/fonts/filament`, `/css/pdpi-panel.css`, `/images`). Jadi admin masuk lewat satu domain: **`/login`** di domain web publik (tombol "Masuk" di header web). `/admin/login` dialihkan ke `/login`. Alamat Railway tidak pernah terlihat pengunjung.
+```sh
+bash scripts/terbitkan.sh
+```
 
-Agar panel mau bekerja di belakang proxy, Laravel harus menganggap domain web publik sebagai alamatnya sendiri (`App\Http\Middleware\UseCanonicalHost`): **variabel `WEB_URL` di Railway wajib berisi domain web publik** (sekarang `https://pdpi-banyumas.vercel.app`). Bila kosong, tautan, aset, dan unggahan panel memakai domain Railway sehingga login dari domain web publik gagal. Bila alamat Railway berubah (misalnya memakai domain sendiri), ganti di `frontend/vercel.json`, serta variabel `APP_URL` di Railway. Bila domain web publik berubah, ganti `WEB_URL`.
+Skrip ini membuat web publik, mengunggah backend lewat SSH, menjalankan Composer dan migrasi, lalu menyegarkan cache. Selama beberapa detik pengunjung melihat halaman "sedang diperbarui". Unggahan admin dan `.env` di server tidak disentuh.
 
-- Unggahan admin disimpan di volume Railway yang dipasang di `/var/www/html/storage/app`. Jangan dilepas: isinya tidak ada di tempat lain.
-- Migrasi database dijalankan otomatis tiap layanan menyala (`docker/start.sh`).
-- `APP_KEY` hanya disimpan di variabel Railway.
-- Akun admin dibuat lewat terminal: `railway ssh`, lalu `php artisan admin:buat`.
-- Selama masa uji, `frontend/vercel.json` mengirim `X-Robots-Tag: noindex`. Hapus baris itu saat web diresmikan supaya muncul di mesin pencari.
+Persiapan sekali di komputer yang dipakai menerbitkan: salin `.deploy.env.example` menjadi `.deploy.env`, isi dari hPanel (Advanced, SSH Access), dan daftarkan kunci SSH publik komputer itu di halaman yang sama. `.deploy.env` tidak masuk git.
 
-Hosting PHP biasa (cPanel atau VPS) juga bisa, dengan satu domain: `npm run pasang`, unggah folder `backend/`, salin `.env.production.example` menjadi `.env` (`APP_DEBUG` tetap `false`), dan setel `upload_max_filesize` minimal 12M serta `post_max_size` minimal 16M.
+Susunan di server:
+
+- Aplikasi ada di `~/apps/pdpi`, di luar folder web. `public_html` milik domain adalah tautan ke `~/apps/pdpi/public`.
+- Pengaturan dan rahasia ada di `~/apps/pdpi/.env` (contoh: `backend/.env.production.example`, ditambah `WEB_URL=https://pdpibanyumas.com`).
+- Unggahan admin ada di `~/apps/pdpi/storage/app`. Isinya tidak ada di tempat lain.
+- Hostinger mematikan `proc_open`, `symlink`, dan `shell_exec` di PHP. Karena itu skrip memakai `composer2 install --no-scripts` dan membuat tautan `public/storage` dengan `ln`.
+- Akun admin dibuat atau diganti lewat SSH: `cd ~/apps/pdpi && php -d disable_functions= artisan admin:buat`.
+
+Memasang dari nol (server baru): buat database di hPanel, buat `~/apps/pdpi/.env`, ganti `public_html` domain dengan tautan ke `~/apps/pdpi/public`, jalankan `scripts/terbitkan.sh`, unggah `scripts/siapkan-server.sh` dan bila ada data cabang (`data-banyumas/`) ke `~/apps/data-cabang`, lalu jalankan `bash apps/siapkan-server.sh` di server. Skrip itu meminta password database dan akun admin.
+
+`Dockerfile`, `docker/`, dan `frontend/vercel.json` peninggalan hosting lama (Railway dan Vercel, dimatikan 25 Desember 2026) dan tidak dipakai lagi.
 
 ## Keamanan
 

@@ -1,6 +1,6 @@
 # Catatan Revisi dan Progres
 
-Diperbarui: **21 Desember 2026**
+Diperbarui: **25 Desember 2026**
 
 Dokumen ini mencatat apa yang diminta, apa yang berubah, dan apa yang masih tersisa. Rencana awal ada di [rencana-konversi-pdpi-banyumas.md](rencana-konversi-pdpi-banyumas.md), daftar data yang diperlukan di [data-pdpi-banyumas.md](data-pdpi-banyumas.md). Repositori ini publik, jadi data pribadi dan sandi tidak ditulis di sini.
 
@@ -8,15 +8,24 @@ Dokumen ini mencatat apa yang diminta, apa yang berubah, dan apa yang masih ters
 
 | Hal | Keadaan |
 |---|---|
-| Web publik | Tayang di https://pdpi-banyumas.vercel.app (Vercel) |
-| Backend, database, unggahan | Railway |
-| Login admin | `/login` di domain web publik; sudah dicoba pemilik dan berhasil |
-| Mesin pencari | Masih **ditolak** (`noindex`), karena masa uji |
-| Domain sendiri | Belum ada |
-| Test otomatis | Backend 115 lolos, frontend 79 lolos; lint, cek tipe, dan build lolos (21 Desember) |
+| Web publik, panel admin, database, unggahan | Tayang di https://pdpibanyumas.com (Hostinger, sejak 25 Desember) |
+| Login admin | `/login`; akun admin baru dibuat 25 Desember, form panel belum dicoba di server baru |
+| Mesin pencari | **Diizinkan** (tidak ada lagi `noindex`) |
+| Domain sendiri | `pdpibanyumas.com`, berlaku sampai 25 Desember 2027, perpanjangan otomatis mati |
+| Hosting lama | Railway dan Vercel sudah dimatikan pemilik |
+| Test otomatis | Backend 116 lolos (25 Desember), frontend 79 lolos (21 Desember) |
 | Pustaka | Backend bersih (`composer audit`, diperbarui 20 Desember). Frontend: paket yang dipakai pengunjung bersih, alat pengembangan masih punya 2 peringatan |
 
 ## Riwayat revisi
+
+### 25 Desember 2026
+
+| Permintaan | Yang dikerjakan | Commit |
+|---|---|---|
+| Pindah produksi ke Hostinger, mulai dari database baru | Domain `pdpibanyumas.com`, aplikasi satu domain di hosting PHP, database MySQL baru, data cabang (identitas, kontak, 22 pengurus, foto, SK) dimasukkan ulang, skrip `scripts/terbitkan.sh` untuk menerbitkan perubahan. Alamat `www` diteruskan ke domain utama | `feat: pindah produksi ke Hostinger` |
+| (temuan saat pindah) Batas percobaan bisa diakali | Alamat pengunjung tidak lagi diambil dari header yang bisa dikarang (`X-Forwarded-For`, `x-vercel-forwarded-for`), sehingga batas login admin dan formulir kontak berlaku lagi | `feat: pindah produksi ke Hostinger` |
+
+Isi yang dulu dimasukkan lewat panel di hosting lama (berita, popup, galeri, visi dan misi) tidak dibawa; perlu diisi ulang.
 
 ### 21 Desember 2026
 
@@ -91,12 +100,13 @@ Teks yang **tidak bisa diubah lewat admin** (tertulis di kode): sejarah PDPI nas
 
 Batas audit: diuji otomatis di lingkungan lokal, bukan dengan mengklik panel produksi.
 
-## Isi web yang masih kosong (per 20 Desember 2026)
+## Isi web yang masih kosong (per 25 Desember 2026, sesudah pindah hosting)
 
-Sudah terisi: pengurus, identitas dan alamat, email, visi dan misi, foto ketua, popup sambutan, satu berita, satu album galeri.
+Sudah terisi: pengurus beserta foto ketua, sekretaris, dan bendahara, SK (tertutup), identitas, alamat, dan email.
 
 Belum terisi:
 
+- Visi dan misi, popup sambutan, berita, galeri (dulu terisi di hosting lama)
 - Popup tambahan
 - Agenda dan dokumen (termasuk AD/ART)
 - Program, sejarah cabang dan tonggaknya
@@ -110,11 +120,11 @@ Belum terisi:
 
 | Prioritas | Pekerjaan | Siapa |
 |---|---|---|
-| Tinggi | Cadangan otomatis database dan file unggahan di Railway (belum diatur) | Pengembang, pemilik akun |
+| Tinggi | Pastikan cadangan database dan unggahan di hPanel aktif, dan coba pulihkan sekali | Pengembang, pemilik akun |
+| Sedang | Putuskan perpanjangan otomatis domain sebelum Desember 2027 | Pemilik akun |
 | Sedang | Mengisi isi web di atas lewat panel admin | Pengurus cabang |
 | Sedang | Memastikan rekaman Mars boleh dipakai, atau mengganti dengan rekaman resmi | Pengurus cabang |
 | Sedang | Panduan singkat pemakaian panel admin | Pengembang |
-| Saat diresmikan | Domain sendiri; hapus `X-Robots-Tag` di `frontend/vercel.json`; ganti `WEB_URL` dan `APP_URL` di Railway | Pengembang, pemilik akun |
 | Nanti | Pesan kontak diteruskan ke email (perlu akun SMTP) | Menunggu keputusan |
 
 ## Cara mencatat revisi berikutnya
