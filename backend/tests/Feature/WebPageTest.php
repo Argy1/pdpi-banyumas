@@ -86,6 +86,26 @@ class WebPageTest extends TestCase
             ->assertDontSee('/berita/draf', false);
     }
 
+    public function test_beranda_membawa_identitas_organisasi_untuk_mesin_pencari(): void
+    {
+        config(['web.public_url' => 'https://publik.example.test']);
+        SiteSetting::current()->update(['address' => 'Jalan </script><b>', 'email' => 'cabang@example.test', 'instagram_url' => null]);
+
+        $html = $this->get('/')->assertOk()->getContent();
+
+        $this->assertSame(1, preg_match('#<script type="application/ld\+json">(.*?)</script>#s', $html, $match));
+        [$organisation, $website] = json_decode($match[1], true, flags: JSON_THROW_ON_ERROR)['@graph'];
+
+        $this->assertSame('Cabang Uji', $organisation['name']);
+        $this->assertSame('https://publik.example.test', $organisation['url']);
+        $this->assertSame('cabang@example.test', $organisation['email']);
+        $this->assertSame('Jalan </script><b>', $organisation['address']['streetAddress']);
+        $this->assertArrayNotHasKey('sameAs', $organisation);
+        $this->assertSame('WebSite', $website['@type']);
+
+        $this->get('/pengurus')->assertDontSee('application/ld+json', false);
+    }
+
     public function test_tautan_canonical_dan_peta_situs_memakai_alamat_web_publik(): void
     {
         config(['web.public_url' => 'https://publik.example.test']);

@@ -37,8 +37,14 @@ class WebController extends Controller
 
         abort_unless(File::exists($template), 503, 'Web publik belum dibangun. Jalankan "npm run pasang" di folder frontend.');
 
-        $meta = PageMeta::for($path, SiteSetting::current());
+        $site = SiteSetting::current();
+        $meta = PageMeta::for($path, $site);
         $tags = $this->tags($meta);
+
+        // Identitas organisasi cukup di beranda.
+        if ($meta['path'] === '') {
+            $tags .= "\n    ".$this->organisation($site, url($meta['image']));
+        }
 
         $html = preg_replace_callback('#<!--meta-->.*?<!--/meta-->#s', fn (): string => $tags, File::get($template), 1);
 
@@ -76,6 +82,43 @@ class WebController extends Controller
         $base = config('web.public_url');
 
         return $base ? rtrim($base.'/'.ltrim($path, '/'), '/') : url($path);
+    }
+
+    /**
+     * Data terstruktur (schema.org) supaya mesin pencari tahu nama situs, logo, dan alamat cabang.
+     * Hanya data yang memang sudah tampil di web; isian kosong tidak ikut.
+     */
+    private function organisation(SiteSetting $site, string $logo): string
+    {
+        $url = $this->publicUrl('');
+        $names = array_filter(['name' => $site->name, 'alternateName' => $site->short_name]);
+
+        $address = $site->address ? array_filter([
+            '@type' => 'PostalAddress',
+            'streetAddress' => $site->address,
+            'postalCode' => $site->postal_code,
+            'addressCountry' => 'ID',
+        ]) : null;
+
+        $organisation = array_filter([
+            '@type' => 'Organization',
+            ...$names,
+            'url' => $url,
+            'logo' => $logo,
+            'email' => $site->email,
+            'telephone' => $site->phone,
+            'address' => $address,
+            'parentOrganization' => ['@type' => 'Organization', 'name' => 'Perhimpunan Dokter Paru Indonesia'],
+            'sameAs' => array_values(array_filter([$site->instagram_url, $site->facebook_url, $site->youtube_url, $site->x_url])),
+        ]);
+
+        // JSON_HEX_TAG: isian admin tidak bisa menutup tag script.
+        $json = json_encode([
+            '@context' => 'https://schema.org',
+            '@graph' => [$organisation, ['@type' => 'WebSite', ...$names, 'url' => $url]],
+        ], JSON_HEX_TAG | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+
+        return "<script type=\"application/ld+json\">{$json}</script>";
     }
 
     /** @param array{title: string, description: string, path: string, image: string, type: string} $meta */

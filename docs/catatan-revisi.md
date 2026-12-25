@@ -10,10 +10,10 @@ Dokumen ini mencatat apa yang diminta, apa yang berubah, dan apa yang masih ters
 |---|---|
 | Web publik, panel admin, database, unggahan | Tayang di https://pdpibanyumas.com (Hostinger, sejak 25 Desember) |
 | Login admin | `/login`; akun admin baru dibuat 25 Desember, panel sudah dicoba di server baru (lihat di bawah) |
-| Mesin pencari | **Diizinkan** (tidak ada lagi `noindex`) |
+| Mesin pencari | **Diizinkan**; terdaftar di Google Search Console (25 Desember, akun Google cabang), sitemap diterima (14 halaman), indeks beranda diminta. Catatan TXT `google-site-verification` di DNS jangan dihapus |
 | Domain sendiri | `pdpibanyumas.com`, berlaku sampai 25 Desember 2027, perpanjangan otomatis mati |
 | Hosting lama | Railway dan Vercel sudah dimatikan pemilik |
-| Test otomatis | Backend 116 lolos (25 Desember), frontend 79 lolos (21 Desember) |
+| Test otomatis | Backend 117 lolos (25 Desember), frontend 79 lolos (21 Desember) |
 | Pustaka | Backend bersih (`composer audit`, diperbarui 25 Desember). Frontend: paket yang dipakai pengunjung bersih, alat pengembangan masih punya 2 peringatan |
 
 ## Riwayat revisi
@@ -25,6 +25,7 @@ Dokumen ini mencatat apa yang diminta, apa yang berubah, dan apa yang masih ters
 | Pindah produksi ke Hostinger, mulai dari database baru | Domain `pdpibanyumas.com`, aplikasi satu domain di hosting PHP, database MySQL baru, data cabang (identitas, kontak, 22 pengurus, foto, SK) dimasukkan ulang, skrip `scripts/terbitkan.sh` untuk menerbitkan perubahan. Alamat `www` diteruskan ke domain utama | `feat: pindah produksi ke Hostinger` |
 | (temuan saat pindah) Batas percobaan bisa diakali | Alamat pengunjung tidak lagi diambil dari header yang bisa dikarang (`X-Forwarded-For`, `x-vercel-forwarded-for`), sehingga batas login admin dan formulir kontak berlaku lagi | `feat: pindah produksi ke Hostinger` |
 | (temuan saat uji) Peringatan keamanan baru di pustaka backend | `eloquent-power-joins` 4.4.1, `league/commonmark` 2.11.4, `openspout` 4.33.1; 116 test lolos di salinan percobaan, lalu dipasang ke produksi dan `composer audit` di server bersih | pembaruan `composer.lock` |
+| Web muncul di pencarian | Identitas organisasi (schema.org: nama, logo, alamat, email) di beranda dan alamat peta situs di `robots.txt`; sudah tayang. Domain diverifikasi di Google Search Console lewat DNS dan `sitemap.xml` dikirim | `feat: data untuk mesin pencari` |
 
 Isi yang dulu dimasukkan lewat panel di hosting lama (berita, popup, galeri, visi dan misi) tidak dibawa; perlu diisi ulang.
 
@@ -136,6 +137,8 @@ Belum terisi:
 | Prioritas | Pekerjaan | Siapa |
 |---|---|---|
 | Tinggi | Coba pulihkan cadangan sekali. Cadangan otomatis hPanel mingguan (disimpan 7 minggu) baru tersedia mulai 26 Desember; cadangan manual tidak ada di paket ini | Pengembang, pemilik akun |
+| Sedang | Cek di Search Console sesudah beberapa hari sampai beberapa minggu apakah halaman sudah terindeks | Pengembang, pengurus cabang |
+| Sedang | Buat Profil Bisnis Google supaya sekretariat muncul di Maps | Pengurus cabang |
 | Sedang | Putuskan perpanjangan otomatis domain sebelum Desember 2027 | Pemilik akun |
 | Sedang | Mengisi isi web di atas lewat panel admin | Pengurus cabang |
 | Sedang | Memastikan rekaman Mars boleh dipakai, atau mengganti dengan rekaman resmi | Pengurus cabang |
